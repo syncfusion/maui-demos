@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      xmlns:ai="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.AgentSelector"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:AgentSelectorViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <Color x:Key="AsCanvasLight">#F5F3F8</Color>
+            <Color x:Key="AsCanvasDark">#121018</Color>
+            <Color x:Key="AsSurfaceLight">#FFFFFF</Color>
+            <Color x:Key="AsSurfaceDark">#1E1B24</Color>
+            <Color x:Key="AsBorderLight">#E0DCE6</Color>
+            <Color x:Key="AsBorderDark">#3A3544</Color>
+            <Color x:Key="AsTextLight">#1C1B1F</Color>
+            <Color x:Key="AsTextDark">#E6E1E5</Color>
+            <Color x:Key="AsMutedLight">#49454F</Color>
+            <Color x:Key="AsMutedDark">#CAC4D0</Color>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Grid Padding="24" BackgroundColor="{AppThemeBinding Light={StaticResource AsCanvasLight}, Dark={StaticResource AsCanvasDark}}">
+            <Border Padding="20"
+                    WidthRequest="560"
+                    MaximumWidthRequest="560"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource AsSurfaceLight}, Dark={StaticResource AsSurfaceDark}}"
+                    Stroke="{AppThemeBinding Light={StaticResource AsBorderLight}, Dark={StaticResource AsBorderDark}}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Active agent"
+                           FontSize="18"
+                           FontFamily="Roboto-Medium"
+                           TextColor="{AppThemeBinding Light={StaticResource AsTextLight}, Dark={StaticResource AsTextDark}}" />
+                    <Label Text="Choose the agent that should handle your next request."
+                           FontSize="13"
+                           TextColor="{AppThemeBinding Light={StaticResource AsMutedLight}, Dark={StaticResource AsMutedDark}}" />
+                    <ai:SfAgentSelector Agents="{Binding Agents, Source={x:Reference viewModel}}"
+                                        SelectedAgent="{Binding SelectedAgent, Source={x:Reference viewModel}, Mode=TwoWay}"
+                                        Placeholder="Choose an agent"
+                                        ShowRole="True"
+                                        ShowAvailability="True"
+                                        ShowModel="True"
+                                        ShowCapabilities="True"
+                                        MaxCapabilities="3" 
+                                        WidthRequest="200"
+                                        HorizontalOptions="Start"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

@@ -1,0 +1,108 @@
+﻿<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleBrowser.Maui.Scheduler.SfScheduler.RenderAppointmentsBasedOnTime"
+             xmlns:local="clr-namespace:SampleBrowser.Maui.Scheduler.SfScheduler"
+             xmlns:thickness="clr-namespace:Microsoft.Maui;assembly=Microsoft.Maui"
+             xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+             xmlns:schedule="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+    <localCore:SampleView.Resources>
+        <Style x:Key="badgeLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="LineBreakMode" Value="TailTruncation" />
+            <Setter Property="MaxLines" Value="1" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+
+        <!-- The subject badge is drawn on top of the time based appointment bar. -->
+        <DataTemplate x:Key="monthAppointmentTemplate" x:DataType="schedule:SchedulerAppointment">
+            <Grid>
+                <!-- The bar represents the appointment's actual start and end time in the day. -->
+                <Grid Background="{Binding Background}"
+                      HeightRequest="4"
+                      VerticalOptions="Center"
+                      IsClippedToBounds="True" />
+
+                <!-- The badge is centered on the bar and shows the subject of the appointment. -->
+                <Border Padding="12,3"
+                        Background="{Binding Background}"
+                        Stroke="{Binding Background}"
+                        StrokeThickness="1"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Label Text="{Binding Subject}"
+                           Style="{StaticResource badgeLabelStyle}" />
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- The same badge on the bar is used for the timeline month view. -->
+        <DataTemplate x:Key="timelineAppointmentTemplate" x:DataType="schedule:SchedulerAppointment">
+            <Grid>
+                <!-- The bar represents the appointment's actual start and end time in the day. -->
+                <Grid Background="{Binding Background}"
+                      HeightRequest="4"
+                      VerticalOptions="Center"
+                      IsClippedToBounds="True" />
+
+                <!-- The badge is centered on the bar and shows the subject of the appointment. -->
+                <Border Padding="12,3"
+                        Background="{Binding Background}"
+                        Stroke="{Binding Background}"
+                        StrokeThickness="1"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Label Text="{Binding Subject}"
+                           Style="{StaticResource badgeLabelStyle}" />
+                </Border>
+            </Grid>
+        </DataTemplate>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Grid>
+            <Grid.Margin>
+                <OnPlatform x:TypeArguments="thickness:Thickness">
+                    <On Platform="MacCatalyst" Value="-4,0,-4,0"/>
+                    <On Platform="UWP" Value="-4,0,-6,0"/>
+                </OnPlatform>
+            </Grid.Margin>
+            <schedule:SfScheduler x:Name="Scheduler" x:DataType="local:SchedulerRenderAppointmentsBasedOnTimeViewModel"
+                                 AppointmentsSource="{Binding Events}"
+                                 MinimumDateTime="{Binding MinDateTime}"
+                                 MaximumDateTime="{Binding MaxDateTime}"
+                                 DisplayDate="{Binding DisplayDate}"
+                                 ShowDatePickerButton="True"
+                                 AllowViewNavigation="True"
+                                 AllowAppointmentDrag="False"
+                                 AllowedViews="Month,TimelineMonth"
+                                 View="Month">
+                <schedule:SfScheduler.MonthView>
+                    <schedule:SchedulerMonthView
+                        AppointmentDisplayMode="Text"
+                        AppointmentTemplate="{StaticResource monthAppointmentTemplate}"
+                        RenderAppointmentsBasedOnTime="True" />
+                </schedule:SfScheduler.MonthView>
+                <schedule:SfScheduler.TimelineView>
+                    <schedule:SchedulerTimelineView
+                        AppointmentTemplate="{StaticResource timelineAppointmentTemplate}"
+                        RenderAppointmentsBasedOnTime="True"
+                        TimeIntervalWidth="180"
+                        AppointmentHeight="50" />
+                </schedule:SfScheduler.TimelineView>
+                <schedule:SfScheduler.BindingContext>
+                    <local:SchedulerRenderAppointmentsBasedOnTimeViewModel/>
+                </schedule:SfScheduler.BindingContext>
+            </schedule:SfScheduler>
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+	<ControlCategory Name="Smart AI Solutions">
+		<Control Title="AI AssistView" ControlName="SfAIAssistView" StatusTag="Updated" Image="aiAssistView.png" Description="AIAssistView is a versatile component designed to enhance interaction between users and AI services.">
+			<Sample SearchTags="GettingStarted" StatusTag="Updated" SampleName="GettingStarted" Title="Getting Started" CodeViewerPath="AIAssistView/GettingStarted/" />
+			<Sample SearchTags="Contorl Template" SampleName="ControlTemplateDemo" Title="Control Template" Description="This sample shows how to customize the control template to create Copilot-like UI." CodeViewerPath="AIAssistView/ControlTemplateDemo/" />
+			<Sample SearchTags="Custom Editor" SampleName="CustomEditor" Title="Custom Editor" CodeViewerPath="AIAssistView/CustomEditor/" />
+			<Sample SearchTags="Markdown" SampleName="Markdown" Title="Markdown" CodeViewerPath="AIAssistView/Markdown/" />
+			<Sample SearchTags="Conversation History" StatusTag="Updated" SampleName="ConversationHistory" Title="Conversation History" CodeViewerPath="AIAssistView/ConversationHistory/" />
+			<Sample SearchTags="Agents" SampleName="Agent" Title="Agent" CodeViewerPath="AIAssistView/Agent/" />
+			<Sample SearchTags="Prompt Library" SampleName="PromptLibrary" Title="Prompt Library" CodeViewerPath="AIAssistView/PromptLibrary/" />
+			<Sample SearchTags="Topic Mention, Command Mention, Slash Command, Hash Mention" StatusTag="New" SampleName="TopicCommandMention" Title="Smart Mentions" Description="Demonstrates # topic mentions and / slash prompt commands in SfAIAssistView." CodeViewerPath="AIAssistView/TopicCommandMention/" />
+			<Sample SearchTags="Generative UI" StatusTag="New" SampleName="GenerativeUI" Title="Generative UI" Description="This sample shows how the AI builds declarative UI blocks, such as forms and dashboards, inside the conversation." CodeViewerPath="AIAssistView/GenerativeUI/" />
+			<Category Title="Primitives">
+				<Sample SearchTags="Prompt Input, Editor, Attachments" StatusTag="New" SampleName="PromptInput" Title="Prompt Input" Description="Chat with a fixed PromptInput at the bottom, with attachments and simulated replies." CodeViewerPath="AIAssistView/Primitives/PromptInput/" />
+				<Sample SearchTags="Agent Activity, Run State, Streaming" StatusTag="New" SampleName="AgentActivity" Title="Agent Activity" Description="Shows an agent run moving through sequential execution states." CodeViewerPath="AIAssistView/Primitives/AgentActivity/" />
+				<Sample SearchTags="Tool Call, Tools, Function Call" StatusTag="New" SampleName="ToolCall" Title="Tool Call" Description="Simulates a tool request, execution progress and the result returned to the model." CodeViewerPath="AIAssistView/Primitives/ToolCall/" />
+				<Sample SearchTags="Approval, Human in the loop, Consent" StatusTag="New" SampleName="ApprovalCard" Title="Approval Card" Description="Shows actions that need a person to approve or deny them before they run." CodeViewerPath="AIAssistView/Primitives/ApprovalCard/" />
+				<Sample SearchTags="Citation, Sources, References" StatusTag="New" SampleName="CitationViewer" Title="Citation Viewer" Description="Shows inline citations in Markdown and opens the source preview in a popup." CodeViewerPath="AIAssistView/Primitives/CitationViewer/" />
+				<Sample SearchTags="Agent Selector, Agents, Multi-agent" StatusTag="New" SampleName="AgentSelector" Title="Agent Selector" Description="Switches between enterprise agents and shows the active agent's details." CodeViewerPath="AIAssistView/Primitives/AgentSelector/" />
+				<Sample SearchTags="Model Selector, Model Picker, LLM" StatusTag="New" SampleName="ModelSelector" Title="Model Selector" Description="Chooses a model and shows how the selection changes responses." CodeViewerPath="AIAssistView/Primitives/ModelSelector/" />
+				<Sample SearchTags="Conversation History, Primitive, Drawer" StatusTag="New" SampleName="ConversationHistoryPrimitive" Title="Conversation History" Description="Uses the ConversationHistory primitive beside the transcript; on phones the history opens from a button." CodeViewerPath="AIAssistView/Primitives/ConversationHistoryPrimitive/" />
+				<Sample SearchTags="Prompt Library, Primitive, Prompts" StatusTag="New" SampleName="PromptLibraryPrimitive" Title="Prompt Library" Description="Opens the PromptLibrary primitive in a popup with categories and prompts." CodeViewerPath="AIAssistView/Primitives/PromptLibraryPrimitive/" />
+				<Sample SearchTags="Agent Trace, Trace, Spans, Observability" StatusTag="New" SampleName="AgentTrace" Title="Agent Trace" Description="Shows agent reasoning, tool calls and synthesis as a trace that fills in during the run." CodeViewerPath="AIAssistView/Primitives/AgentTrace/" />
+			</Category>
+		</Control>
+	</ControlCategory>
+</SyncfusionControls>

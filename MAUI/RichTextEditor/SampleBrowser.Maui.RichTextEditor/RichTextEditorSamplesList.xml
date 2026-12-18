@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+	<ControlCategory Name="Miscellaneous">
+		
+		<Control Title="Rich Text Editor"
+				 ControlName="RichTextEditor"
+				 Image="richtexteditor.png"
+				 Description="Enables users to create, format, and edit rich text content with advanced editing tools."
+				 StatusTag="Updated">
+
+			<Sample Title="Getting Started"
+					SampleName="GettingStarted"
+					StatusTag="Updated"
+					WhatsNew="Adds @mention support to RichTextEditor, letting users type @ to search and insert mentions from a suggestion list"
+					CodeViewerPath="RichTextEditor/GettingStarted"
+					VideoLink="https://youtu.be/1r8OrZxG_HI?si=p20P3ENM_of2EC5r"
+					SearchTags="richtext,editor,formatting,texteditor,toolbar,content" />
+
+			<Sample Title="Notes"
+					SampleName="NotesSample"
+					CodeViewerPath="RichTextEditor/NotesSample"
+					VideoLink="https://youtu.be/1r8OrZxG_HI?si=p20P3ENM_of2EC5r"
+					SearchTags="richtext,forum,thread,editor,comment,formatting,ticket"/>
+
+			<Sample Title="Use Case"
+					SampleName="UseCase"
+					CodeViewerPath="RichTextEditor/UseCase"
+					VideoLink="https://youtu.be/1r8OrZxG_HI?si=p20P3ENM_of2EC5r"
+					StatusTag="New"
+					SearchTags="richtext,blog,forum,discussion,reply,usecase,editor,community"/>
+
+			<Sample Title="AI Assistant"
+					SampleName="AIAssistant"
+					CodeViewerPath="RichTextEditor/AIAssistant"
+					StatusTag="New"
+					SearchTags="richtext,editor,ai,assistant,aicomman,aiquery,assistview"/>
+
+			<Sample Title="Bottom Toolbar"
+					SampleName="BottomToolbar"
+					CodeViewerPath="RichTextEditor/BottomToolbar"
+					VideoLink="https://youtu.be/1r8OrZxG_HI?si=p20P3ENM_of2EC5r"
+					StatusTag="New"
+					SearchTags="richtext,editor,bottom,toolbar,chat,conversation,message,avatar" />
+
+			<Sample Title="Export to Word / PDF"
+					SampleName="ExportToWordPdf"
+					CodeViewerPath="RichTextEditor/ExportToWordPdf"
+					StatusTag="New"
+					SearchTags="richtext,export,word,pdf,docx,invitation,document,table"/>
+
+			<Sample Title="Image Customization"
+					SampleName="ImageCustomization"
+					CodeViewerPath="RichTextEditor/ImageCustomization"
+					StatusTag="New"
+					SearchTags="richtext,editor,image,insert,alignment,caption,resize,replace,alt,toolbar"/>
+
+		</Control>
+
+	</ControlCategory>
+</SyncfusionControls>

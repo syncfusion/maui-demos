@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:badge="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      x:Class="SampleBrowser.Maui.DocIO.DocIO.WordToEPUB">
+	<localCore:SampleView.Content>
+		<StackLayout Margin ="10">
+            <Label x:Name="description" LineBreakMode="WordWrap" Text="This example demonstrates how to convert a Word document to an EPUB file using .NET Word Library (DocIO)."
+                  VerticalOptions="Center" Margin="0,0,5,0">
+			</Label>
+			<Label x:Name="label1" Text=" "></Label>
+            <Label x:Name="selectDescription" LineBreakMode="WordWrap" Text="Click the &quot;Choose File&quot; button to select the Word document to convert."
+                  VerticalOptions="Center" Margin="0,0,5,0">
+			</Label>
+			<Label x:Name="label2" Text=" "></Label>
+            <Label x:Name="generateButtonDescription" LineBreakMode="WordWrap" Text="Click the &quot;Convert To EPUB&quot; button to view the converted EPUB file. Please note that an EPUB-compatible viewer is required to open and view the EPUB file."
+                 VerticalOptions="Center" Margin="0,0,5,0">
+			</Label>
+			<Label x:Name="label3" Text=" "></Label>
+            <Label Text="Select Document :" Margin="0,0,0,5"/>
+            <Grid x:Name="fileGrid" ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,0,0,10">
+				<Button x:Name="btnChooseFile" Clicked ="ButtonChoose_Click" Text ="Choose File" HorizontalOptions="Start"/>
+				<Entry x:Name="txtFileName" Grid.Column="1" IsReadOnly="True" Placeholder="No file chosen" />
+			</Grid>
+            <StackLayout x:Name="stkLayout" Orientation="Horizontal" Spacing="10">
+				<Button x:Name="btnGenerateDocument" Clicked ="Button_Click" Text ="Convert To EPUB" HorizontalOptions="Start"/>
+			</StackLayout>
+		</StackLayout>
+	</localCore:SampleView.Content>
+</localCore:SampleView>

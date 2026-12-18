@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.TreeGrid.SfTreeGrid.ColumnResizing"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.TreeGrid"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                      xmlns:sfgrid="clr-namespace:Syncfusion.Maui.TreeGrid;assembly=Syncfusion.Maui.TreeGrid">
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <OnPlatform x:Key="margin"
+                        x:TypeArguments="Thickness">
+                <On Platform="WinUI,MacCatalyst"
+                    Value="-10,-12,-10,-12"/>
+            </OnPlatform>
+
+            <Style TargetType="sfgrid:TreeGridHeaderCell">
+                <Setter Property="FontFamily"
+                        Value="Roboto-Medium"/>
+                <Setter Property="FontSize"
+                        Value="14"/>
+                <Setter Property="Padding">
+                    <Setter.Value>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <On Platform="iOS,WinUI,MacCatalyst"
+                                Value="16,14"/>
+                            <On Platform="Android"
+                                Value="16,17"/>
+                        </OnPlatform>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="sfgrid:TreeGridCell">
+                <Setter Property="Padding"
+                        Value="14,16,14,16"/>
+                <Setter Property="FontSize"
+                        Value="14"/>
+            </Style>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.BindingContext>
+        <local:EmployeeViewModel/>
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Behaviors>
+        <local:ResizingBehavior/>
+    </localCore:SampleView.Behaviors>
+
+    <localCore:SampleView.Content>
+        <sfgrid:SfTreeGrid x:Name="treeGrid"
+                           x:DataType="local:EmployeeViewModel"
+                           ItemsSource="{Binding PersonDetails}"
+                           ChildPropertyName="Children"
+                           ExpanderColumn="FirstName"
+                           AllowResizingColumns="True"
+                           Margin="{StaticResource margin}"
+                           AutoGenerateColumnsMode="None"
+                           AutoExpandMode="RootNodesExpanded"
+                           HeaderRowHeight="56"
+                           RowHeight="48"
+                           GridLinesVisibility="Both"
+                           HeaderGridLinesVisibility="Both">
+            <sfgrid:SfTreeGrid.Columns>
+                <sfgrid:TreeGridTextColumn MappingName="FirstName"
+                                           HeaderText="Name"
+                                           MinimumWidth="20"
+                                           Width="180"
+                                           HeaderTextAlignment="Start"
+                                           CellTextAlignment="Start"/>
+                <sfgrid:TreeGridNumericColumn MappingName="ID"
+                                              HeaderText="Employee ID"
+                                              MinimumWidth="20"
+                                              Width="200"
+                                              CellTextAlignment="End"
+                                              HeaderTextAlignment="End"/>
+                <sfgrid:TreeGridDateColumn MappingName="DOJ"
+                                           HeaderText="Joining Date"
+                                           MinimumWidth="20"
+                                           Width="200"
+                                           CellTextAlignment="End"
+                                           HeaderTextAlignment="End"
+                                           Format="dd/MM/yyyy"/>
+                <sfgrid:TreeGridTextColumn MappingName="City"
+                                           HeaderText="City"
+                                           MinimumWidth="20"
+                                           Width="200"
+                                           HeaderTextAlignment="Start"
+                                           CellTextAlignment="Start"/>
+                <sfgrid:TreeGridTextColumn MappingName="Title"
+                                           HeaderText="Title"
+                                           MinimumWidth="20"
+                                           Width="200"
+                                           HeaderTextAlignment="Start"
+                                           CellTextAlignment="Start"/>
+                <sfgrid:TreeGridNumericColumn MappingName="Salary"
+                                              HeaderText="Salary"
+                                              MinimumWidth="20"
+                                              Format="C0"
+                                              Width="200"
+                                              CellTextAlignment="End"
+                                              HeaderTextAlignment="End"/>
+            </sfgrid:SfTreeGrid.Columns>
+        </sfgrid:SfTreeGrid>
+    </localCore:SampleView.Content>
+
+    <localCore:SampleView.OptionView>
+        <ContentView>
+            <Grid ColumnSpacing="10"
+                  RowSpacing="10"
+                  Padding="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0"
+                       Text="Resize mode"
+                       FontSize="15"
+                       VerticalOptions="Center"/>
+                <editors:SfComboBox x:Name="resizeMode"
+                                    Grid.Column="1"
+                                    HorizontalOptions="Start"
+                                    SelectedItem="OnTouchUp">
+                    <editors:SfComboBox.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>OnTouchUp</x:String>
+                            <x:String>OnMoved</x:String>
+                        </x:Array>
+                    </editors:SfComboBox.ItemsSource>
+                </editors:SfComboBox>
+            </Grid>
+        </ContentView>
+    </localCore:SampleView.OptionView>
+</localCore:SampleView>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:badge="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      x:Class="SampleBrowser.Maui.DocIO.DocIO.DigitalSignature">
+    <localCore:SampleView.Content>
+        <StackLayout Margin="10">
+            <Label x:Name="description" LineBreakMode="WordWrap" Text="This sample demonstrates how to digitally sign the Word document with the PFX certificate file using .NET Word Library (DocIO). Create and digitally sign documents, and download the signed output in DOCX or PDF format."
+                 VerticalOptions="Center" Margin="0,0,5,0"/>
+            <Label x:Name="label1" Text=" "></Label>
+            <Label x:Name="generateButtonDescription" LineBreakMode="WordWrap" Text="Select the signature type and the output format, and then click the &quot;Generate Document&quot; button to digitally sign the Word document. Please note that a valid certificate is required to digitally sign the generated document. The PDF output is available only for the visible signature."
+                  VerticalOptions="Center" Margin="0,0,5,0">
+            </Label>
+            <Label x:Name="label2" Text=" "></Label>
+            <StackLayout x:Name="signatureTypeLayout" Orientation="Horizontal" Spacing="10">
+                <Label Text="Signature Type :" VerticalOptions="Center"/>
+                <RadioButton x:Name="radioVisible" GroupName="SignatureType" Content="Visible" IsChecked="True"/>
+                <RadioButton x:Name="radioInvisible" GroupName="SignatureType" Content="Invisible" CheckedChanged="SignatureType_CheckedChanged"/>
+            </StackLayout>
+            <StackLayout x:Name="saveAsLayout" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                <Label Text="Save As :" VerticalOptions="Center"/>
+                <RadioButton x:Name="radioDocx" GroupName="GenerateSaveAs" Content="DOCX" IsChecked="True"/>
+                <RadioButton x:Name="radioPdf" GroupName="GenerateSaveAs" Content="PDF"/>
+            </StackLayout>
+            <StackLayout x:Name="stkLayout" Orientation="Horizontal" Spacing="10">
+                <Button x:Name="btnGenerateDocument" Clicked ="Button_Click" Text ="Generate Document" HorizontalOptions="Start"/>
+            </StackLayout>
+        </StackLayout>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

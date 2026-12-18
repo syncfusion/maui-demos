@@ -1,0 +1,340 @@
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleBrowser.Maui.CartesianChart.SfCartesianChart.TechnicalIndicators"
+             xmlns:local="clr-namespace:SampleBrowser.Maui.CartesianChart.SfCartesianChart"
+             xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:chart="http://schemas.syncfusion.com/maui">
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <local:CartesianChartColorResources/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Border>
+            <chart:SfCartesianChart x:Name="chart"
+                                    TrackballCreated="OnChartTrackballCreated"
+                                    PaletteBrushes="{AppThemeBinding Light={StaticResource PaletteBrushesLight}, Dark={StaticResource PaletteBrushesDark}}">
+                <chart:SfCartesianChart.Title>
+                    <Label Text="Apple Stock Analysis"
+                           FontSize="18"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </chart:SfCartesianChart.Title>
+
+                <chart:SfCartesianChart.Legend>
+                    <chart:ChartLegend Placement="Top" LegendItemCreated="ChartLegend_LegendItemCreated"/>
+                </chart:SfCartesianChart.Legend>
+
+                <chart:SfCartesianChart.Resources>
+                    <ResourceDictionary>
+                        <local:TooltipValuesConverter x:Key="ValueConverter"/>
+                        <DataTemplate x:Key="candleTrackballTemplate">
+                            <StackLayout x:DataType="chart:TrackballPointInfo" Orientation="Vertical" Spacing="0" Padding="2">
+                                <Label Text="{Binding DataItem, Converter={StaticResource ValueConverter}, ConverterParameter='Value', StringFormat='Open : ${0}'}" FontSize="12" 
+                                       TextColor="{AppThemeBinding Default={StaticResource ContentBackground}}"/>
+                                <Label Text="{Binding DataItem, Converter={StaticResource ValueConverter}, ConverterParameter='High', StringFormat='High : ${0}'}" FontSize="12"
+                                       TextColor="{AppThemeBinding Default={StaticResource ContentBackground}}"/>
+                                <Label Text="{Binding DataItem, Converter={StaticResource ValueConverter}, ConverterParameter='Low', StringFormat='Low : ${0}'}" FontSize="12"
+                                       TextColor="{AppThemeBinding Default={StaticResource ContentBackground}}"/>
+                                <Label Text="{Binding DataItem, Converter={StaticResource ValueConverter}, ConverterParameter='Size', StringFormat='Close : ${0}'}" FontSize="12"
+                                       TextColor="{AppThemeBinding Default={StaticResource ContentBackground}}"/>
+                            </StackLayout>
+                        </DataTemplate>
+                        <DataTemplate x:Key="indicatorTrackballTemplate">
+                            <HorizontalStackLayout x:DataType="chart:TrackballPointInfo" Spacing="6" Padding="2">
+                                <Label Text="{Binding Label}" FontSize="12" VerticalOptions="Center"
+                                       TextColor="{AppThemeBinding Default={StaticResource ContentBackground}}"/>
+                            </HorizontalStackLayout>
+                        </DataTemplate>
+                    </ResourceDictionary>
+                </chart:SfCartesianChart.Resources>
+
+                <chart:SfCartesianChart.TrackballBehavior>
+                    <chart:ChartTrackballBehavior x:Name="trackball"
+                                                  ShowLine="True"
+                                                  ShowMarkers="False"
+                                                  DisplayMode="FloatAllPoints">
+                        <chart:ChartTrackballBehavior.LineStyle>
+                            <chart:ChartLineStyle Stroke="{AppThemeBinding Light=#404040, Dark=#E0E0E0}"
+                                                  StrokeWidth="1"/>
+                        </chart:ChartTrackballBehavior.LineStyle>
+                    </chart:ChartTrackballBehavior>
+                </chart:SfCartesianChart.TrackballBehavior>
+
+                <chart:SfCartesianChart.XAxes>
+                    <!-- DateTimeCategoryAxis for discrete trading day plotting (no gaps for weekends/holidays) -->
+                    <chart:DateTimeCategoryAxis x:Name="xAxis"
+                                                Interval="1"
+                                                IntervalType="Months"
+                                                ShowMajorGridLines="False"
+                                                PlotOffsetStart="12"
+                                                PlotOffsetEnd="12"
+                                                EdgeLabelsDrawingMode="Center">
+                        <chart:DateTimeCategoryAxis.LabelStyle>
+                            <chart:ChartAxisLabelStyle LabelFormat="MMM"/>
+                        </chart:DateTimeCategoryAxis.LabelStyle>
+                    </chart:DateTimeCategoryAxis>
+                </chart:SfCartesianChart.XAxes>
+
+                <chart:SfCartesianChart.YAxes>
+                    <!-- Primary Y axis for Stock Price (OHLC / overlays) on the left -->
+                    <chart:NumericalAxis x:Name="primaryYAxis" Interval="10" Minimum="70" Maximum="130" 
+                                         PlotOffsetEnd="12"
+                                         EdgeLabelsDrawingMode="Center">
+                        <chart:NumericalAxis.Title>
+                            <chart:ChartAxisTitle Text="Stock Price ($)"/>
+                        </chart:NumericalAxis.Title>
+                        <chart:NumericalAxis.LabelStyle>
+                            <chart:ChartAxisLabelStyle LabelFormat="$0"/>
+                        </chart:NumericalAxis.LabelStyle>
+                    </chart:NumericalAxis>
+
+                    <!-- Secondary Y axis for oscillator / momentum / volume indicators on the right -->
+                    <chart:NumericalAxis x:Name="indicatorYAxis"
+                                         Name="indicatorAxis"
+                                         CrossesAt="{x:Static Member=sys:Double.MaxValue}" 
+                                         IsVisible="False"
+                                         ShowMajorGridLines="False"
+                                         PlotOffsetEnd="12"
+                                         EdgeLabelsDrawingMode="Center"
+                                         LabelCreated="IndicatorYAxis_LabelCreated">
+                        <chart:NumericalAxis.Title>
+                            <chart:ChartAxisTitle x:Name="indicatorAxisTitle" Text="Indicator Value" />
+                        </chart:NumericalAxis.Title>
+                    </chart:NumericalAxis>
+                </chart:SfCartesianChart.YAxes>
+
+                <chart:SfCartesianChart.Series>
+                    <chart:HiLoOpenCloseSeries x:Name="candle"
+                                        Label="AAPL"
+                                        ItemsSource="{Binding StockData}"
+                                        XBindingPath="Date"
+                                        Open="Value"
+                                        High="High"
+                                        Low="Low"
+                                        Close="Size"
+                                        EnableTooltip="False"
+                                        ShowTrackballLabel="True"
+                                        TrackballLabelTemplate="{StaticResource candleTrackballTemplate}"
+                                        EnableAnimation="False"/>
+                </chart:SfCartesianChart.Series>
+
+                <chart:SfCartesianChart.TechnicalIndicators>
+                    <!-- Populated dynamically from code-behind based on selected indicator type -->
+                </chart:SfCartesianChart.TechnicalIndicators>
+            </chart:SfCartesianChart>
+        </Border>
+    </localCore:SampleView.Content>
+
+    <localCore:SampleView.OptionView>
+        <ScrollView>
+            <VerticalStackLayout Padding="5" Spacing="4">
+                <!-- INDICATOR SELECTOR -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Indicator" VerticalOptions="Center" Margin="0"/>
+                    <Picker x:Name="indicatorPicker"
+                            Grid.Column="1"
+                            HorizontalOptions="End"
+                            WidthRequest="190"
+                            FontSize="13"
+                            TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                            BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}"
+                            SelectedIndexChanged="OnIndicatorChanged"/>
+                </Grid>
+
+                <!-- MOVING AVERAGE VALUE TYPE -->
+                <Grid x:Name="valueTypeRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Value Type" VerticalOptions="Center" Margin="0"/>
+                    <Picker x:Name="valueTypePicker"
+                            Grid.Column="1"
+                            HorizontalOptions="End"
+                            WidthRequest="120"
+                            FontSize="13"
+                            TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                            BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}"
+                            SelectedIndexChanged="OnValueTypeChanged"/>
+                </Grid>
+
+                <!-- PERIOD (SMA, EMA, TMA, Bollinger, RSI, Momentum, ATR) -->
+                <Grid x:Name="periodRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Period" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnPeriodDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"></Button>
+                        <Label x:Name="periodLabel" Text="14" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnPeriodIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"></Button>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- STANDARD DEVIATION (Bollinger) -->
+                <Grid x:Name="stdDevRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Std Deviation" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnStdDevDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                        <Label x:Name="stdDevLabel" Text="2" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnStdDevIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- K PERIOD (Stochastic) -->
+                <Grid x:Name="kPeriodRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="K Period" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnKPeriodDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                        <Label x:Name="kPeriodLabel" Text="3" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnKPeriodIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- D PERIOD (Stochastic) -->
+                <Grid x:Name="dPeriodRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="D Period" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnDPeriodDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                        <Label x:Name="dPeriodLabel" Text="5" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnDPeriodIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- SHORT PERIOD (MACD) -->
+                <Grid x:Name="shortPeriodRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Short Period" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnShortPeriodDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                        <Label x:Name="shortPeriodLabel" Text="12" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnShortPeriodIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- LONG PERIOD (MACD) -->
+                <Grid x:Name="longPeriodRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Long Period" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnLongPeriodDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                        <Label x:Name="longPeriodLabel" Text="26" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnLongPeriodIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- TRIGGER (MACD) -->
+                <Grid x:Name="triggerRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Period" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnTriggerDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                        <Label x:Name="triggerLabel" Text="9" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnTriggerIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- MACD TYPE -->
+                <Grid x:Name="macdTypeRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="MACD Type" VerticalOptions="Center" Margin="0"/>
+                    <Picker x:Name="macdTypePicker"
+                            Grid.Column="1"
+                            HorizontalOptions="End"
+                            WidthRequest="120"
+                            FontSize="13"
+                            TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                            BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}"
+                            SelectedIndexChanged="OnMACDTypeChanged"/>
+                </Grid>
+
+                <!-- OVERBOUGHT (RSI / Stochastic) -->
+                <Grid x:Name="overBoughtRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Overbought" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnOverBoughtDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                        <Label x:Name="overBoughtLabel" Text="70" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnOverBoughtIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- OVERSOLD (RSI / Stochastic) -->
+                <Grid x:Name="overSoldRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Oversold" VerticalOptions="Center" Margin="0"/>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="5">
+                        <Button Text="−"
+                                Clicked="OnOverSoldDecrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                        <Label x:Name="overSoldLabel" Text="30" WidthRequest="28"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                        <Button Text="+"
+                                Clicked="OnOverSoldIncrement"
+                                WidthRequest="32" HeightRequest="32" Padding="0" Margin="0"
+                                FontSize="16" CornerRadius="6"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- SHOW ZONES (RSI / Stochastic) -->
+                <Grid x:Name="showZonesRow" ColumnDefinitions="Auto,*" ColumnSpacing="3" Padding="0,4" HorizontalOptions="Fill">
+                    <Label Grid.Column="0" Text="Show Zones" VerticalOptions="Center" Margin="0"/>
+                    <CheckBox x:Name="showZonesCheck"
+                              Grid.Column="1"
+                              HorizontalOptions="End"
+                              IsChecked="True"
+                              CheckedChanged="OnShowZonesChanged"></CheckBox>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </localCore:SampleView.OptionView>
+</localCore:SampleView>

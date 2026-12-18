@@ -1,0 +1,14 @@
+<SyncfusionControls>
+	<ControlCategory Name="Data Visualization">
+		<Control Title="Polar Charts" StatusTag="Updated" Image="polarchart.png" ControlName="SfPolarChart" Description="Visualize the comparison of values and angles, facilitating data analysis using polar charts.">
+			<Category Title="Type">
+				<Sample StatusTag="Updated" SearchTags="polar area" Name="PolarArea" SampleName="PolarArea" Title="Area" CodeViewerPath="PolarChart/Type/"/>
+				<Sample StatusTag="Updated" SearchTags="polar line" Name="PolarLine" SampleName="PolarLine" Title="Line" CodeViewerPath="PolarChart/Type/"/>
+				<Sample StatusTag="New" SearchTags="polar column" Name="PolarColumn" SampleName="PolarColumn" Title="Column" CodeViewerPath="PolarChart/Type/"/>
+				<Sample StatusTag="New" SearchTags="polar stacking column, wind rose" Name="PolarStackingColumn" SampleName="PolarStackingColumn" Title="Stacking Column" CodeViewerPath="PolarChart/Type/"/>
+			</Category>
+			<Sample SearchTags="tooltip" Name="Tooltip" SampleName="Tooltip" Title="Tooltip" CodeViewerPath="PolarChart/Interaction/"/>
+			<Sample SearchTags="data Label" Name="DataLabel" SampleName="PolarDataLabel" Title="DataLabel" CodeViewerPath="PolarChart/DataLabel/"/>
+		</Control>
+	</ControlCategory>
+</SyncfusionControls>

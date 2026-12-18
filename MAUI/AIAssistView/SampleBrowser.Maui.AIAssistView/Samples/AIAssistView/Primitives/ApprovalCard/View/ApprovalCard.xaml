@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      xmlns:ai="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.ApprovalCard"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:ApprovalCardViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <Color x:Key="AcCanvasLight">#F5F3F8</Color>
+            <Color x:Key="AcCanvasDark">#121018</Color>
+            <Color x:Key="AcSurfaceLight">#FFFFFF</Color>
+            <Color x:Key="AcSurfaceDark">#1E1B24</Color>
+            <Color x:Key="AcBorderLight">#E0DCE6</Color>
+            <Color x:Key="AcBorderDark">#3A3544</Color>
+            <Color x:Key="AcTextLight">#1C1B1F</Color>
+            <Color x:Key="AcTextDark">#E6E1E5</Color>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Grid Padding="16" BackgroundColor="{AppThemeBinding Light={StaticResource AcCanvasLight}, Dark={StaticResource AcCanvasDark}}">
+            <Border Padding="16"
+                    MaximumWidthRequest="860"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Start"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource AcSurfaceLight}, Dark={StaticResource AcSurfaceDark}}"
+                    Stroke="{AppThemeBinding Light={StaticResource AcBorderLight}, Dark={StaticResource AcBorderDark}}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Approval request"
+                           FontSize="18"
+                           FontFamily="Roboto-Medium"
+                           TextColor="{AppThemeBinding Light={StaticResource AcTextLight}, Dark={StaticResource AcTextDark}}" />
+                    <!-- The single primitive. It shows the current request, then the approved action's result. -->
+                    <ai:ToolApprovalCardView IsVisible="{Binding IsCardVisible, Source={x:Reference viewModel}}">
+                        <ai:ToolApprovalCardView.Behaviors>
+                            <local:ToolApprovalCardBindingBehavior Part="{Binding CurrentRequest, Source={x:Reference viewModel}}" />
+                        </ai:ToolApprovalCardView.Behaviors>
+                    </ai:ToolApprovalCardView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

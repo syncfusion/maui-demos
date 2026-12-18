@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      xmlns:ai="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      xmlns:markdown="clr-namespace:Syncfusion.Maui.MarkdownViewer;assembly=Syncfusion.Maui.MarkdownViewer"
+                      xmlns:popup="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.CitationViewer"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:CitationViewerViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <Color x:Key="CvCanvasLight">#F5F3F8</Color>
+            <Color x:Key="CvCanvasDark">#121018</Color>
+            <Color x:Key="CvSurfaceLight">#FFFFFF</Color>
+            <Color x:Key="CvSurfaceDark">#1E1B24</Color>
+            <Color x:Key="CvBorderLight">#E0DCE6</Color>
+            <Color x:Key="CvBorderDark">#3A3544</Color>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Grid RowDefinitions="Auto,Auto"
+              RowSpacing="12"
+              Padding="16"
+              MaximumWidthRequest="900"
+              HorizontalOptions="Fill"
+              BackgroundColor="{AppThemeBinding Light={StaticResource CvCanvasLight}, Dark={StaticResource CvCanvasDark}}">
+
+            <!-- Answer with inline citation markers -->
+            <Border Grid.Row="0"
+                    Padding="20"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    HeightRequest="600"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource CvSurfaceLight}, Dark={StaticResource CvSurfaceDark}}"
+                    Stroke="{AppThemeBinding Light={StaticResource CvBorderLight}, Dark={StaticResource CvBorderDark}}">
+                <ScrollView>
+                    <markdown:SfMarkdownViewer Source="{Binding Answer, Source={x:Reference viewModel}}" HeightRequest="600" />
+                </ScrollView>
+            </Border>
+
+            <!-- Primitive CitationViewer at the bottom. Bindings go through the page ViewModel, not the chip's own context. -->
+            <ai:SfCitationViewer x:Name="citationChip"
+                                 Grid.Row="1"
+                                 HorizontalOptions="Start"
+                                 Sources="{Binding Sources, Source={x:Reference viewModel}}" />
+
+            <!-- The chip's SourcePreviewView is loaded into the popup content when a citation is selected -->
+            <popup:SfPopup IsOpen="{Binding IsPreviewOpen, Source={x:Reference viewModel}, Mode=TwoWay}"
+                           ShowHeader="False"
+                           ShowFooter="False"
+                           WidthRequest="420"
+                           HeightRequest="520">
+                <popup:SfPopup.ContentTemplate>
+                    <DataTemplate>
+                        <ContentView Content="{Binding SourcePreviewView, Source={x:Reference citationChip}}" />
+                    </DataTemplate>
+                </popup:SfPopup.ContentTemplate>
+            </popup:SfPopup>
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

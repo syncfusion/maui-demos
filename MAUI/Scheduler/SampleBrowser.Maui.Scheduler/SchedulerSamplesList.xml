@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+  <ControlCategory Name="Calendar">
+    <Control Title="Scheduler" Image="scheduler.png" ControlName="SfScheduler" Description="Allows you to easily visualize and schedule appointments." StatusTag="Updated">
+	  <Sample Title="Getting Started" SampleName="GettingStarted" StatusTag="Updated" WhatsNew="This sample demonstrates customizing the view order, hiding the all\-day section, showing the current time label, extending the current time indicator over previous dates, and drawing the indicator above or below appointments in the .NET MAUI Scheduler." CodeViewerPath="Scheduler/GettingStarted/" VideoLink="https://www.youtube.com/watch?v=Io2ElO8ORSQ"/> <!--Description="This sample showcases the schedule views such as day, week, workweek and month views with scheduler appointments added. It also showcases the date navigation restriction within min and max schedule date range." SearchTags="scheduler"/>-->
+      <Sample  SampleName="TimelineViews" Title="Timeline Views" StatusTag="Updated" WhatsNew="This sample demonstrates adjusting the appointment height in the timeline day, timeline week, timeline work week, and timeline month views of the .NET MAUI Scheduler" CodeViewerPath="Scheduler/TimelineViews/" VideoLink="https://www.youtube.com/watch?v=QZJ_fcuym64" /> <!--Description="This sample showcases the scheduler timeline day, timeline week, timeline work week and timeline month views. It also showcases the capabilities of creating recurring appointments on daily, weekly, monthly, and yearly intervals in timeline day, timeline week, timeline work week and timeline month views, creating the recurrence appointment with exception date and changed occurrence of recurring series appointments."/>-->
+      <Sample  SampleName="RecursiveAppointments" Title="Recursive Appointments" CodeViewerPath="Scheduler/RecursiveAppointments/" VideoLink="https://www.youtube.com/watch?v=2QRyCBIVKFk"/> <!--Description="This sample showcases the capabilities of creating recurring appointments on daily, weekly, monthly, and yearly intervals in day, week, workweek and month views."/>-->
+		<Category Title="Resources" StatusTag="Updated">
+			<SubCategory Platforms="Windows,Mac">
+				<Sample SampleName="HorizontalGrouping" Title="Horizontal Grouping" CodeViewerPath="Scheduler/ResourceView/View"/>
+			</SubCategory>
+			<SubCategory Platforms="Windows,Mac">
+				<Sample SampleName="DateWiseGrouping" Title="Date-wise Grouping" CodeViewerPath="Scheduler/ResourceView/View"/>
+			</SubCategory>
+			<SubCategory Platforms="Android,iOS">
+				<Sample SampleName="AdaptiveResourceGrouping" Title="Adaptive-ResourceView Grouping" CodeViewerPath="Scheduler/ResourceView/View"/>
+			</SubCategory>
+			<SubCategory StatusTag="Updated">
+				<Sample SampleName="ResourceView" Title="Timeline Grouping" WhatsNew="This sample demonstrates enabling sticky resource rows in the timeline views of the .NET MAUI Scheduler" CodeViewerPath="Scheduler/ResourceView/View"/>
+			</SubCategory>
+			<SubCategory Platforms="Windows,Mac">
+				<Sample SampleName="MonthGrouping" Title="Month Grouping" CodeViewerPath="Scheduler/ResourceView/View"/>
+			</SubCategory>
+		</Category>
+		<Category Title="Hierarchical Resources">
+			<SubCategory Platforms="Windows,Mac">
+				<Sample SampleName="HorizontalHierarchicalGrouping" Title="Horizontal Grouping" CodeViewerPath="Scheduler/HierarchicalResourceView/View/"/>
+			</SubCategory>
+			<SubCategory Platforms="Android,iOS">
+				<Sample SampleName="HierarchicalAdaptiveResourceGrouping" Title="AdaptiveResource Grouping" CodeViewerPath="Scheduler/HierarchicalResourceView/View/"/>
+			</SubCategory>
+			<SubCategory StatusTag="Updated">
+				<Sample SampleName="TimelineHierarchicalGrouping" WhatsNew="This sample demonstrates timeline hierarchical resource grouping with a customizable resource header title in the .NET MAUI Scheduler" Title="Timeline Grouping" CodeViewerPath="Scheduler/HierarchicalResourceView/View/"/>
+			</SubCategory>
+		</Category>
+	  <Sample SampleName="AppointmentEditor" Title="Appointment Editor" StatusTag="Updated" WhatsNew="This sample demonstrates the built-in appointment editor validation support with required field rules, description length constraints, and end time validation in the .NET MAUI Scheduler" CodeViewerPath="Scheduler/AppointmentEditor/"/> <!--Description="This sample showcases the scheduler appointment editor."/>-->
+	  <Sample SampleName="AppointmentTooltip" Title="Appointment Tooltip" WhatsNew="This sample demonstrates tooltip support for the header in the .NET MAUI Scheduler" StatusTag="Updated" CodeViewerPath="Scheduler/AppointmentTooltip/"/> <!--Description="This sample showcases the scheduler appointment tooltip."/>-->
+	  <Sample SampleName="DragAndDrop" Title="Drag and Drop" CodeViewerPath="Scheduler/DragAndDrop/"/>
+	  <Sample SampleName="Resize" Title="Appointment Resize" Platforms="Windows,Mac" CodeViewerPath="Scheduler/Resize/"/>
+	  <Sample SampleName="AgendaView" Title="Agenda View" CodeViewerPath="Scheduler/AgendaView/"/> <!--Description="This sample showcases the scheduler agenda view."/>-->
+      <Sample SampleName="MonthAgendaView" Title="Month Agenda View" CodeViewerPath="Scheduler/MonthAgendaView/"/>
+      <Sample SampleName="MonthInlineView" Title="Month Inline View" CodeViewerPath="Scheduler/MonthInlineView/"/>
+      <Sample SampleName="SpecialTimeRegion" Title="Special Time Region" CodeViewerPath="Scheduler/SpecialTimeRegion/"/>  <!--Description="This sample showcases the capabilities of highlighting specific regions in timeslot cells and restricting user interactions such as selection, appointment creations the appearance of highlighted timeslot cells."/>-->
+      <Sample SampleName="LoadOnDemand" Title="Load on Demand" CodeViewerPath="Scheduler/LoadOnDemand/"/>  <!--Description="This sample showcases the appointment on demand loading capability of the scheduler with business event object binding"/>-->
+      <Sample SampleName="CalendarType" Title="Calendar Type" CodeViewerPath="Scheduler/CalendarType/"/>  <!--Description="This sample showcases the different types of calendar types."/>-->
+      <Sample SampleName="HeatMap" Title="Heat Map" CodeViewerPath="Scheduler/MonthCellCustomization/"/>  <!--Description="This sample showcases the customization capabilities of a scheduler month cell."/>-->
+      <Sample SampleName="AppearanceCustomization" Title="Customization" CodeViewerPath="Scheduler/AppearanceCustomization/"/>  <!--Description="This sample showcases the customization capabilities of the scheduler appointment view."/>-->
+	  <Sample Title="Context Menu" SampleName="ContextMenu" CodeViewerPath="Scheduler/ContextMenu/"/> 
+	  <Sample Title="Clipboard" SampleName="Clipboard" CodeViewerPath="Scheduler/Clipboard/"/>
+	  <Sample SampleName="MajorAndMinorTick" Title="Major and Minor Tick" CodeViewerPath="Scheduler/MajorAndMinorTick/"/>
+	  <Sample SampleName="ICSExportImport" Title="Export and Import ICS" CodeViewerPath="Scheduler/ICSExportImport/"/>
+	  <Sample SampleName="LimitConcurrentEvent" Title="Limit Concurrent Event" CodeViewerPath="Scheduler/LimitConcurrentEvent/"/>
+	  <Sample SampleName="EventBuffer" Title="Event Buffer Support" StatusTag="New" WhatsNew="This sample demonstrates buffer time before and after appointments for resource-based healthcare scheduling in the .NET MAUI Scheduler." CodeViewerPath="Scheduler/EventBuffer/"/>
+	  <Sample SampleName="AllowOverlap" Title="Allow Overlap" CodeViewerPath="Scheduler/AllowOverlap/"/>
+	  <Sample Title="Appointment Actions" SampleName="AppointmentActions" CodeViewerPath="Scheduler/AppointmentActions/"/>		
+	  <Sample Title="Holiday Calendar" SampleName="HolidayCalendar" CodeViewerPath="Scheduler/HolidayCalendar/"/>
+	  <Sample Title="Appointment Style" SampleName="AppointmentStyle" StatusTag="New" WhatsNew="This sample demonstrates event style support for appointments in the timeline views of the .NET MAUI Scheduler" CodeViewerPath="Scheduler/AppointmentStyle/"/>
+	  <Sample Title="Cell Padding" SampleName="CellRightAndBottomPadding" StatusTag="New" WhatsNew="This sample demonstrates Cell Right and Bottom Padding support in the .NET MAUI Scheduler" CodeViewerPath="Scheduler/CellRightAndBottomPadding/"/>
+	  <Sample Title="Time-Based Rendering" SampleName="RenderAppointmentsBasedOnTime" StatusTag="New" WhatsNew="This sample demonstrates rendering Month and Timeline Month view appointments based on their actual start and end times in the .NET MAUI Scheduler" CodeViewerPath="Scheduler/RenderAppointmentsBasedOnTime/"/>
+	</Control>
+  </ControlCategory>
+</SyncfusionControls>

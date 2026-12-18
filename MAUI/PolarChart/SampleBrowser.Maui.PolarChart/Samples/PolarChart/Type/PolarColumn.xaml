@@ -1,0 +1,93 @@
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleBrowser.Maui.PolarChart.SfPolarChart.PolarColumn"
+             xmlns:local="clr-namespace:SampleBrowser.Maui.PolarChart.SfPolarChart"
+             xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+             xmlns:chart="http://schemas.syncfusion.com/maui"
+             x:DataType="local:ViewModel">
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <local:PolarChartColorResources/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <chart:SfPolarChart x:Name="Chart" HorizontalOptions="Fill" VerticalOptions="Fill"
+                            GridLineType="Circle" StartAngle="Rotate270" PaletteBrushes="{AppThemeBinding Default={StaticResource PaletteBrushesLight3}, Dark={StaticResource PaletteBrushesDark3}}">
+
+            <chart:SfPolarChart.Title>
+                <Label Text="Hornsea Offshore Average Wind and Peak Wind Analysis (km/h)" HorizontalTextAlignment="Center" LineBreakMode="WordWrap"
+                       FontSize="18"/>
+            </chart:SfPolarChart.Title>
+
+            <chart:SfPolarChart.BindingContext>
+                <local:ViewModel x:Name="viewModel"/>
+            </chart:SfPolarChart.BindingContext>
+
+            <chart:SfPolarChart.PrimaryAxis>
+                <chart:CategoryAxis>
+                    <chart:CategoryAxis.LabelStyle>
+                        <chart:ChartAxisLabelStyle FontSize="{OnPlatform Android=10, iOS=10, Default=12}"/>
+                    </chart:CategoryAxis.LabelStyle>
+                </chart:CategoryAxis>
+            </chart:SfPolarChart.PrimaryAxis>
+
+            <chart:SfPolarChart.SecondaryAxis>
+                <chart:NumericalAxis EdgeLabelsDrawingMode="Center" Minimum="0" Maximum="60" Interval="10"
+                                     ShowMinorGridLines="False">
+                    <chart:NumericalAxis.LabelStyle>
+                        <chart:ChartAxisLabelStyle LabelFormat="0" FontSize="{OnPlatform Android=9, iOS=9, Default=12}" TextColor="{AppThemeBinding Default=Black, Dark=White}" />
+                    </chart:NumericalAxis.LabelStyle>
+                </chart:NumericalAxis>
+            </chart:SfPolarChart.SecondaryAxis>
+            <chart:SfPolarChart.Legend>
+                <chart:ChartLegend  />
+            </chart:SfPolarChart.Legend>
+
+            <chart:SfPolarChart.TooltipBehavior>
+                <chart:ChartTooltipBehavior/>
+            </chart:SfPolarChart.TooltipBehavior>
+
+            <chart:PolarColumnSeries x:Name="column1" Label="Average Wind" ItemsSource="{Binding WindSpeedData}" XBindingPath="Category"  YBindingPath="Value1"
+                                     EnableTooltip="True" LegendIcon="SeriesType" ShowMarkers="False" />
+            <chart:PolarColumnSeries x:Name="column2" Label="Peak Wind" ItemsSource="{Binding WindSpeedData}" XBindingPath="Category"  YBindingPath="Value2"
+                                     EnableTooltip="True" LegendIcon="SeriesType" ShowMarkers="False" />
+
+        </chart:SfPolarChart>
+    </localCore:SampleView.Content>
+
+    <localCore:SampleView.OptionView>
+        <Grid>
+            <VerticalStackLayout Spacing="5">
+                <HorizontalStackLayout>
+                    <Label Text="Angle      :" HorizontalOptions="Center" VerticalOptions="Center" 
+                           FontFamily="Helvetica" Padding="5" FontSize="14" Margin="0,0,4,0"/>
+                    <Picker ItemsSource="{Binding Source={x:Reference viewModel},Path=PolarAngle}"
+                            TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                            BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}"
+                            SelectedIndex="3" SelectedIndexChanged="Angle_SelectedIndexChanged"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout>
+                    <Label Text="Grid Line :" HorizontalOptions="Center" VerticalOptions="Center" 
+                           FontFamily="Helvetica" Padding="5" FontSize="14" Margin="0,0,4,0"/>
+                    <Picker x:Name="gridLinePicker"
+                            TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                            BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}"
+                            SelectedIndex="0" SelectedIndexChanged="GridLine_SelectedIndexChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Circle</x:String>
+                                <x:String>Polygon</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+    </localCore:SampleView.OptionView>
+
+</localCore:SampleView>

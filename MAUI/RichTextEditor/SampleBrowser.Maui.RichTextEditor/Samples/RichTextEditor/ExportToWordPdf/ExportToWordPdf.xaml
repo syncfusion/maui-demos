@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:button="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+                      xmlns:rte="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Syncfusion.Maui.RichTextEditor"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.RichTextEditor.RichTextEditor"
+                      x:Class="SampleBrowser.Maui.RichTextEditor.RichTextEditor.ExportToWordPdf"
+                      BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight},
+                                      Dark={StaticResource BackgroundDark}}">
+
+    <localCore:SampleView.BindingContext>
+        <local:ExportToWordPdfViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <Grid RowDefinitions="*">
+        <Grid.Padding>
+            <OnPlatform x:TypeArguments="Thickness">
+                <On Platform="Android, iOS"
+                    Value="10" />
+                <On Platform="WinUI, MacCatalyst"
+                    Value="16,8" />
+            </OnPlatform>
+        </Grid.Padding>
+
+        <rte:SfRichTextEditor TValue="HTML"
+                              Value="{Binding HtmlContent, Mode=TwoWay}"
+                              ToolbarPosition="Top"
+                              PdfExported="OnPdfExported"
+                              WordExported="OnWordExported"
+                              MarkdownExported="OnMarkdownExported">
+            <rte:SfRichTextEditor.ExportPdfSettings>
+                <rte:RichTextEditorExportPdfSettings ServiceUrl="https://blazor.syncfusion.com/services/production/api/RichTextEditor/ExportToPdf"/>
+            </rte:SfRichTextEditor.ExportPdfSettings>
+            <rte:SfRichTextEditor.WordSettings>
+                <rte:RichTextEditorWordSettings ImportServiceUrl="https://services.syncfusion.com/js/production/api/RichTextEditor/ImportFromWord" 
+                                                ExportServiceUrl="https://services.syncfusion.com/js/production/api/RichTextEditor/ExportToDocx"/>
+            </rte:SfRichTextEditor.WordSettings>
+            <rte:SfRichTextEditor.ToolbarItems>
+                <rte:RichTextToolbarItem Type="Undo" />
+                <rte:RichTextToolbarItem Type="Redo" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="ImportWord" />
+                <rte:RichTextToolbarItem Type="ImportMarkdown" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="ExportWord" />
+                <rte:RichTextToolbarItem Type="ExportMarkdown" />
+                <rte:RichTextToolbarItem Type="ExportPdf" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="Bold" />
+                <rte:RichTextToolbarItem Type="Italic" />
+                <rte:RichTextToolbarItem Type="Underline" />
+                <rte:RichTextToolbarItem Type="ParagraphFormat" />
+                <rte:RichTextToolbarItem Type="Alignment" />
+                <rte:RichTextToolbarItem Type="BlockQuote" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="NumberList" />
+                <rte:RichTextToolbarItem Type="BulletList" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="ClearFormat" />
+                <rte:RichTextToolbarItem Type="InlineCode" />
+            </rte:SfRichTextEditor.ToolbarItems>
+        </rte:SfRichTextEditor>
+    </Grid>
+</localCore:SampleView>

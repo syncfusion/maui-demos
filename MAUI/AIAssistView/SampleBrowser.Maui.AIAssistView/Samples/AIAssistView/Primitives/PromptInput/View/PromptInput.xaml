@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      xmlns:ai="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.PromptInput"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:PromptInputViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PiCanvasLight">#F5F3F8</Color>
+            <Color x:Key="PiCanvasDark">#121018</Color>
+            <Color x:Key="PiSurfaceLight">#FFFFFF</Color>
+            <Color x:Key="PiSurfaceDark">#1E1B24</Color>
+            <Color x:Key="PiBorderLight">#E0DCE6</Color>
+            <Color x:Key="PiBorderDark">#3A3544</Color>
+            <Color x:Key="PiTextLight">#1C1B1F</Color>
+            <Color x:Key="PiTextDark">#E6E1E5</Color>
+            <Color x:Key="PiMutedLight">#49454F</Color>
+            <Color x:Key="PiMutedDark">#CAC4D0</Color>
+            <Color x:Key="PiUserBubbleLight">#EADDFF</Color>
+            <Color x:Key="PiUserBubbleDark">#4F378B</Color>
+            <Color x:Key="PiAccent">#6750A4</Color>
+
+            <local:ImageExtensionConverter x:Key="IsImage" />
+
+            <!-- Attachment item shown inside a request: image thumbnail or file card, chosen by extension. -->
+            <DataTemplate x:Key="PromptAttachmentTemplate">
+                <Border Padding="8"
+                        HorizontalOptions="Start"
+                        MaximumWidthRequest="300"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource PiSurfaceLight}, Dark={StaticResource PiSurfaceDark}}"
+                        Stroke="{AppThemeBinding Light={StaticResource PiBorderLight}, Dark={StaticResource PiBorderDark}}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Grid>
+                        <!-- Image attachment: thumbnail -->
+                        <HorizontalStackLayout Spacing="10" IsVisible="{Binding FileExtension, Converter={StaticResource IsImage}}">
+                            <Image Source="{Binding FilePreviewIcon}" WidthRequest="64" HeightRequest="64" Aspect="AspectFill" />
+                            <Label Text="{Binding FileName}" FontSize="13" LineBreakMode="MiddleTruncation" MaximumWidthRequest="200" VerticalTextAlignment="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource PiTextLight}, Dark={StaticResource PiTextDark}}" />
+                        </HorizontalStackLayout>
+                        <!-- File attachment: icon, name and extension -->
+                        <HorizontalStackLayout Spacing="10" IsVisible="{Binding FileExtension, Converter={StaticResource IsImage}, ConverterParameter=Invert}">
+                            <Image Source="{Binding FilePreviewIcon}" WidthRequest="32" HeightRequest="32" />
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding FileName}" FontSize="14" FontFamily="Roboto-Medium" LineBreakMode="MiddleTruncation" MaximumWidthRequest="220"
+                                       TextColor="{AppThemeBinding Light={StaticResource PiTextLight}, Dark={StaticResource PiTextDark}}" />
+                                <Label Text="{Binding FileExtension}" FontSize="11"
+                                       TextColor="{AppThemeBinding Light={StaticResource PiMutedLight}, Dark={StaticResource PiMutedDark}}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+
+            <!-- Transcript entry. A user request holds its text and attachments on the right; replies are on the left. -->
+            <DataTemplate x:Key="MessageTemplate">
+                <Grid Padding="0,6">
+                    <Border x:Name="bubble"
+                            Padding="14,10"
+                            MaximumWidthRequest="560"
+                            HorizontalOptions="Start"
+                            StrokeThickness="1"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource PiSurfaceLight}, Dark={StaticResource PiSurfaceDark}}"
+                            Stroke="{AppThemeBinding Light={StaticResource PiBorderLight}, Dark={StaticResource PiBorderDark}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsUser}" Value="True">
+                                <Setter Property="HorizontalOptions" Value="End" />
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PiUserBubbleLight}, Dark={StaticResource PiUserBubbleDark}}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <VerticalStackLayout Spacing="8">
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Attachments}"
+                                                 BindableLayout.ItemTemplate="{StaticResource PromptAttachmentTemplate}"
+                                                 Spacing="6"
+                                                 IsVisible="{Binding HasAttachments}" />
+                            <Label Text="{Binding Text}"
+                                   FontSize="15"
+                                   LineBreakMode="WordWrap"
+                                   IsVisible="{Binding HasText}"
+                                   TextColor="{AppThemeBinding Light={StaticResource PiTextLight}, Dark={StaticResource PiTextDark}}" />
+                            <Label Text="{Binding Timestamp}" FontSize="11"
+                                   TextColor="{AppThemeBinding Light={StaticResource PiMutedLight}, Dark={StaticResource PiMutedDark}}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Grid RowDefinitions="*,Auto"
+              RowSpacing="8"
+              Padding="16"
+              MaximumWidthRequest="900"
+              HorizontalOptions="Fill"
+              BackgroundColor="{AppThemeBinding Light={StaticResource PiCanvasLight}, Dark={StaticResource PiCanvasDark}}">
+
+            <!-- Row 1: transcript of user requests, attachments and replies -->
+            <CollectionView Grid.Row="0"
+                            ItemsSource="{Binding Messages, Source={x:Reference viewModel}}"
+                            ItemTemplate="{StaticResource MessageTemplate}"
+                            BackgroundColor="Transparent">
+                <CollectionView.Behaviors>
+                    <local:AutoScrollToLastItemBehavior />
+                </CollectionView.Behaviors>
+            </CollectionView>
+
+            <!-- Row 2: PromptInput fixed at the bottom. Its own attachment rendering is used; no custom attachment template. -->
+            <ai:SfPromptInputView Grid.Row="1"
+                                  Placeholder="Ask anything..."
+                                  InputText="{Binding InputText, Source={x:Reference viewModel}, Mode=TwoWay}"
+                                  Attachments="{Binding PendingAttachments, Source={x:Reference viewModel}}"
+                                  SendPromptCommand="{Binding SendPromptCommand, Source={x:Reference viewModel}}"
+                                  IsGeneratingResponse="{Binding IsGenerating, Source={x:Reference viewModel}}"
+                                  StopRespondingCommand="{Binding StopRespondingCommand, Source={x:Reference viewModel}}"
+                                  EnableStopResponding="True"
+                                  MaxLines="6" />
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

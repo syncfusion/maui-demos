@@ -1,0 +1,99 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Type\PolarArea.xaml.cs">
+			<Link>Samples\PolarChart\Type\PolarArea.xaml.cs</Link>
+			<DependentUpon>PolarArea.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Type\PolarLine.xaml.cs">
+			<Link>Samples\PolarChart\Type\PolarLine.xaml.cs</Link>
+			<DependentUpon>PolarLine.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Type\PolarColumn.xaml.cs">
+			<Link>Samples\PolarChart\Type\PolarColumn.xaml.cs</Link>
+			<DependentUpon>PolarColumn.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Type\PolarStackingColumn.xaml.cs">
+			<Link>Samples\PolarChart\Type\PolarStackingColumn.xaml.cs</Link>
+			<DependentUpon>PolarStackingColumn.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\DataLabel\PolarDataLabel.xaml.cs">
+			<Link>Samples\PolarChart\DataLabel\PolarDataLabel.xaml.cs</Link>
+			<DependentUpon>PolarDataLabel.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\PolarChartResource\PolarChartColorResources.xaml.cs">
+			<Link>Samples\PolarChart\PolarChartResource\PolarChartColorResources.xaml.cs</Link>
+			<DependentUpon>PolarChartColorResources.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Interaction\Tooltip.xaml.cs">
+			<Link>Samples\PolarChart\Interaction\Tooltip.xaml.cs</Link>
+			<DependentUpon>Tooltip.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\ViewModel\BaseViewModel.cs">
+			<Link>Samples\PolarChart\ViewModel\BaseViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\ViewModel\Model.cs">
+			<Link>Samples\PolarChart\ViewModel\Model.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\ViewModel\ViewModel.cs">
+			<Link>Samples\PolarChart\ViewModel\ViewModel.cs</Link>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="$(MSBuildThisFileDirectory)\PolarChartSamplesList.xml" >
+			<Link>PolarChartSamplesList.xml</Link>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Type\PolarArea.xaml">
+			<Link>\Samples\PolarChart\Type\PolarArea.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Type\PolarLine.xaml">
+			<Link>\Samples\PolarChart\Type\PolarLine.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Type\PolarColumn.xaml">
+			<Link>\Samples\PolarChart\Type\PolarColumn.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Type\PolarStackingColumn.xaml">
+			<Link>\Samples\PolarChart\Type\PolarStackingColumn.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\DataLabel\PolarDataLabel.xaml">
+			<Link>\Samples\PolarChart\DataLabel\PolarDataLabel.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\Interaction\Tooltip.xaml">
+			<Link>\Samples\PolarChart\Interaction\Tooltip.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\PolarChart\PolarChartResource\PolarChartColorResources.xaml">
+			<Link>Samples\PolarChart\PolarChartResource\PolarChartColorResources.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+</Project>

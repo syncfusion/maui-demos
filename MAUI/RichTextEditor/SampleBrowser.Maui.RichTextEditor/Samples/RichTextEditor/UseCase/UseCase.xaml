@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:button="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+                      xmlns:core="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+                      xmlns:rte="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Syncfusion.Maui.RichTextEditor"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.RichTextEditor.RichTextEditor"
+                      x:Class="SampleBrowser.Maui.RichTextEditor.RichTextEditor.UseCase"
+                      BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight},
+                                      Dark={StaticResource BackgroundDark}}">
+
+    <localCore:SampleView.BindingContext>
+        <local:UseCaseViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <Color x:Key="CardBorder">#CAC4D0</Color>
+            <Color x:Key="CardBorderDark">#49454F</Color>
+
+            <Style x:Key="PrimaryTextStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#111827, Dark=#E6E1E5}" />
+            </Style>
+
+            <Style x:Key="SecondaryTextStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#6B7280, Dark=#CAC4D0}" />
+            </Style>
+
+            <Style x:Key="SerifTextStyle" TargetType="Label" BasedOn="{StaticResource PrimaryTextStyle}">
+                <Setter Property="FontFamily" Value="Times New Roman" />
+            </Style>
+
+            <Style x:Key="LikeLabelStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="DeepPink" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="DislikeLabelStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#374151, Dark=#CAC4D0}" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="TagBorderStyle" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#E5E7EB, Dark=#3A383E}" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 4" />
+                <Setter Property="Padding" Value="14,4" />
+                <Setter Property="Margin" Value="0,0,8,0" />
+            </Style>
+
+            <Style x:Key="DividerStyle" TargetType="BoxView">
+                <Setter Property="HeightRequest" Value="1" />
+                <Setter Property="Color" Value="{AppThemeBinding Light=#D1D5DB, Dark=#49454F}" />
+            </Style>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <Grid RowDefinitions="*,Auto,Auto" Padding="16,8,16,12" RowSpacing="12">
+
+        <ScrollView x:Name="answersScrollView" Grid.Row="0">
+            <VerticalStackLayout Spacing="12">
+
+                <!-- Question -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <core:SfAvatarView ContentType="Initials"
+                                       InitialsType="SingleCharacter"
+                                       AvatarName="{Binding Author}"
+                                       AvatarShape="Circle"
+                                       AvatarSize="Small"
+                                       Background="#6750A4"
+                                       InitialsColor="White"
+                                       VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{Binding Author}" FontSize="14" VerticalOptions="Center"
+                           Style="{StaticResource PrimaryTextStyle}" />
+                </Grid>
+
+                <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16"
+                       Style="{StaticResource SerifTextStyle}" />
+                <Label Text="{Binding PostedDate}" Style="{StaticResource SecondaryTextStyle}" />
+                <Label Text="{Binding Content}" Style="{StaticResource PrimaryTextStyle}" />
+
+                <HorizontalStackLayout Spacing="0">
+                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Tags}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border Style="{StaticResource TagBorderStyle}">
+                                    <Label Text="{Binding .}" Style="{StaticResource PrimaryTextStyle}" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                    <Label FontFamily="MauiMaterialAssets"
+                           Text="&#xE7A3; Like"
+                           Style="{StaticResource LikeLabelStyle}" 
+                           Margin="16,0,0,0" />
+                    <Label FontFamily="MauiMaterialAssets"
+                           VerticalOptions="Center"
+                           Text="&#xE7A4; Like"
+                           Style="{StaticResource DislikeLabelStyle}"
+                           Margin="16,0,0,0" />
+                </HorizontalStackLayout>
+
+                <BoxView Style="{StaticResource DividerStyle}" Margin="0,4,0,0" />
+
+                <!-- Answers -->
+                <Label Text="{Binding AnswersHeader}" Style="{StaticResource SerifTextStyle}"
+                       TextColor="{AppThemeBinding Light=#6B7280, Dark=#CAC4D0}" />
+
+                <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Answers}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="local:AnswerItem">
+                            <VerticalStackLayout Spacing="12">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <core:SfAvatarView ContentType="Initials"
+                                                       InitialsType="DoubleCharacter"
+                                                       AvatarName="{Binding Author}"
+                                                       AvatarShape="Circle"
+                                                       AvatarSize="Small"
+                                                       Background="#006E1C"
+                                                       InitialsColor="White"
+                                                       VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                        <Label Text="{Binding Author}" Style="{StaticResource SerifTextStyle}" />
+                                        <Label Text="{Binding PostedOn, StringFormat='Answered on {0}'}"
+                                               Style="{StaticResource SecondaryTextStyle}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <WebView Source="{Binding HtmlSource}" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1B1F}" HeightRequest="24" Navigated="OnAnswerWebViewNavigated" />
+                                <HorizontalStackLayout Spacing="16">
+                                    <Label FontFamily="MauiMaterialAssets"
+                                           Text="&#xE7A3; Like"
+                                           Style="{StaticResource LikeLabelStyle}" />
+                                    <Label FontFamily="MauiMaterialAssets"
+                                           VerticalOptions="Center"
+                                           Text="&#xE7A4; Like"
+                                           Style="{StaticResource DislikeLabelStyle}" />
+                                </HorizontalStackLayout>
+                                <BoxView Style="{StaticResource DividerStyle}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Reply editor: fixed, outside the scroll area -->
+        <rte:SfRichTextEditor x:Name="ReplyEditor"
+                              Grid.Row="1"
+                              HeightRequest="170"
+                              IsGrouped="True"
+                              Placeholder="Write a reply"
+                              ToolbarPosition="Top"
+                              TValue="HTML"
+                              Value="{Binding ReplyContent, Mode=TwoWay}">
+            <rte:SfRichTextEditor.ToolbarItems>
+                <rte:RichTextToolbarItem Type="Bold" />
+                <rte:RichTextToolbarItem Type="Italic" />
+                <rte:RichTextToolbarItem Type="Underline" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="ParagraphFormat" />
+                <rte:RichTextToolbarItem Type="Alignment" />
+                <rte:RichTextToolbarItem Type="BlockQuote" />
+                <rte:RichTextToolbarItem Type="NumberList" />
+                <rte:RichTextToolbarItem Type="BulletList" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="Hyperlink" />
+                <rte:RichTextToolbarItem Type="Image" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="CodeBlock" />
+                <rte:RichTextToolbarItem Type="Undo" />
+                <rte:RichTextToolbarItem Type="Redo" />
+            </rte:SfRichTextEditor.ToolbarItems>
+        </rte:SfRichTextEditor>
+
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Spacing="12">
+            <button:SfButton Text="Cancel"
+                             Command="{Binding CancelCommand}"
+                             WidthRequest="80"
+                             HeightRequest="36"
+                             CornerRadius="4"
+                             Background="Transparent"
+                             Stroke="{AppThemeBinding Light=#D1D5DB, Dark=#938F99}"
+                             StrokeThickness="1"
+                             TextColor="{AppThemeBinding Light=#111827, Dark=#E6E1E5}" />
+            <button:SfButton Text="Reply"
+                             Command="{Binding ReplyCommand}"
+                             WidthRequest="70"
+                             HeightRequest="36"
+                             CornerRadius="4"
+                             Background="#4F46E5"
+                             TextColor="White" />
+        </HorizontalStackLayout>
+    </Grid>
+</localCore:SampleView>

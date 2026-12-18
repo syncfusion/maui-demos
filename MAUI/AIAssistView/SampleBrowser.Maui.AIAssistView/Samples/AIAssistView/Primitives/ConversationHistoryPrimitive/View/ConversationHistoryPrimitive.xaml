@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      xmlns:ai="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.ConversationHistoryPrimitive"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:ConversationHistoryViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <Color x:Key="ChCanvasLight">#F5F3F8</Color>
+            <Color x:Key="ChCanvasDark">#121018</Color>
+            <Color x:Key="ChSurfaceLight">#FFFFFF</Color>
+            <Color x:Key="ChSurfaceDark">#1E1B24</Color>
+            <Color x:Key="ChBorderLight">#E0DCE6</Color>
+            <Color x:Key="ChBorderDark">#3A3544</Color>
+            <Color x:Key="ChTextLight">#1C1B1F</Color>
+            <Color x:Key="ChTextDark">#E6E1E5</Color>
+            <Color x:Key="ChMutedLight">#49454F</Color>
+            <Color x:Key="ChMutedDark">#CAC4D0</Color>
+            <Color x:Key="ChUserLight">#EADDFF</Color>
+            <Color x:Key="ChUserDark">#4F378B</Color>
+            <Color x:Key="ChAccent">#6750A4</Color>
+
+            <!-- Request (user) bubble: aligned right, tinted. -->
+            <DataTemplate x:Key="RequestTemplate" x:DataType="ai:AssistItem">
+                <Grid Padding="0,6">
+                    <Border Padding="14,10"
+                            MaximumWidthRequest="560"
+                            HorizontalOptions="End"
+                            StrokeThickness="1"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource ChUserLight}, Dark={StaticResource ChUserDark}}"
+                            Stroke="{AppThemeBinding Light={StaticResource ChBorderLight}, Dark={StaticResource ChBorderDark}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+                        <Label Text="{Binding Text}" FontSize="15" LineBreakMode="WordWrap"
+                               TextColor="{AppThemeBinding Light={StaticResource ChTextLight}, Dark={StaticResource ChTextDark}}" />
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <!-- Response (assistant) bubble: aligned left, surface colored. -->
+            <DataTemplate x:Key="ResponseTemplate" x:DataType="ai:AssistItem">
+                <Grid Padding="0,6">
+                    <Border Padding="14,10"
+                            MaximumWidthRequest="560"
+                            HorizontalOptions="Start"
+                            StrokeThickness="1"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource ChSurfaceLight}, Dark={StaticResource ChSurfaceDark}}"
+                            Stroke="{AppThemeBinding Light={StaticResource ChBorderLight}, Dark={StaticResource ChBorderDark}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+                        <Label Text="{Binding Text}" FontSize="15" LineBreakMode="WordWrap"
+                               TextColor="{AppThemeBinding Light={StaticResource ChTextLight}, Dark={StaticResource ChTextDark}}" />
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <local:ConversationMessageTemplateSelector x:Key="MessageTemplateSelector"
+                                                       RequestTemplate="{StaticResource RequestTemplate}"
+                                                       ResponseTemplate="{StaticResource ResponseTemplate}" />
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <!-- Desktop/tablet: history in column 1, transcript in column 2. Phone: single column, history toggled. -->
+        <Border Margin="12"
+                Padding="12"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light={StaticResource ChSurfaceLight}, Dark={StaticResource ChSurfaceDark}}"
+                Stroke="{AppThemeBinding Light={StaticResource ChBorderLight}, Dark={StaticResource ChBorderDark}}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+        <Grid ColumnDefinitions="{OnIdiom Phone='*', Default='Auto,*'}"
+              ColumnSpacing="12">
+
+            <!-- Column 1: ConversationHistory primitive. Its interaction is handled by ConversationHistoryBehavior. -->
+            <ai:SfConversationView Grid.Column="0"
+                                   ConversationItemsSource="{Binding Conversations}"
+                                   ConversationItemDeletedCommand="{Binding ConversationItemDeletedCommand}"
+                                   IsVisible="{Binding IsHistoryVisible}">
+                <ai:SfConversationView.Behaviors>
+                    <local:ConversationHistoryBehavior Transcript="{Binding Messages, Source={x:Reference viewModel}}"
+                                                       SelectionCommand="{Binding ConversationSelectedCommand, Source={x:Reference viewModel}}" />
+                </ai:SfConversationView.Behaviors>
+            </ai:SfConversationView>
+
+            <!-- Column 2: transcript of the selected conversation -->
+            <Grid Grid.Column="{OnIdiom Phone=0, Default=1}"
+                  RowDefinitions="Auto,*"
+                  RowSpacing="8"
+                  IsVisible="{Binding IsMessagesVisible}">
+
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <!-- Phone only: opens the history panel. Icon font glyph e731. -->
+                    <Button Text="&#xe731;"
+                            FontFamily="MauiSampleFontIcon"
+                            FontSize="18"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            Padding="0"
+                            CornerRadius="22"
+                            IsVisible="{Binding IsPhone}"
+                            Command="{Binding ToggleHistoryCommand}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource ChSurfaceLight}, Dark={StaticResource ChSurfaceDark}}"
+                            TextColor="{StaticResource ChAccent}" />
+                    <Label Grid.Column="1" Text="{Binding SelectedTitle}" FontSize="18" FontFamily="Roboto-Medium" Padding="0, 20, 0, 0"
+                           VerticalTextAlignment="Center"
+                           LineBreakMode="TailTruncation"
+                           TextColor="{AppThemeBinding Light={StaticResource ChTextLight}, Dark={StaticResource ChTextDark}}" />
+                </Grid>
+
+                <CollectionView Grid.Row="1"
+                                ItemsSource="{Binding Messages}"
+                                ItemTemplate="{StaticResource MessageTemplateSelector}"
+                                BackgroundColor="Transparent">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Spacing="6" VerticalOptions="Center" HorizontalOptions="Center" Padding="24">
+                            <Label Text="No conversation selected"
+                                   FontSize="16"
+                                   FontFamily="Roboto-Medium"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource ChTextLight}, Dark={StaticResource ChTextDark}}" />
+                            <Label Text="Pick a conversation from the history, or start a new chat."
+                                   FontSize="13"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource ChMutedLight}, Dark={StaticResource ChMutedDark}}" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+            </Grid>
+        </Grid>
+        </Border>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

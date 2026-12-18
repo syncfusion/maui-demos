@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.MermaidAndMath"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:aiAssist="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:MermaidAndMathViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Content>
+        <aiAssist:SfAIAssistView x:Name="sfAIAssistView"
+                                 x:DataType="local:MermaidAndMathViewModel"
+                                 HeaderText="{Binding HeaderText}"
+                                 AssistProfile="{Binding AssistProfile}"
+                                 AssistItems="{Binding Messages}"
+                                 Suggestions="{Binding StarterSuggestions}"
+                                 ShowResponseLoader="True"
+                                 EnableExport="True"
+                                 FooterSuggestions="{Binding FooterSuggestions}"
+                                 RequestCommand="{Binding AssistViewRequestCommand}"
+                                 ItemCopyCommand="{Binding CopyCommand}"
+                                 ItemRetryCommand="{Binding RetryCommand}"
+                                 StopRespondingCommand="{Binding StopRespondingCommand}"
+                                 DisclaimerText="Ask for a Mermaid diagram or mathematical equation to render it inline." />
+    </localCore:SampleView.Content>
+
+</localCore:SampleView>

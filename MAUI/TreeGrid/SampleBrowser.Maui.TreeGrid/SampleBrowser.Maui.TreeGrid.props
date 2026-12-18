@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+	<!-- Converters, Helpers, Models, ViewModels, and Code-behind -->
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Converters\HikeBackgroundConverter.cs">
+			<Link>Samples\TreeGrid\Helpers\Converters\HikeBackgroundConverter.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Converters\SalaryBackgroundConverter.cs">
+			<Link>Samples\TreeGrid\Helpers\Converters\SalaryBackgroundConverter.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Converters\RowStylingConverter.cs">
+			<Link>Samples\TreeGrid\Helpers\Converters\RowStylingConverter.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\GettingStarted\SelfRelationalCollection.xaml.cs">
+			<Link>Samples\TreeGrid\Views\GettingStarted\SelfRelationalCollection.xaml.cs</Link>
+			<DependentUpon>SelfRelationalCollection.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\GettingStarted\NestedCollection.xaml.cs">
+			<Link>Samples\TreeGrid\Views\GettingStarted\NestedCollection.xaml.cs</Link>
+			<DependentUpon>NestedCollection.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Columns\ColumnTypes.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Columns\ColumnTypes.xaml.cs</Link>
+			<DependentUpon>ColumnTypes.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Columns\ColumnSizing.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Columns\ColumnSizing.xaml.cs</Link>
+			<DependentUpon>ColumnSizing.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Appearance\ConditionalStyling\ConditionalStyling.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Appearance\ConditionalStyling\ConditionalStyling.xaml.cs</Link>
+			<DependentUpon>ConditionalStyling.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Appearance\Styling\Styling.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Appearance\Styling\Styling.xaml.cs</Link>
+			<DependentUpon>Styling.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\FreezePanes\FreezePanes.xaml.cs">
+			<Link>Samples\TreeGrid\Views\FreezePanes\FreezePanes.xaml.cs</Link>
+			<DependentUpon>FreezePanes.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\DataPresentation\Sorting.xaml.cs">
+			<Link>Samples\TreeGrid\Views\DataPresentation\Sorting.xaml.cs</Link>
+			<DependentUpon>Sorting.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Selection\Selection.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Selection\Selection.xaml.cs</Link>
+			<DependentUpon>Selection.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Filtering\Filtering.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Filtering\Filtering.xaml.cs</Link>
+			<DependentUpon>Filtering.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\ViewModels\EmployeeViewModel.cs">
+			<Link>Samples\TreeGrid\ViewModels\EmployeeViewModel.cs</Link>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Models\EmployeeInfo.cs">
+			<Link>Samples\TreeGrid\Models\EmployeeInfo.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\ViewModels\ProjectViewModel.cs">
+			<Link>Samples\TreeGrid\ViewModels\ProjectViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Models\ProjectInfo.cs">
+			<Link>Samples\TreeGrid\Models\ProjectInfo.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Behaviors\ColumnSizingBehavior.cs">
+			<Link>Samples\TreeGrid\Helpers\Behaviors\ColumnSizingBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Behaviors\ColumnTypesBehavior.cs">
+			<Link>Samples\TreeGrid\Helpers\Behaviors\ColumnTypesBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Behaviors\SortingBehavior.cs">
+			<Link>Samples\TreeGrid\Helpers\Behaviors\SortingBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Behaviors\FilteringBehavior.cs">
+			<Link>Samples\TreeGrid\Helpers\Behaviors\FilteringBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Behaviors\SelectionBehavior.cs">
+			<Link>Samples\TreeGrid\Helpers\Behaviors\SelectionBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Behaviors\RowHeightBehavior.cs">
+			<Link>Samples\TreeGrid\Helpers\Behaviors\RowHeightBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Behaviors\ResizingBehavior.cs">
+			<Link>Samples\TreeGrid\Helpers\Behaviors\ResizingBehavior.cs</Link>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Rows\StackedHeader.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Rows\StackedHeader.xaml.cs</Link>
+			<DependentUpon>StackedHeader.xaml</DependentUpon>
+		</Compile>
+	
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Helpers\Behaviors\DataBindingBehavior.cs">
+			<Link>Samples\TreeGrid\Helpers\Behaviors\DataBindingBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Models\OrderInfo.cs">
+			<Link>Samples\TreeGrid\Models\OrderInfo.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\ViewModels\DynamicViewModel.cs">
+			<Link>Samples\TreeGrid\ViewModels\DynamicViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\ViewModels\LoadMoreViewModel.cs">
+			<Link>Samples\TreeGrid\ViewModels\LoadMoreViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\ViewModels\OrderInfoViewModel.cs">
+			<Link>Samples\TreeGrid\ViewModels\OrderInfoViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\DataBinding\DataBinding.xaml.cs">
+			<Link>Samples\TreeGrid\Views\DataBinding\DataBinding.xaml.cs</Link>
+			<DependentUpon>DataBinding.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Editing\DropDownColumns.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Editing\DropDownColumns.xaml.cs</Link>
+			<DependentUpon>DropDownColumns.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Editing\Editing.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Editing\Editing.xaml.cs</Link>
+			<DependentUpon>Editing.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Exporting\Exporting.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Exporting\Exporting.xaml.cs</Link>
+			<DependentUpon>Exporting.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Filtering\Searching.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Filtering\Searching.xaml.cs</Link>
+			<DependentUpon>Searching.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\InteractiveFeatures\ColumnResizing.xaml.cs">
+			<Link>Samples\TreeGrid\Views\InteractiveFeatures\ColumnResizing.xaml.cs</Link>
+			<DependentUpon>ColumnResizing.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\InteractiveFeatures\DragAndDrop\DragAndDrop.xaml.cs">
+			<Link>Samples\TreeGrid\Views\InteractiveFeatures\DragAndDrop\DragAndDrop.xaml.cs</Link>
+			<DependentUpon>DragAndDrop.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\InteractiveFeatures\LoadMore\LoadMore.xaml.cs">
+			<Link>Samples\TreeGrid\Views\InteractiveFeatures\LoadMore\LoadMore.xaml.cs</Link>
+			<DependentUpon>LoadMore.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Rows\RowHeight.xaml.cs">
+			<Link>Samples\TreeGrid\Views\Rows\RowHeight.xaml.cs</Link>
+			<DependentUpon>RowHeight.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<!-- XAML Resources -->
+	<ItemGroup>
+		<EmbeddedResource Include="$(MSBuildThisFileDirectory)\TreeGridSamplesList.xml" >
+			<Link>TreeGridSamplesList.xml</Link>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<!-- XAML Views -->
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\GettingStarted\SelfRelationalCollection.xaml">
+			<Link>Samples\TreeGrid\Views\GettingStarted\SelfRelationalCollection.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\GettingStarted\NestedCollection.xaml">
+			<Link>Samples\TreeGrid\Views\GettingStarted\NestedCollection.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Appearance\ConditionalStyling\ConditionalStyling.xaml">
+			<Link>Samples\TreeGrid\Views\Appearance\ConditionalStyling\ConditionalStyling.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Appearance\Styling\Styling.xaml">
+			<Link>Samples\TreeGrid\Views\Appearance\Styling\Styling.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Columns\ColumnTypes.xaml">
+			<Link>Samples\TreeGrid\Views\Columns\ColumnTypes.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Columns\ColumnSizing.xaml">
+			<Link>Samples\TreeGrid\Views\Columns\ColumnSizing.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\FreezePanes\FreezePanes.xaml">
+			<Link>Samples\TreeGrid\Views\FreezePanes\FreezePanes.xaml</Link>
+		</MauiXaml>
+		
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\DataPresentation\Sorting.xaml">
+			<Link>Samples\TreeGrid\Views\DataPresentation\Sorting.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Selection\Selection.xaml">
+			<Link>Samples\TreeGrid\Views\Selection\Selection.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Filtering\Filtering.xaml">
+			<Link>Samples\TreeGrid\Views\Filtering\Filtering.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Rows\StackedHeader.xaml">
+			<Link>Samples\TreeGrid\Views\Rows\StackedHeader.xaml</Link>
+		</MauiXaml>
+	
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\DataBinding\DataBinding.xaml">
+			<Link>Samples\TreeGrid\Views\DataBinding\DataBinding.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Editing\DropDownColumns.xaml">
+			<Link>Samples\TreeGrid\Views\Editing\DropDownColumns.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Editing\Editing.xaml">
+			<Link>Samples\TreeGrid\Views\Editing\Editing.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Exporting\Exporting.xaml">
+			<Link>Samples\TreeGrid\Views\Exporting\Exporting.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Filtering\Searching.xaml">
+			<Link>Samples\TreeGrid\Views\Filtering\Searching.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\InteractiveFeatures\ColumnResizing.xaml">
+			<Link>Samples\TreeGrid\Views\InteractiveFeatures\ColumnResizing.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\InteractiveFeatures\DragAndDrop\DragAndDrop.xaml">
+			<Link>Samples\TreeGrid\Views\InteractiveFeatures\DragAndDrop\DragAndDrop.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\InteractiveFeatures\LoadMore\LoadMore.xaml">
+			<Link>Samples\TreeGrid\Views\InteractiveFeatures\LoadMore\LoadMore.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\TreeGrid\Views\Rows\RowHeight.xaml">
+			<Link>Samples\TreeGrid\Views\Rows\RowHeight.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+</Project>

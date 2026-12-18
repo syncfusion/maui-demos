@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<localCore:SampleView
+    x:Class="SampleBrowser.Maui.Scheduler.SfScheduler.AppointmentStyle"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SampleBrowser.Maui.Scheduler.SfScheduler"
+    xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler"
+    xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+    xmlns:imageExtension="clr-namespace:SampleBrowser.Maui.Base.Converters;assembly=SampleBrowser.Maui.Base"
+    x:DataType="local:AppointmentStyleViewModel">
+
+    <localCore:SampleView.Resources>
+        <imageExtension:SfImageSourceConverter
+            x:Key="imageConverter" />
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.BindingContext>
+        <local:AppointmentStyleViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Content>
+        <scheduler:SfScheduler
+            x:Name="Scheduler"
+            View="TimelineDay"
+            AllowedViews="TimelineDay,TimelineWeek"
+            DisplayDate="{Binding DisplayDate}"
+            AppointmentsSource="{Binding Appointments}"
+            AppointmentStyle="{Binding SelectedAppointmentStyle}">
+
+            <scheduler:SfScheduler.TimelineView>
+                <scheduler:SchedulerTimelineView
+                    StartHour="8"
+                    EndHour="18"
+                    TimeIntervalWidth="{OnPlatform
+                        WinUI=160,
+                        MacCatalyst=160,
+                        Android=90,
+                        iOS=90}"/>
+            </scheduler:SfScheduler.TimelineView>
+
+            <scheduler:SfScheduler.ResourceView>
+                <scheduler:SchedulerResourceView
+                    Resources="{Binding Resources}"
+                    HeaderTitle="{Binding HeaderTitle}"
+                    VisibleResourceCount="5"
+                    ResourceHeaderWidth="{OnPlatform
+                        WinUI=180,
+                        MacCatalyst=180,
+                        Android=100,
+                        iOS=125}">
+
+                    <scheduler:SchedulerResourceView.HeaderTitleStyle>
+                        <scheduler:SchedulerTextStyle
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource
+                                SfSchedulerNormalResourceViewHeaderTextColor}" />
+                    </scheduler:SchedulerResourceView.HeaderTitleStyle>
+
+                    <scheduler:SchedulerResourceView.HeaderTitleTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Grid
+                                RowDefinitions="*,1"
+                                ColumnDefinitions="*,1">
+
+                                <Label
+                                    Margin="16,0,0,0"
+                                    Text="{Binding}"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="{DynamicResource
+                                        SfSchedulerNormalResourceViewHeaderTextColor}"
+                                    HorizontalTextAlignment="Start"
+                                    VerticalTextAlignment="Center" />
+
+                                <BoxView
+                                    Grid.Column="1"
+                                    Color="{DynamicResource
+                                        SfSchedulerNormalCellBorderBrush}" />
+
+                                <BoxView
+                                    Grid.Row="1"
+                                    Grid.ColumnSpan="2"
+                                    Color="{DynamicResource
+                                        SfSchedulerNormalCellBorderBrush}" />
+
+                            </Grid>
+                        </DataTemplate>
+                    </scheduler:SchedulerResourceView.HeaderTitleTemplate>
+
+                    <scheduler:SchedulerResourceView.HeaderTemplate>
+                        <DataTemplate
+                            x:DataType="scheduler:SchedulerResource">
+
+                            <StackLayout
+                                Padding="5"
+                                Orientation="Vertical"
+                                VerticalOptions="Center"
+                                HorizontalOptions="Fill">
+
+                                <Grid
+                                    x:DataType="local:AppointmentStyleResource"
+                                    BindingContext="{Binding DataItem}"
+                                    RowDefinitions="Auto,Auto"
+                                    RowSpacing="4">
+
+                                    <Border
+                                        Grid.Row="0"
+                                        StrokeThickness="2"
+                                        Stroke="{Binding Background}"
+                                        Background="{Binding Background}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        HeightRequest="{OnPlatform
+                                            WinUI=70,
+                                            MacCatalyst=70,
+                                            Android=65,
+                                            iOS=65}"
+                                        WidthRequest="{OnPlatform
+                                            WinUI=70,
+                                            MacCatalyst=70,
+                                            Android=65,
+                                            iOS=65}">
+
+                                        <Border.StrokeShape>
+                                            <RoundRectangle
+                                                CornerRadius="150" />
+                                        </Border.StrokeShape>
+
+                                        <Image
+                                            Source="{Binding ImageName,
+                                                Converter={StaticResource imageConverter}}"
+                                            WidthRequest="{OnPlatform
+                                                WinUI=55,
+                                                MacCatalyst=55,
+                                                Android=50,
+                                                iOS=50}"
+                                            HeightRequest="{OnPlatform
+                                                WinUI=55,
+                                                MacCatalyst=55,
+                                                Android=50,
+                                                iOS=50}"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            Aspect="Fill" />
+
+                                    </Border>
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Text="{Binding Name}"
+                                        TextColor="{DynamicResource
+                                            SfSchedulerNormalViewHeaderDayTextColor}"
+                                        FontSize="{OnPlatform
+                                            WinUI=12,
+                                            MacCatalyst=12,
+                                            Android=10,
+                                            iOS=10}"
+                                        VerticalTextAlignment="Center"
+                                        HorizontalTextAlignment="Center"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1" />
+
+                                </Grid>
+                            </StackLayout>
+                        </DataTemplate>
+                    </scheduler:SchedulerResourceView.HeaderTemplate>
+
+                    <scheduler:SchedulerResourceView.Mapping>
+                        <scheduler:SchedulerResourceMapping
+                            Id="Id"
+                            Name="Name"
+                            Background="Background"
+                            Foreground="Foreground" />
+                    </scheduler:SchedulerResourceView.Mapping>
+
+                </scheduler:SchedulerResourceView>
+            </scheduler:SfScheduler.ResourceView>
+
+        </scheduler:SfScheduler>
+    </localCore:SampleView.Content>
+
+    <localCore:SampleView.OptionView>
+        <ScrollView>
+            <VerticalStackLayout>
+
+                <Grid
+                    HeightRequest="50"
+                    ColumnDefinitions="0.45*,0.55*">
+
+                    <Label
+                        Grid.Column="0"
+                        Text="Event Style"
+                        LineBreakMode="WordWrap"
+                        FontSize="16"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Start"
+                        TextColor="{DynamicResource
+                            SfSchedulerNormalCurrentMonthTextColor}" />
+
+                    <editors:SfComboBox
+                        Grid.Column="1"
+                        ItemsSource="{Binding AppointmentStyles}"
+                        SelectedItem="{Binding SelectedStyleName, Mode=TwoWay}"
+                        IsClearButtonVisible="False"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Center"
+                        MaxDropDownHeight="280" />
+
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </localCore:SampleView.OptionView>
+
+</localCore:SampleView>

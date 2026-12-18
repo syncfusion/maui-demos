@@ -1,0 +1,427 @@
+
+<Project>
+	<ItemGroup>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GettingStarted\View\GettingStarted.xaml.cs">
+			<Link>Samples\AIAssistView\GettingStarted\View\GettingStarted.xaml.cs</Link>
+			<DependentUpon>GettingStarted.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GettingStarted\ViewModel\GettingStartedViewModel.cs">
+			<Link>Samples\AIAssistView\GettingStarted\ViewModel\GettingStartedViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GettingStarted\Model\GettingStartedModel.cs">
+			<Link>Samples\AIAssistView\GettingStarted\Model\GettingStartedModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GettingStarted\Model\AlternateResponseRepository.cs">
+			<Link>Samples\AIAssistView\GettingStarted\Model\AlternateResponseRepository.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GettingStarted\Helper\AssistViewGettingStartedBehavior.cs">
+			<Link>Samples\AIAssistView\GettingStarted\Helper\AssistViewGettingStartedBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\Model\ControlTemplateModel.cs">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\Model\ControlTemplateModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\ViewModel\ControlTemplateViewModel.cs">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\ViewModel\ControlTemplateViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\Helper\Converter.cs">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\Helper\Converter.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\Helper\Behavior.cs">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\Helper\Behavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\Helper\CustomAssistViewChat.cs">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\Helper\CustomAssistViewChat.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\View\ComposeView.xaml.cs">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\View\ComposeView.xaml.cs</Link>
+			<DependentUpon>ComposeView.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\View\ControlTemplateDemo.xaml.cs">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\View\ControlTemplateDemo.xaml.cs</Link>
+			<DependentUpon>ControlTemplateDemo.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\AzureBaseService\AzureBaseService.cs">
+			<Link>Samples\AIAssistView\AzureBaseService\AzureBaseService.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\CustomEditor\View\CustomEditor.xaml.cs">
+			<Link>Samples\AIAssistView\CustomEditor\View\CustomEditor.xaml.cs</Link>
+			<DependentUpon>CustomEditor.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\CustomEditor\Helper\Behavior.cs">
+			<Link>Samples\AIAssistView\CustomEditor\Helper\Behavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\CustomEditor\Helper\CustomStyleEditor.cs">
+			<Link>Samples\AIAssistView\CustomEditor\Helper\CustomStyleEditor.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Markdown\View\Markdown.xaml.cs">
+			<Link>Samples\AIAssistView\Markdown\View\Markdown.xaml.cs</Link>
+			<DependentUpon>MarkDown.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Markdown\ViewModel\MarkdownViewModel.cs">
+			<Link>Samples\AIAssistView\Markdown\ViewModel\MarkdownViewModel.cs</Link>
+		</Compile>
+    
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ConversationHistory\View\ConversationHistory.xaml.cs">
+			<Link>Samples\AIAssistView\ConversationHistory\View\ConversationHistory.xaml.cs</Link>
+			<DependentUpon>ConversationHistory.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ConversationHistory\Helper\Behaviors.cs">
+			<Link>Samples\AIAssistView\ConversationHistory\Helper\Behaviors.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Agent\View\Agent.xaml.cs">
+			<Link>Samples\AIAssistView\Agent\View\Agent.xaml.cs</Link>
+			<DependentUpon>Agent.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Agent\Helper\Behaviors.cs">
+			<Link>Samples\AIAssistView\Agent\Helper\Behaviors.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\PromptLibrary\View\PromptLibrary.xaml.cs">
+			<Link>Samples\AIAssistView\PromptLibrary\View\PromptLibrary.xaml.cs</Link>
+			<DependentUpon>PromptLibrary.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\PromptLibrary\Model\PromptLibraryModel.cs">
+			<Link>Samples\AIAssistView\PromptLibrary\Model\PromptLibraryModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\PromptLibrary\Model\PromptResponseRepository.cs">
+			<Link>Samples\AIAssistView\PromptLibrary\Model\PromptResponseRepository.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\TopicCommandMention\View\TopicCommandMention.xaml.cs">
+			<Link>Samples\AIAssistView\TopicCommandMention\View\TopicCommandMention.xaml.cs</Link>
+			<DependentUpon>TopicCommandMention.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\TopicCommandMention\ViewModel\TopicCommandMentionViewModel.cs">
+			<Link>Samples\AIAssistView\TopicCommandMention\ViewModel\TopicCommandMentionViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\TopicCommandMention\Model\TopicCommandMentionRepository.cs">
+			<Link>Samples\AIAssistView\TopicCommandMention\Model\TopicCommandMentionRepository.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\TopicCommandMention\Helper\TopicCommandMentionBehavior.cs">
+			<Link>Samples\AIAssistView\TopicCommandMention\Helper\TopicCommandMentionBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\MermaidAndMath\View\MermaidAndMath.xaml.cs">
+			<Link>Samples\AIAssistView\MermaidAndMath\View\MermaidAndMath.xaml.cs</Link>
+			<DependentUpon>MermaidAndMath.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\MermaidAndMath\ViewModel\MermaidAndMathViewModel.cs">
+			<Link>Samples\AIAssistView\MermaidAndMath\ViewModel\MermaidAndMathViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\MermaidAndMath\Model\MermaidAndMathRepository.cs">
+			<Link>Samples\AIAssistView\MermaidAndMath\Model\MermaidAndMathRepository.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GenerativeUI\View\GenerativeUI.xaml.cs">
+			<Link>Samples\AIAssistView\GenerativeUI\View\GenerativeUI.xaml.cs</Link>
+			<DependentUpon>GenerativeUI.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GenerativeUI\ViewModel\GenerativeUIViewModel.cs">
+			<Link>Samples\AIAssistView\GenerativeUI\ViewModel\GenerativeUIViewModel.cs</Link>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GenerativeUI\Helper\Behaviors.cs">
+			<Link>Samples\AIAssistView\GenerativeUI\Helper\Behaviors.cs</Link>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GenerativeUI\Helper\GenerativeUiCatalog.cs">
+			<Link>Samples\AIAssistView\GenerativeUI\Helper\GenerativeUiCatalog.cs</Link>
+		</Compile>
+		
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GenerativeUI\Helper\GenerativeUiSampleProvider.cs">
+			<Link>Samples\AIAssistView\GenerativeUI\Helper\GenerativeUiSampleProvider.cs</Link>
+		</Compile>
+	
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="$(MSBuildThisFileDirectory)\AIAssistViewSamplesList.xml" >
+			<Link>AIAssistViewSamplesList.xml</Link>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GettingStarted\View\GettingStarted.xaml">
+			<Link>Samples\AIAssistView\GettingStarted\View\GettingStarted.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\View\ControlTemplateDemo.xaml">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\View\ControlTemplateDemo.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ControlTemplateDemo\View\ComposeView.xaml">
+			<Link>Samples\AIAssistView\ControlTemplateDemo\View\ComposeView.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\CustomEditor\View\CustomEditor.xaml">
+			<Link>Samples\AIAssistView\CustomEditor\View\CustomEditor.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Markdown\View\Markdown.xaml">
+			<Link>Samples\AIAssistView\Markdown\View\Markdown.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\ConversationHistory\View\ConversationHistory.xaml">
+			<Link>Samples\AIAssistView\ConversationHistory\View\ConversationHistory.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Agent\View\Agent.xaml">
+			<Link>Samples\AIAssistView\Agent\View\Agent.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\PromptLibrary\View\PromptLibrary.xaml">
+			<Link>Samples\AIAssistView\PromptLibrary\View\PromptLibrary.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\TopicCommandMention\View\TopicCommandMention.xaml">
+			<Link>Samples\AIAssistView\TopicCommandMention\View\TopicCommandMention.xaml</Link>
+		</MauiXaml>
+	
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\MermaidAndMath\View\MermaidAndMath.xaml">
+			<Link>Samples\AIAssistView\MermaidAndMath\View\MermaidAndMath.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\GenerativeUI\View\GenerativeUI.xaml">
+			<Link>Samples\AIAssistView\GenerativeUI\View\GenerativeUI.xaml</Link>
+		</MauiXaml>
+		
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Common\PrimitiveViewModelBase.cs">
+			<Link>Samples\AIAssistView\Common\PrimitiveViewModelBase.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Common\AutoScrollToLastItemBehavior.cs">
+			<Link>Samples\AIAssistView\Common\AutoScrollToLastItemBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentActivity\Helper\AgentActivityRenderBehavior.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentActivity\Helper\AgentActivityRenderBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentActivity\Model\AgentActivityMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentActivity\Model\AgentActivityMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentActivity\View\AgentActivity.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentActivity\View\AgentActivity.xaml.cs</Link>
+			<DependentUpon>AgentActivity.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentActivity\ViewModel\AgentActivityViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentActivity\ViewModel\AgentActivityViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentSelector\Model\AgentSelectorMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentSelector\Model\AgentSelectorMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentSelector\View\AgentSelector.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentSelector\View\AgentSelector.xaml.cs</Link>
+			<DependentUpon>AgentSelector.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentSelector\ViewModel\AgentSelectorViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentSelector\ViewModel\AgentSelectorViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentTrace\Model\AgentTraceMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentTrace\Model\AgentTraceMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentTrace\View\AgentTrace.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentTrace\View\AgentTrace.xaml.cs</Link>
+			<DependentUpon>AgentTrace.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentTrace\ViewModel\AgentTraceViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\AgentTrace\ViewModel\AgentTraceViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ApprovalCard\Helper\ToolApprovalCardBindingBehavior.cs">
+			<Link>Samples\AIAssistView\Primitives\ApprovalCard\Helper\ToolApprovalCardBindingBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ApprovalCard\Model\ApprovalCardMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\ApprovalCard\Model\ApprovalCardMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ApprovalCard\View\ApprovalCard.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\ApprovalCard\View\ApprovalCard.xaml.cs</Link>
+			<DependentUpon>ApprovalCard.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ApprovalCard\ViewModel\ApprovalCardViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\ApprovalCard\ViewModel\ApprovalCardViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\CitationViewer\Model\CitationViewerMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\CitationViewer\Model\CitationViewerMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\CitationViewer\View\CitationViewer.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\CitationViewer\View\CitationViewer.xaml.cs</Link>
+			<DependentUpon>CitationViewer.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\CitationViewer\ViewModel\CitationViewerViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\CitationViewer\ViewModel\CitationViewerViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\Helper\ConversationHistoryBehavior.cs">
+			<Link>Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\Helper\ConversationHistoryBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\Helper\ConversationMessageTemplateSelector.cs">
+			<Link>Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\Helper\ConversationMessageTemplateSelector.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\Model\ConversationHistoryMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\Model\ConversationHistoryMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\View\ConversationHistoryPrimitive.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\View\ConversationHistoryPrimitive.xaml.cs</Link>
+			<DependentUpon>ConversationHistoryPrimitive.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\ViewModel\ConversationHistoryViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\ViewModel\ConversationHistoryViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ModelSelector\Model\ModelSelectorMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\ModelSelector\Model\ModelSelectorMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ModelSelector\View\ModelSelector.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\ModelSelector\View\ModelSelector.xaml.cs</Link>
+			<DependentUpon>ModelSelector.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ModelSelector\ViewModel\ModelSelectorViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\ModelSelector\ViewModel\ModelSelectorViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptInput\Helper\ImageExtensionConverter.cs">
+			<Link>Samples\AIAssistView\Primitives\PromptInput\Helper\ImageExtensionConverter.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptInput\Model\PromptInputMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\PromptInput\Model\PromptInputMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptInput\Model\PromptInputModel.cs">
+			<Link>Samples\AIAssistView\Primitives\PromptInput\Model\PromptInputModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptInput\View\PromptInput.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\PromptInput\View\PromptInput.xaml.cs</Link>
+			<DependentUpon>PromptInput.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptInput\ViewModel\PromptInputViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\PromptInput\ViewModel\PromptInputViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptLibraryPrimitive\Model\PromptLibraryMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\PromptLibraryPrimitive\Model\PromptLibraryMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptLibraryPrimitive\View\PromptLibraryPrimitive.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\PromptLibraryPrimitive\View\PromptLibraryPrimitive.xaml.cs</Link>
+			<DependentUpon>PromptLibraryPrimitive.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptLibraryPrimitive\ViewModel\PromptLibraryViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\PromptLibraryPrimitive\ViewModel\PromptLibraryViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ToolCall\Helper\ToolCallCardBindingBehavior.cs">
+			<Link>Samples\AIAssistView\Primitives\ToolCall\Helper\ToolCallCardBindingBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ToolCall\Model\ToolCallMockData.cs">
+			<Link>Samples\AIAssistView\Primitives\ToolCall\Model\ToolCallMockData.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ToolCall\View\ToolCall.xaml.cs">
+			<Link>Samples\AIAssistView\Primitives\ToolCall\View\ToolCall.xaml.cs</Link>
+			<DependentUpon>ToolCall.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ToolCall\ViewModel\ToolCallViewModel.cs">
+			<Link>Samples\AIAssistView\Primitives\ToolCall\ViewModel\ToolCallViewModel.cs</Link>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentActivity\View\AgentActivity.xaml">
+			<Link>Samples\AIAssistView\Primitives\AgentActivity\View\AgentActivity.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentSelector\View\AgentSelector.xaml">
+			<Link>Samples\AIAssistView\Primitives\AgentSelector\View\AgentSelector.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\AgentTrace\View\AgentTrace.xaml">
+			<Link>Samples\AIAssistView\Primitives\AgentTrace\View\AgentTrace.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ApprovalCard\View\ApprovalCard.xaml">
+			<Link>Samples\AIAssistView\Primitives\ApprovalCard\View\ApprovalCard.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\CitationViewer\View\CitationViewer.xaml">
+			<Link>Samples\AIAssistView\Primitives\CitationViewer\View\CitationViewer.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\View\ConversationHistoryPrimitive.xaml">
+			<Link>Samples\AIAssistView\Primitives\ConversationHistoryPrimitive\View\ConversationHistoryPrimitive.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ModelSelector\View\ModelSelector.xaml">
+			<Link>Samples\AIAssistView\Primitives\ModelSelector\View\ModelSelector.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptInput\View\PromptInput.xaml">
+			<Link>Samples\AIAssistView\Primitives\PromptInput\View\PromptInput.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\PromptLibraryPrimitive\View\PromptLibraryPrimitive.xaml">
+			<Link>Samples\AIAssistView\Primitives\PromptLibraryPrimitive\View\PromptLibraryPrimitive.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\AIAssistView\Primitives\ToolCall\View\ToolCall.xaml">
+			<Link>Samples\AIAssistView\Primitives\ToolCall\View\ToolCall.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+</Project>
