@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:diagram="clr-namespace:Syncfusion.Maui.Diagram;assembly=Syncfusion.Maui.Diagram"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.Diagram.SfDiagram"
+                      xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                      x:Class="SampleBrowser.Maui.Diagram.SfDiagram.MindMap">
+
+    <localCore:SampleView.BindingContext>
+        <local:MindMapViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Content>
+        <Grid>
+            <diagram:SfDiagram x:Name="sfDiagram"
+                               BackgroundColor="#FAFAFA"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Fill"
+                               DataSourceSettings="{Binding DataSourceSettings}"
+                               NodeDefaults="{Binding NodeDefaults}"
+                               ConnectorDefaults="{Binding ConnectorDefaults}"
+                               NodeDefaultsConfigurator="{Binding GetNodeDefaults}"
+                               ConnectorDefaultsConfigurator="{Binding GetConnectorDefaults}"
+                               UserHandlesProvider="{Binding GetUserHandles}"
+                               Layout="{Binding AutoLayout}">
+                <diagram:SfDiagram.Behaviors>
+                    <local:DiagramLayoutBehavior LayoutRequestId="{Binding LayoutRequestId}" />
+                </diagram:SfDiagram.Behaviors>
+            </diagram:SfDiagram>
+        </Grid>
+    </localCore:SampleView.Content>
+    
+</localCore:SampleView>

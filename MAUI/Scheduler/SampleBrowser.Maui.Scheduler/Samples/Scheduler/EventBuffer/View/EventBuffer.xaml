@@ -1,0 +1,432 @@
+<localCore:SampleView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SampleBrowser.Maui.Scheduler.SfScheduler.EventBuffer"
+    xmlns:local="clr-namespace:SampleBrowser.Maui.Scheduler.SfScheduler"
+    xmlns:thickness="clr-namespace:Microsoft.Maui;assembly=Microsoft.Maui"
+    xmlns:imageExtension="clr-namespace:SampleBrowser.Maui.Base.Converters;assembly=SampleBrowser.Maui.Base"
+    xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+    xmlns:schedule="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+    <localCore:SampleView.Resources>
+
+        <!-- Loads dynamically bound images from SampleBrowser.Maui.Base. -->
+        <imageExtension:SfImageSourceConverter
+            x:Key="imageConverter"/>
+
+        <local:BufferColorConverter
+            x:Key="bufferColorConverter"/>
+
+        <local:BufferDurationConverter
+            x:Key="bufferDurationConverter"/>
+
+        <!-- Main appointment content shown between the two buffers. -->
+        <DataTemplate
+            x:Key="timelineAppointmentTemplate"
+            x:DataType="schedule:SchedulerAppointment">
+
+            <Grid
+                Background="{Binding Background}"
+                Padding="8,2"
+                RowDefinitions="Auto,Auto"
+                RowSpacing="0"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill">
+
+                <Label
+                    Text="{Binding Subject}"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    VerticalOptions="End"
+                    LineBreakMode="TailTruncation"
+                    MaxLines="1"/>
+
+                <Label
+                    Grid.Row="1"
+                    FontSize="12"
+                    TextColor="White"
+                    VerticalOptions="Start"
+                    LineBreakMode="TailTruncation"
+                    MaxLines="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span
+                                Text="{Binding StartTime,
+                                    StringFormat='{0:h:mm tt}'}"/>
+
+                            <Span Text=" - "/>
+
+                            <Span
+                                Text="{Binding EndTime,
+                                    StringFormat='{0:h:mm tt}'}"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </Grid>
+        </DataTemplate>
+        <!-- Day-view appointment content. -->
+        <DataTemplate
+            x:Key="dayAppointmentTemplate"
+            x:DataType="schedule:SchedulerAppointment">
+
+            <Grid
+            Background="{Binding Background}"
+            Padding="{OnPlatform
+                WinUI='6,4',
+                MacCatalyst='6,4',
+                Android='3,2',
+                iOS='3,2'}"
+            RowDefinitions="Auto,Auto"
+            RowSpacing="1"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill">
+
+                <Label
+                Text="{Binding Subject}"
+                FontSize="{OnPlatform
+                    WinUI=12,
+                    MacCatalyst=12,
+                    Android=9,
+                    iOS=9}"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Fill"
+                VerticalOptions="End"
+                LineBreakMode="TailTruncation"
+                MaxLines="1"/>
+
+                <Label
+                Grid.Row="1"
+                FontSize="{OnPlatform
+                    WinUI=11,
+                    MacCatalyst=11,
+                    Android=8,
+                    iOS=8}"
+                TextColor="White"
+                HorizontalOptions="Fill"
+                VerticalOptions="Start"
+                LineBreakMode="TailTruncation"
+                MaxLines="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span
+                        Text="{Binding StartTime,
+                            StringFormat='{0:h:mm tt}'}"/>
+
+                            <Span Text=" - "/>
+
+                            <Span
+                                Text="{Binding EndTime,
+                                    StringFormat='{0:h:mm tt}'}"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </Grid>
+        </DataTemplate>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Grid>
+            <Grid.Margin>
+                <OnPlatform x:TypeArguments="thickness:Thickness">
+                    <On
+                        Platform="MacCatalyst"
+                        Value="-4,0,-4,0"/>
+
+                    <On
+                        Platform="UWP"
+                        Value="-4,0,-6,0"/>
+                </OnPlatform>
+            </Grid.Margin>
+
+            <schedule:SfScheduler
+                x:Name="Scheduler"
+                x:DataType="local:EventBufferViewModel"
+                DisplayDate="{Binding DisplayDate}"
+                AppointmentsSource="{Binding Events}"
+                EnableBuffer="True"
+                ShowDatePickerButton="True"
+                AllowedViews="Day,TimelineDay,TimelineWeek"
+                View="TimelineDay">
+
+                <schedule:SfScheduler.BindingContext>
+                    <local:EventBufferViewModel/>
+                </schedule:SfScheduler.BindingContext>
+
+                <!-- Resource configuration. -->
+                <schedule:SfScheduler.ResourceView>
+                    <schedule:SchedulerResourceView
+                        Resources="{Binding Resources}"
+                        HeaderTitle="{Binding HeaderTitle}"
+                        VisibleResourceCount="6"
+                        ResourceHeaderWidth="{OnPlatform
+                            WinUI=250,
+                            MacCatalyst=250,
+                            Android=160,
+                            iOS=160}">
+
+                        <schedule:SchedulerResourceView.HeaderTitleStyle>
+                            <schedule:SchedulerTextStyle
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource
+                                    SfSchedulerNormalResourceViewHeaderTextColor}"/>
+                        </schedule:SchedulerResourceView.HeaderTitleStyle>
+
+                        <!-- Operating Rooms and Surgery Suites header. -->
+                        <schedule:SchedulerResourceView.HeaderTitleTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Grid
+                                    RowDefinitions="*,1"
+                                    ColumnDefinitions="*,1">
+
+                                    <VerticalStackLayout
+                                        Margin="{OnPlatform
+                                            WinUI='20,0,0,0',
+                                            MacCatalyst='20,0,0,0',
+                                            Android='8,0,0,0',
+                                            iOS='8,0,0,0'}"
+                                        Spacing="4"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            Text="{Binding}"
+                                            FontSize="{OnPlatform
+                                                WinUI=18,
+                                                MacCatalyst=18,
+                                                Android=13,
+                                                iOS=13}"
+                                            FontAttributes="Bold"
+                                            TextColor="{DynamicResource
+                                                SfSchedulerNormalResourceViewHeaderTextColor}"
+                                            HorizontalTextAlignment="Start"/>
+
+                                        <Label
+                                            Text="Surgery Suites"
+                                            FontSize="{OnPlatform
+                                                WinUI=12,
+                                                MacCatalyst=12,
+                                                Android=10,
+                                                iOS=10}"
+                                            TextColor="{DynamicResource
+                                                SfSchedulerNormalResourceViewHeaderTextColor}"
+                                            HorizontalTextAlignment="Start"/>
+                                    </VerticalStackLayout>
+
+                                    <BoxView
+                                        Grid.Column="1"
+                                        Color="{DynamicResource
+                                            SfSchedulerNormalCellBorderBrush}"/>
+
+                                    <BoxView
+                                        Grid.Row="1"
+                                        Grid.ColumnSpan="2"
+                                        Color="{DynamicResource
+                                            SfSchedulerNormalCellBorderBrush}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </schedule:SchedulerResourceView.HeaderTitleTemplate>
+                        <schedule:SchedulerResourceView.HeaderTemplate>
+                            <DataTemplate x:DataType="schedule:SchedulerResource">
+
+                                <!-- Outer Grid uses SchedulerResource as its binding type. -->
+                                <Grid HorizontalOptions="Fill"
+                                      VerticalOptions="Fill">
+
+                                    <!-- Inner Grid uses Department as its binding type. -->
+                                    <Grid x:DataType="local:Department"
+                                          BindingContext="{Binding DataItem}"
+                                          ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="{OnPlatform
+                                              WinUI=16,
+                                              MacCatalyst=16,
+                                              Android=6,
+                                              iOS=6}"
+                                          Padding="{OnPlatform
+                                              WinUI='24,0,8,0',
+                                              MacCatalyst='24,0,8,0',
+                                              Android='8,0,4,0',
+                                              iOS='8,0,4,0'}"
+                                          HorizontalOptions="Fill"
+                                          VerticalOptions="Fill">
+
+                                        <Image Source="{Binding ImageName,
+                                                Converter={StaticResource imageConverter}}"
+                                           WidthRequest="{OnPlatform
+                                               WinUI=48,
+                                               MacCatalyst=48,
+                                               Android=32,
+                                               iOS=32}"
+                                           HeightRequest="{OnPlatform
+                                               WinUI=48,
+                                               MacCatalyst=48,
+                                               Android=32,
+                                               iOS=32}"
+                                           Aspect="AspectFit"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Name}"
+                                               FontSize="{OnPlatform
+                                                   WinUI=14,
+                                                   MacCatalyst=14,
+                                                   Android=10,
+                                                   iOS=10}"
+                                               HorizontalOptions="Start"
+                                               VerticalOptions="Center"
+                                               LineBreakMode="TailTruncation"
+                                               TextColor="{DynamicResource
+                                                   SfSchedulerNormalViewHeaderDayTextColor}"/>
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </schedule:SchedulerResourceView.HeaderTemplate>
+
+                        <schedule:SchedulerResourceView.Mapping>
+                            <schedule:SchedulerResourceMapping
+                                Name="Name"
+                                Id="Id"
+                                Background="Background"
+                                Foreground="Foreground"/>
+                        </schedule:SchedulerResourceView.Mapping>
+                    </schedule:SchedulerResourceView>
+                </schedule:SfScheduler.ResourceView>
+
+                <!-- Custom appointment property mapping. -->
+                <schedule:SfScheduler.AppointmentMapping>
+                    <schedule:SchedulerAppointmentMapping
+                        Subject="EventName"
+                        StartTime="From"
+                        EndTime="To"
+                        Background="Background"
+                        BufferBefore="BufferBefore"
+                        BufferAfter="BufferAfter"
+                        ResourceIds="Resources"/>
+                </schedule:SfScheduler.AppointmentMapping>
+
+                <!-- Timeline configuration. -->
+                <schedule:SfScheduler.TimelineView>
+                    <schedule:SchedulerTimelineView
+                        StartHour="8"
+                        EndHour="20"
+                        TimeIntervalWidth="250"
+                        AppointmentHeight="46"
+                        AppointmentTemplate="{StaticResource
+                            timelineAppointmentTemplate}"/>
+                </schedule:SfScheduler.TimelineView>
+
+                <!-- Current-time indicator. -->
+                <schedule:SfScheduler.CurrentTimeIndicatorSettings>
+                    <schedule:SchedulerCurrentTimeIndicator
+                        ShowTime="True"/>
+                </schedule:SfScheduler.CurrentTimeIndicatorSettings>
+
+                <schedule:SfScheduler.DaysView>
+                    <schedule:SchedulerDaysView
+                    StartHour="7"
+                    EndHour="20"
+                    TimeIntervalHeight="90"
+                    AppointmentTemplate="{StaticResource dayAppointmentTemplate}"/>
+                </schedule:SfScheduler.DaysView>
+                <!-- Before and after appointment buffers. -->
+                <schedule:SfScheduler.BufferTemplate>
+                    <DataTemplate
+                        x:DataType="schedule:SchedulerBufferInfo">
+
+                        <Grid
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill">
+
+                            <BoxView
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Fill"
+                                Color="{Binding .,
+                                    Converter={StaticResource
+                                        bufferColorConverter}}"/>
+
+                            <Grid
+                                ColumnDefinitions="36,*"
+                                ColumnSpacing="4"
+                                Padding="4,0">
+
+                                <Grid
+                                    WidthRequest="30"
+                                    HeightRequest="30"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center">
+
+                                    <!-- Before-buffer icon. -->
+                                    <Image
+                                        Source="{imageExtension:SfImageResource
+                                            Source=eb_stethoscope.png}"
+                                        WidthRequest="30"
+                                        HeightRequest="30"
+                                        Aspect="AspectFit"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center">
+
+                                        <Image.Triggers>
+                                            <DataTrigger
+                                                TargetType="Image"
+                                                Binding="{Binding Position}"
+                                                Value="After">
+
+                                                <Setter
+                                                    Property="IsVisible"
+                                                    Value="False"/>
+                                            </DataTrigger>
+                                        </Image.Triggers>
+                                    </Image>
+
+                                    <!-- After-buffer icon. -->
+                                    <Image
+                                        Source="{imageExtension:SfImageResource
+                                            Source=eb_ribbon.png}"
+                                        WidthRequest="30"
+                                        HeightRequest="30"
+                                        Aspect="AspectFit"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center">
+
+                                        <Image.Triggers>
+                                            <DataTrigger
+                                                TargetType="Image"
+                                                Binding="{Binding Position}"
+                                                Value="Before">
+
+                                                <Setter
+                                                    Property="IsVisible"
+                                                    Value="False"/>
+                                            </DataTrigger>
+                                        </Image.Triggers>
+                                    </Image>
+                                </Grid>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding Duration,
+                                        Converter={StaticResource
+                                            bufferDurationConverter}}"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="White"
+                                    HorizontalOptions="Start"
+                                    VerticalOptions="Center"
+                                    LineBreakMode="NoWrap"
+                                    MaxLines="1"/>
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </schedule:SfScheduler.BufferTemplate>
+            </schedule:SfScheduler>
+        </Grid>
+    </localCore:SampleView.Content>
+
+    <localCore:SampleView.Behaviors>
+        <local:EventBufferBehavior/>
+    </localCore:SampleView.Behaviors>
+</localCore:SampleView>

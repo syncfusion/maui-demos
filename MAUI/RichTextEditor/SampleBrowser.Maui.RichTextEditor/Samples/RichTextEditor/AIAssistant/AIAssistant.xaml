@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<localCore:SampleView
+    x:Class="SampleBrowser.Maui.RichTextEditor.RichTextEditor.AIAssistant"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+    xmlns:rte="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Syncfusion.Maui.RichTextEditor"
+    BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight},
+                                      Dark={StaticResource BackgroundDark}}">
+    <localCore:SampleView.Content>
+        <rte:SfRichTextEditor x:Name="editor"
+                              TValue="HTML"
+                              IsGrouped="True"
+                              Value="{Binding InputText}">
+            <rte:SfRichTextEditor.ToolbarItems>
+                <rte:RichTextToolbarItem Type="AICommands" />
+                <rte:RichTextToolbarItem Type="AIQuery" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="Bold" />
+                <rte:RichTextToolbarItem Type="Italic" />
+                <rte:RichTextToolbarItem Type="Underline" />
+                <rte:RichTextToolbarItem Type="Strikethrough" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="ParagraphFormat" />
+                <rte:RichTextToolbarItem Type="Alignment" />
+                <rte:RichTextToolbarItem Type="Separator" />
+                <rte:RichTextToolbarItem Type="TaskList" />
+                <rte:RichTextToolbarItem Type="ClearFormat" />
+                <rte:RichTextToolbarItem Type="Undo" />
+                <rte:RichTextToolbarItem Type="Redo" />
+            </rte:SfRichTextEditor.ToolbarItems>
+            <rte:SfRichTextEditor.AIAssistantSettings>
+                <rte:RichTextEditorAIAssistantSettings AssistItems="{Binding AssistItems}"
+                                                       RequestCommand="{Binding RequestCommand}"
+                                                       ItemRetryCommand="{Binding RetryCommand}"/>
+            </rte:SfRichTextEditor.AIAssistantSettings>
+        </rte:SfRichTextEditor>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

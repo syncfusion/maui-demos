@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.GettingStarted"
+                       xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:aiAssist="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      xmlns:imageExtension="clr-namespace:SampleBrowser.Maui.Base.Converters;assembly=SampleBrowser.Maui.Base"
+                      xmlns:thickness="clr-namespace:Microsoft.Maui;assembly=Microsoft.Maui"
+                      x:Name="sampleView">
+    <localCore:SampleView.BindingContext>
+    <local:GettingStartedViewModel x:Name="viewModel"/>
+     </localCore:SampleView.BindingContext>
+    <localCore:SampleView.Behaviors>
+        <local:AssistViewGettingStartedBehavior />
+    </localCore:SampleView.Behaviors>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <imageExtension:SfImageSourceConverter x:Key="imageconverter"/>
+            <DataTemplate x:Key="headerTemplate">
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource SampleBrowserBackgroundLight}, Dark={StaticResource SampleBrowserBackground}}"
+                   Margin="0,0,2,2"
+                    HorizontalOptions="{OnPlatform WinUI=Center, MacCatalyst=Center, Default=Fill}">
+                    <Border.Shadow>
+                        <Shadow Offset="0.5,1.5" 
+                                Radius="1.5" 
+                                Brush="#4d000000">
+                        </Shadow>
+                    </Border.Shadow>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8"/>
+                    </Border.StrokeShape>
+                        <Grid ColumnDefinitions="18, Auto" ColumnSpacing="12" VerticalOptions="Center" Padding="16,8">
+                                <Image HeightRequest="18"
+                                        WidthRequest="18"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center">
+                                        <Image.Source>
+                                            <FontImageSource Glyph="&#xe7e1;"
+                                                            Color="{AppThemeBinding Light={StaticResource IconColourLight}, Dark={StaticResource IconColour}}"
+                                                            Size="16"
+                                                            FontFamily="MauiSampleFontIcon"/>
+                                        </Image.Source>
+                                </Image>
+                            <Label x:Name="label" Grid.Column="1"
+                                    Text="{Binding SuggestionDescription}"
+                                    FontFamily="Roboto-Regular"
+                                    FontSize="14"
+                                    VerticalOptions="Center"
+                                    CharacterSpacing="0.50"
+                                    TextColor="{AppThemeBinding Light={StaticResource IconColourLight}, Dark={StaticResource IconColour}}"/>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+    <localCore:SampleView.Content>
+        <aiAssist:SfAIAssistView x:Name="sfAIAssistView"
+                                 EnableExport="True"
+                                 EnableAlternativeResponses="True"
+                                 StopRespondingCommand="{Binding StopRespondingCommand}"
+                                 Suggestions="{Binding HeaderInfoCollection}"
+                                 SuggestionTemplate="{StaticResource headerTemplate}"
+                                 SuggestionItemSelectedCommand="{Binding HeaderItemTappedCommand}"
+                                 AssistItems="{Binding Messages}"
+                                 ItemCopyCommand="{Binding CopyCommand}"
+                                 RequestCommand="{Binding AssistViewRequestCommand}"
+                                 ItemRetryCommand="{Binding RetryCommand}"
+                                 DisclaimerText="AI-generated content may be inaccurate or incomplete."
+                                 AllowEditorExpansion="True">
+            </aiAssist:SfAIAssistView>
+    </localCore:SampleView.Content>
+    <localCore:SampleView.OptionView>
+        <ContentView>
+            <Grid Padding="0,20,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Row="0"
+                       Grid.Column="0"
+                       HorizontalOptions="Start"
+                       Text="Loading Indicator Type"
+                       VerticalOptions="Center"
+                       Padding="0,0,20,0"
+                       FontSize="14" />
+
+                <editors:SfComboBox  x:Name="comboBox"
+                                     Grid.Row="0"
+                                     Grid.Column="1"
+                                     HorizontalOptions="Start">
+
+                    <editors:SfComboBox.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Dot</x:String>
+                            <x:String>Spinner</x:String>
+                            <x:String>Text</x:String>
+                            <x:String>TextWithIndicator</x:String>
+                            <x:String>Shimmer</x:String>
+                        </x:Array>
+                    </editors:SfComboBox.ItemsSource>
+
+                    <editors:SfComboBox.SelectedItem>
+                        <x:String>Dot</x:String>
+                    </editors:SfComboBox.SelectedItem>
+                </editors:SfComboBox>
+            </Grid>
+        </ContentView>
+    </localCore:SampleView.OptionView>
+</localCore:SampleView>

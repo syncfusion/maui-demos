@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+  <ControlCategory Name="Navigation">
+    <Control ControlName="SfRibbon"
+             Title="Ribbon"
+             Image="ribbon.png"
+             Description="Provides the Microsoft Office look with tabs, groups, and various ribbon items."
+             StatusTag="New"
+             IsPreview="true">
+        <Sample SampleName="GettingStarted"
+              Title="Getting Started"
+              SearchTags="ribbon,navigation,tab,group,button,splitbutton,dropdownbutton,backstage"
+              StatusTag="New"
+              CodeViewerPath="Ribbon/GettingStarted"/>
+    </Control>
+  </ControlCategory>
+</SyncfusionControls>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\Surface\Surface.xaml.cs">
+			<Link>\Samples\SurfaceChart\Surface\Surface.xaml.cs</Link>
+			<DependentUpon>Surface.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\Contour\Contour.xaml.cs">
+			<Link>\Samples\SurfaceChart\Contour\Contour.xaml.cs</Link>
+			<DependentUpon>Contour.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\SurfaceChartResource\SurfaceChartColorResources.xaml.cs">
+			<Link>\Samples\SurfaceChart\SurfaceChartResource\SurfaceChartColorResources.xaml.cs</Link>
+			<DependentUpon>SurfaceChartColorResources.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\ViewModel\BaseViewModel.cs">
+			<Link>Samples\SurfaceChart\ViewModel\BaseViewModel.cs</Link>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\Model\DataModel.cs">
+			<Link>Samples\SurfaceChart\Model\DataModel.cs</Link>
+		</Compile>	
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\ViewModel\DefaultViewModel.cs">
+			<Link>Samples\SurfaceChart\ViewModel\DefaultViewModel.cs</Link>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\ViewModel\ContourViewModel.cs">
+			<Link>Samples\SurfaceChart\ViewModel\ContourViewModel.cs</Link>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="$(MSBuildThisFileDirectory)\SurfaceChartSamplesList.xml" >
+			<Link>SurfaceChartSamplesList.xml</Link>
+		</EmbeddedResource>
+	</ItemGroup>
+	
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\Surface\Surface.xaml">
+			<Link>\Samples\SurfaceChart\Surface\Surface.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+	
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\Contour\Contour.xaml">
+			<Link>\Samples\SurfaceChart\Contour\Contour.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+	
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\SurfaceChart\SurfaceChartResource\SurfaceChartColorResources.xaml">
+			<Link>\Samples\SurfaceChart\SurfaceChartResource\SurfaceChartColorResources.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+</Project>

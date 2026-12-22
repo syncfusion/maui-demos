@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.TreeGrid.SfTreeGrid.Editing"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.TreeGrid"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                      xmlns:sfgrid="clr-namespace:Syncfusion.Maui.TreeGrid;assembly=Syncfusion.Maui.TreeGrid">
+
+    <localCore:SampleView.Resources>
+        <OnPlatform x:Key="minimumWidth"
+                    x:TypeArguments="x:Double">
+            <On Platform="Android,iOS"
+                Value="120"></On>
+        </OnPlatform>
+        <OnPlatform x:Key="nameMinimumWidth"
+                    x:TypeArguments="x:Double">
+            <On Platform="Android,iOS"
+                Value="140"></On>
+            <On Platform="WinUI"
+                Value="120"/>
+        </OnPlatform>
+        <OnPlatform x:Key="productMinimumWidth"
+                    x:TypeArguments="x:Double">
+            <On Platform="Android"
+                Value="160"></On>
+
+            <On Platform="iOS"
+                Value="160"></On>
+        </OnPlatform>
+        <OnPlatform x:Key="productNameMinimumWidth"
+            x:TypeArguments="x:Double">
+            <On Platform="Android"
+        Value="190"></On>
+
+            <On Platform="iOS"
+        Value="190"></On>
+        </OnPlatform>
+
+        <OnPlatform x:Key="margin"
+                    x:TypeArguments="Thickness">
+            <On Platform="WinUI"
+                Value="-4"/>
+            <On Platform="MacCatalyst"
+                Value="-4"/>
+        </OnPlatform>
+
+        <Style TargetType="sfgrid:TreeGridHeaderCell">
+            <Setter Property="FontFamily"
+                    Value="Roboto-Medium"/>
+            <Setter Property="FontSize"
+                    Value="14"/>
+            <Setter Property="Padding">
+                <Setter.Value>
+                    <OnPlatform x:TypeArguments="Thickness">
+                        <On Platform="iOS,WinUI,MacCatalyst"
+                            Value="16,14"/>
+                        <On Platform="Android"
+                            Value="16,17"/>
+                    </OnPlatform>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="sfgrid:TreeGridCell">
+            <Setter Property="FontSize"
+                    Value="14"/>
+        </Style>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.BindingContext>
+        <local:ProjectViewModel/>
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Content>
+        <sfgrid:SfTreeGrid x:Name="treeGrid"
+                           x:DataType="local:ProjectViewModel"
+                           ItemsSource="{Binding Projects}"
+                           ChildPropertyName="Tasks"
+                           ExpanderColumn="Id"
+                           AllowEditing="True"
+                           SelectionMode="Single"
+                           NavigationMode="Cell"
+                           ColumnWidthMode="Fill"
+                           Margin="{StaticResource margin}"
+                           AutoGenerateColumnsMode="None"
+                           AutoExpandMode="RootNodesExpanded"
+                           HeaderRowHeight="56"
+                           RowHeight="48"
+                           GridLinesVisibility="Both"
+                           HeaderGridLinesVisibility="Both">
+            <sfgrid:SfTreeGrid.Columns>
+                <sfgrid:TreeGridTextColumn MappingName="Id"
+                                           HeaderText="Project ID"
+                                           MinimumWidth="{StaticResource productMinimumWidth}"
+                                           HeaderTextAlignment="Start"
+                                           CellTextAlignment="Start"/>
+                <sfgrid:TreeGridTextColumn MappingName="Name"
+                                           HeaderText="Project Name"
+                                           MinimumWidth="{StaticResource productNameMinimumWidth}"
+                                           HeaderTextAlignment="Start"
+                                           CellTextAlignment="Start"/>
+                <sfgrid:TreeGridTextColumn MappingName="Owner"
+                                           HeaderText="Owner"
+                                           MinimumWidth="{StaticResource nameMinimumWidth}"
+                                           HeaderTextAlignment="Start"
+                                           CellTextAlignment="Start"/>
+                <sfgrid:TreeGridNumericColumn MappingName="Progress"
+                                              HeaderText="Progress"
+                                              MinimumWidth="{StaticResource minimumWidth}"
+                                              Format="{}{0}%"
+                                              CellTextAlignment="End"
+                                              HeaderTextAlignment="End"/>
+                <sfgrid:TreeGridDateColumn MappingName="StartDate"
+                                           HeaderText="Start Date"
+                                           MinimumWidth="{StaticResource minimumWidth}"
+                                           Format="dd/MM/yyyy"
+                                           CellTextAlignment="End"
+                                           HeaderTextAlignment="End"/>
+                <sfgrid:TreeGridCheckBoxColumn MappingName="IsCompleted"
+                                               HeaderText="Completed"
+                                               HeaderTextAlignment="Center"
+                                               CellTextAlignment="Center"
+                                               MinimumWidth="{StaticResource minimumWidth}"/>
+            </sfgrid:SfTreeGrid.Columns>
+        </sfgrid:SfTreeGrid>
+    </localCore:SampleView.Content>
+
+</localCore:SampleView>

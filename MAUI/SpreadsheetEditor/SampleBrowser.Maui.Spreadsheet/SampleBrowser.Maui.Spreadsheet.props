@@ -1,0 +1,68 @@
+<Project>
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\SpreadsheetSamplePage.cs">
+			<Link>Samples\Spreadsheet\SpreadsheetSamplePage.cs</Link>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\SpreadsheetWorkbooks.cs">
+			<Link>Samples\Spreadsheet\SpreadsheetWorkbooks.cs</Link>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\GettingStarted\GettingStarted.xaml.cs">
+			<Link>Samples\Spreadsheet\GettingStarted\GettingStarted.xaml.cs</Link>
+			<DependentUpon>GettingStarted.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\SalesDashboard\SalesDashboard.xaml.cs">
+			<Link>Samples\Spreadsheet\SalesDashboard\SalesDashboard.xaml.cs</Link>
+			<DependentUpon>SalesDashboard.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\PerformanceAnalysis\PerformanceAnalysis.xaml.cs">
+			<Link>Samples\Spreadsheet\PerformanceAnalysis\PerformanceAnalysis.xaml.cs</Link>
+			<DependentUpon>PerformanceAnalysis.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\EmployeeData\EmployeeData.xaml.cs">
+			<Link>Samples\Spreadsheet\EmployeeData\EmployeeData.xaml.cs</Link>
+			<DependentUpon>EmployeeData.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\ValidationDemo\ValidationDemo.xaml.cs">
+			<Link>Samples\Spreadsheet\ValidationDemo\ValidationDemo.xaml.cs</Link>
+			<DependentUpon>ValidationDemo.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\FinancialReport\FinancialReport.xaml.cs">
+			<Link>Samples\Spreadsheet\FinancialReport\FinancialReport.xaml.cs</Link>
+			<DependentUpon>FinancialReport.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\FormulaReference\FormulaReference.xaml.cs">
+			<Link>Samples\Spreadsheet\FormulaReference\FormulaReference.xaml.cs</Link>
+			<DependentUpon>FormulaReference.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="$(MSBuildThisFileDirectory)\SpreadsheetSamplesList.xml">
+			<Link>SpreadsheetSamplesList.xml</Link>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\GettingStarted\GettingStarted.xaml">
+			<Link>Samples\Spreadsheet\GettingStarted\GettingStarted.xaml</Link>
+		</MauiXaml>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\SalesDashboard\SalesDashboard.xaml">
+			<Link>Samples\Spreadsheet\SalesDashboard\SalesDashboard.xaml</Link>
+		</MauiXaml>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\PerformanceAnalysis\PerformanceAnalysis.xaml">
+			<Link>Samples\Spreadsheet\PerformanceAnalysis\PerformanceAnalysis.xaml</Link>
+		</MauiXaml>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\EmployeeData\EmployeeData.xaml">
+			<Link>Samples\Spreadsheet\EmployeeData\EmployeeData.xaml</Link>
+		</MauiXaml>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\ValidationDemo\ValidationDemo.xaml">
+			<Link>Samples\Spreadsheet\ValidationDemo\ValidationDemo.xaml</Link>
+		</MauiXaml>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\FinancialReport\FinancialReport.xaml">
+			<Link>Samples\Spreadsheet\FinancialReport\FinancialReport.xaml</Link>
+		</MauiXaml>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Spreadsheet\FormulaReference\FormulaReference.xaml">
+			<Link>Samples\Spreadsheet\FormulaReference\FormulaReference.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+</Project>

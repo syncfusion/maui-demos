@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.TopicCommandMention"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:aiAssist="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:TopicCommandMentionViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Behaviors>
+        <local:TopicCommandMentionBehavior />
+    </localCore:SampleView.Behaviors>
+
+    <localCore:SampleView.Content>
+        <aiAssist:SfAIAssistView x:Name="sfAIAssistView"
+                                 x:DataType="local:TopicCommandMentionViewModel"
+                                 HeaderText="{Binding HeaderText}"
+                                 AssistProfile="{Binding AssistProfile}"
+                                 AssistItems="{Binding Messages}"
+                                 TopicItemsSource="{Binding Topics}"
+                                 EnableExport="True"
+                                 PromptCommandItemsSource="{Binding PromptCommands}"
+                                 Suggestions="{Binding StarterSuggestions}"
+                                 FooterSuggestions="{Binding FooterSuggestions}"
+                                 RequestCommand="{Binding AssistViewRequestCommand}"
+                                 ItemCopyCommand="{Binding CopyCommand}"
+                                 ItemRetryCommand="{Binding RetryCommand}"
+                                 StopRespondingCommand="{Binding StopRespondingCommand}"
+                                 DisclaimerText="Type / to invoke a prompt command or # to mention a topic." />
+    </localCore:SampleView.Content>
+
+</localCore:SampleView>

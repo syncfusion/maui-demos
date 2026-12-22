@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<localCore:SampleView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler"
+    xmlns:slider="clr-namespace:Syncfusion.Maui.Sliders;assembly=Syncfusion.Maui.Sliders"
+    xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+    xmlns:ListCollection="clr-namespace:System.Collections.Generic;assembly=netstandard"
+    x:Class="SampleBrowser.Maui.Scheduler.SfScheduler.CellRightAndBottomPadding">
+
+    <localCore:SampleView.Content>
+
+        <scheduler:SfScheduler
+            x:Name="Scheduler"
+            View="Week">
+
+            <scheduler:SfScheduler.DaysView>
+                <scheduler:SchedulerDaysView
+                    CellRightPadding="3" />
+            </scheduler:SfScheduler.DaysView>
+
+            <scheduler:SfScheduler.TimelineView>
+                <scheduler:SchedulerTimelineView
+                    CellBottomPadding="20"
+                    AppointmentHeight="220" />
+            </scheduler:SfScheduler.TimelineView>
+
+        </scheduler:SfScheduler>
+
+    </localCore:SampleView.Content>
+
+    <localCore:SampleView.OptionView>
+
+        <ScrollView>
+            <VerticalStackLayout
+                Padding="10"
+                Spacing="15">
+
+                <!-- Scheduler view selection -->
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Scheduler View"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                    <editors:SfComboBox
+                        x:Name="ViewPicker"
+                        SelectedItem="Week"
+                        Placeholder="Select view"
+                        IsClearButtonVisible="False"
+                        MaxDropDownHeight="160">
+                        <editors:SfComboBox.ItemsSource>
+                            <ListCollection:List x:TypeArguments="x:String">
+                                <x:String>Day</x:String>
+                                <x:String>Week</x:String>
+                                <x:String>WorkWeek</x:String>
+                                <x:String>TimelineDay</x:String>
+                                <x:String>TimelineWeek</x:String>
+                                <x:String>TimelineWorkWeek</x:String>
+                                <x:String>TimelineMonth</x:String>
+                            </ListCollection:List>
+                        </editors:SfComboBox.ItemsSource>
+                    </editors:SfComboBox>
+
+                </VerticalStackLayout>
+
+                <!-- Day, Week, and WorkWeek option -->
+                <VerticalStackLayout
+                    x:Name="RightPaddingLayout"
+                    Spacing="8">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="Cell Right Padding"
+                            VerticalOptions="Center"
+                            TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                        <Label
+                            x:Name="RightPaddingValueLabel"
+                            Grid.Column="1"
+                            Text="3"
+                            Margin="10,0,0,0"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"
+                            TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                    </Grid>
+
+                    <slider:SfSlider
+                    x:Name="RightPaddingSlider"
+                    Minimum="0"
+                    Maximum="50"
+                    Value="3"
+                    Interval="1"
+                    ValueChanged="RightPaddingSlider_ValueChanged" />
+
+                    <Grid ColumnDefinitions="*,*">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="0"
+                            FontSize="12"
+                            TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="50"
+                            FontSize="12"
+                            HorizontalTextAlignment="End"
+                            TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+                <!-- Timeline view option -->
+                <VerticalStackLayout
+                    x:Name="BottomPaddingLayout"
+                    IsVisible="False"
+                    Spacing="8">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="Cell Bottom Padding"
+                            VerticalOptions="Center"
+                            TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                        <Label
+                            x:Name="BottomPaddingValueLabel"
+                            Grid.Column="1"
+                            Text="20"
+                            Margin="10,0,0,0"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"
+                            TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                    </Grid>
+
+                    <slider:SfSlider
+                    x:Name="BottomPaddingSlider"
+                    Minimum="0"
+                    Maximum="50"
+                    Value="20"
+                    Interval="1"
+                    ValueChanged="BottomPaddingSlider_ValueChanged" />
+
+                    <Grid ColumnDefinitions="*,*">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="0"
+                            FontSize="12"
+                            TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="50"
+                            FontSize="12"
+                            HorizontalTextAlignment="End"
+                            TextColor="{DynamicResource SfSchedulerNormalCurrentMonthTextColor}" />
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </localCore:SampleView.OptionView>
+
+</localCore:SampleView>

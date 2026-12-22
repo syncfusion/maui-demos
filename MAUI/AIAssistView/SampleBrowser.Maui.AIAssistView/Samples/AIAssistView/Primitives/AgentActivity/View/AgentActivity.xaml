@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      xmlns:ai="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.AgentActivity"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:AgentActivityViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <Color x:Key="AaCanvasLight">#F5F3F8</Color>
+            <Color x:Key="AaCanvasDark">#121018</Color>
+            <Color x:Key="AaSurfaceLight">#FFFFFF</Color>
+            <Color x:Key="AaSurfaceDark">#1E1B24</Color>
+            <Color x:Key="AaBorderLight">#E0DCE6</Color>
+            <Color x:Key="AaBorderDark">#3A3544</Color>
+            <Color x:Key="AaTextLight">#1C1B1F</Color>
+            <Color x:Key="AaTextDark">#E6E1E5</Color>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Grid Padding="16" BackgroundColor="{AppThemeBinding Light={StaticResource AaCanvasLight}, Dark={StaticResource AaCanvasDark}}">
+            <Border Padding="16"
+                    MaximumWidthRequest="860"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Start"
+                    StrokeThickness="1"
+                    IsVisible="{Binding IsActivityVisible, Source={x:Reference viewModel}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource AaSurfaceLight}, Dark={StaticResource AaSurfaceDark}}"
+                    Stroke="{AppThemeBinding Light={StaticResource AaBorderLight}, Dark={StaticResource AaBorderDark}}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Agent activity"
+                           FontSize="16"
+                           FontFamily="Roboto-Medium"
+                           TextColor="{AppThemeBinding Light={StaticResource AaTextLight}, Dark={StaticResource AaTextDark}}" />
+
+                    <!-- The activity container renders the plan, tool call and streamed answer of the agent turn. -->
+                    <ai:AssistAgentActivityContainerView>
+                        <ai:AssistAgentActivityContainerView.Behaviors>
+                            <local:AgentActivityRenderBehavior Message="{Binding ActivityMessage, Source={x:Reference viewModel}}" />
+                        </ai:AssistAgentActivityContainerView.Behaviors>
+                    </ai:AssistAgentActivityContainerView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

@@ -1,0 +1,12 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SampleBrowser.Maui.SurfaceChart.SfSurfaceChart"
+    x:Class="SampleBrowser.Maui.SurfaceChart.SfSurfaceChart.SurfaceChartColorResources">
+
+    <Color x:Key="BackgroundLight">#ffffff</Color>
+    <Color x:Key="BackgroundDark">#D0BCFF</Color>
+
+    <Color x:Key="TextColorDark">#381E72</Color>
+    <Color x:Key="TextColorLight">#000000</Color>
+    
+</ResourceDictionary>

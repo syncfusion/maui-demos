@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+	<ControlCategory Name="Viewer" StatusTag="New" >
+		<Control Title="Spreadsheet" ControlName="SfSpreadsheet" Image="Spreadsheet.png" StatusTag="New" IsPreview="true" Description="Create, edit, format and analyze workbooks with formulas, conditional formatting, validation, sorting and filtering.">
+			<Sample SearchTags="GettingStarted,Spreadsheet,DataEntry,Formulas,Filtering" StatusTag="New" SampleName="GettingStarted" Title="Getting Started" CodeViewerPath="Spreadsheet/GettingStarted/" />
+			<Sample SearchTags="Formulas,SUM,AVERAGE,COUNTIF" StatusTag="New" SampleName="FormulaReference" Title="Formula Operation" CodeViewerPath="Spreadsheet/FormulaReference/" />
+			<Sample SearchTags="FreezePanes,FrozenRows,FrozenColumns" StatusTag="New" SampleName="FreezePanes" Title="Freeze Panes" CodeViewerPath="Spreadsheet/FreezePanes/" />
+			<Sample SearchTags="Protection,LockedCells" StatusTag="New" SampleName="FinancialReport" Title="Worksheet Protection" CodeViewerPath="Spreadsheet/FinancialReport/" />
+			<Sample SearchTags="Formatting,NumberFormat,Formulas,MergedCells" StatusTag="New" SampleName="SalesDashboard" Title="Number Formatting" CodeViewerPath="Spreadsheet/SalesDashboard/" />
+			<Sample SearchTags="ConditionalFormatting,DataBars,ColorScale,IconSet" StatusTag="New" SampleName="PerformanceAnalysis" Title="Conditional Formatting" CodeViewerPath="Spreadsheet/PerformanceAnalysis/" />
+			<Sample SearchTags="Sorting,Filtering,DataBinding" StatusTag="New" SampleName="EmployeeData" Title="Sorting and Filtering" CodeViewerPath="Spreadsheet/EmployeeData/" />
+		</Control>
+	</ControlCategory>
+</SyncfusionControls>

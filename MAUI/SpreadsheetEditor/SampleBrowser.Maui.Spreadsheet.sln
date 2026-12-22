@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12405.243 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SampleBrowser.Maui.Spreadsheet", "SampleBrowser.Maui.Spreadsheet\SampleBrowser.Maui.Spreadsheet.csproj", "{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+		Release-Xml|Any CPU = Release-Xml|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Release-Xml|Any CPU.ActiveCfg = Release-Xml|Any CPU
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Release-Xml|Any CPU.Build.0 = Release-Xml|Any CPU
+		{3C8A5E14-7D92-4B6F-A1E0-5D2B94C7F308}.Release-Xml|Any CPU.Deploy.0 = Release-Xml|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B7D40E92-1A6C-4F58-9E33-0C85A7D2E641}
+	EndGlobalSection
+EndGlobal

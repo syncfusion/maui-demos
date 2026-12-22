@@ -1314,4 +1314,4 @@ Platforms supported by each .NET MAUI file-format library are listed below.
 
 * To renew the subscription, click [here](https://www.syncfusion.com/sales/products?utm_source=github&utm_medium=listing) or contact our sales team at <salessupport@syncfusion.com>.
   
-<p>Copyright © 2001-2026 Syncfusion®, Inc. Updated on 2026-12-18 at precisely 14:46:39 EST.</p> 
+<p>Copyright © 2001-2026 Syncfusion®, Inc. Updated on 2026-12-22 at precisely 14:24:50 EST.</p> 

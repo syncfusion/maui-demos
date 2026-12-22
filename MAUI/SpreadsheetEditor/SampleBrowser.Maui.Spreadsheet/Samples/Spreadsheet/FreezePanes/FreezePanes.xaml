@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.Spreadsheet.SfSpreadsheet.FreezePanes"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:core="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+                      xmlns:spreadsheet="clr-namespace:Syncfusion.Maui.Spreadsheet;assembly=Syncfusion.Maui.Spreadsheet">
+    <localCore:SampleView.Content>
+        <Grid>
+            <spreadsheet:SfSpreadsheet x:Name="Spreadsheet" HorizontalOptions="Fill" VerticalOptions="Fill" />
+            <core:SfBusyIndicator x:Name="BusyIndicator" 
+                                  AnimationType="CircularMaterial"
+                                  AutomationId="SpreadsheetBusyIndicator" />
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

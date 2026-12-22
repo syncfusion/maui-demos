@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.Gantt.SfGantt.Holidays"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.Gantt.SfGantt"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:editors="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+                      xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                      xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                      xmlns:gantt="clr-namespace:Syncfusion.Maui.Gantt;assembly=Syncfusion.Maui.Gantt">
+
+    <localCore:SampleView.Resources>
+        <OnPlatform x:Key="optionRowSpacing" x:TypeArguments="x:Double">
+            <On Platform="iOS, WinUI, MacCatalyst" Value="5" />
+        </OnPlatform>
+        <Color x:Key="trackLightThemeColor">#6750A4</Color>
+        <Color x:Key="trackDarkThemeColor">#D0BCFF</Color>
+        <Color x:Key="thumbLightThemeColor">#FFFFFF</Color>
+        <Color x:Key="thumbDarkThemeColor">#381E72</Color>
+        <Color x:Key="trackOffLightThemeColor">#E7E0EC</Color>
+        <Color x:Key="trackOffDarkThemeColor">#49454F</Color>
+        <Color x:Key="thumbOffLightThemeColor">#79747E</Color>
+        <Color x:Key="thumbOffDarkThemeColor">#938F99</Color>
+        <Style TargetType="editors:SfSwitch" x:Key="sfSwitchStyle">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="On">
+                            <VisualState.Setters>
+                                <Setter Property="SwitchSettings">
+                                    <Setter.Value>
+                                        <editors:SwitchSettings ThumbBackground="{AppThemeBinding Light={StaticResource thumbLightThemeColor}, Dark={StaticResource thumbDarkThemeColor}}"
+                                                        TrackBackground="{AppThemeBinding Light={StaticResource trackLightThemeColor}, Dark={StaticResource trackDarkThemeColor}}"
+                                                        TrackHeightRequest="20"
+                                                        TrackWidthRequest="42"
+                                                        ThumbHeightRequest="12"
+                                                        ThumbWidthRequest="12" />
+                                    </Setter.Value>
+                                </Setter>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Off">
+                            <VisualState.Setters>
+                                <Setter Property="SwitchSettings">
+                                    <Setter.Value>
+                                        <editors:SwitchSettings ThumbBackground="{AppThemeBinding Light={StaticResource thumbOffLightThemeColor}, Dark={StaticResource thumbOffDarkThemeColor}}"
+                                                        TrackBackground="{AppThemeBinding Light={StaticResource trackOffLightThemeColor}, Dark={StaticResource trackOffDarkThemeColor}}"
+                                                        TrackHeightRequest="20"
+                                                        TrackWidthRequest="42"
+                                                        ThumbHeightRequest="12"
+                                                        ThumbWidthRequest="12" />
+                                    </Setter.Value>
+                                </Setter>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.BindingContext>
+        <local:HolidaysViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Behaviors>
+        <local:HolidaysBehavior />
+    </localCore:SampleView.Behaviors>
+
+    <localCore:SampleView.Content>
+        <gantt:SfGantt x:Name="gantt"
+                       x:DataType="local:HolidaysViewModel"
+                       DataSource="{Binding Tasks}"
+                       TaskMode="Auto"
+                       HighlightWeekends="True">
+            <gantt:SfGantt.Columns>
+                <gantt:GanttColumn MappingName="Id" HeaderText="Id" MinimumWidth="115" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="Name" HeaderText="Name" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="StartDate" HeaderText="Start Date" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="EndDate" HeaderText="End Date" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="Progress" HeaderText="Progress" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="Predecessors" HeaderText="Predecessors" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="IsMilestone" HeaderText="IsMilestone" MinimumWidth="160" ColumnWidthMode="Fill" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+            </gantt:SfGantt.Columns>
+            <gantt:SfGantt.LabelSettings>
+                <gantt:GanttLabelSettings TaskLabel="Progress" />
+            </gantt:SfGantt.LabelSettings>
+            <gantt:SfGantt.GanttTaskFields>
+                <gantt:GanttTaskFields Id="Id"
+                                       Name="Name"
+                                       StartDate="StartDate"
+                                       EndDate="EndDate"
+                                       Progress="Progress"
+                                       Child="Children"
+                                       Dependency="Predecessors"
+                                       Milestone="IsMilestone" />
+            </gantt:SfGantt.GanttTaskFields>
+        </gantt:SfGantt>
+    </localCore:SampleView.Content>
+
+    <localCore:SampleView.OptionView>
+        <ContentView>
+            <Grid ColumnSpacing="10" RowSpacing="{StaticResource optionRowSpacing}">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Row="0" Grid.Column="0" Text="Show holidays" FontSize="15" HorizontalOptions="Start" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                <editors:SfSwitch x:Name="showHolidays" Grid.Row="0" Grid.Column="1" Margin="5,0,0,0" HorizontalOptions="Center" VerticalOptions="Center" IsOn="True" Style="{StaticResource sfSwitchStyle}" />
+                <Label Grid.Row="1" Grid.Column="0" Text="Highlight weekends" FontSize="15" HorizontalOptions="Start" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                <editors:SfSwitch x:Name="highlightWeekends" Grid.Row="1" Grid.Column="1" Margin="5,0,0,0" HorizontalOptions="Center" VerticalOptions="Center" IsOn="True" Style="{StaticResource sfSwitchStyle}" />
+            </Grid>
+        </ContentView>
+    </localCore:SampleView.OptionView>
+
+</localCore:SampleView>

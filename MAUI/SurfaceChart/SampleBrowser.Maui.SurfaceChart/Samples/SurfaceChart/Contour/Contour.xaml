@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<localCore:SampleView
+    x:Class="SampleBrowser.Maui.SurfaceChart.SfSurfaceChart.Contour"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:chart="http://schemas.syncfusion.com/maui"
+    xmlns:local="clr-namespace:SampleBrowser.Maui.SurfaceChart.SfSurfaceChart"
+    xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+    x:DataType="local:ContourViewModel">
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <local:SurfaceChartColorResources/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.BindingContext>
+        <local:ContourViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <chart:SfSurfaceChart
+        x:Name="contourChart"
+        ItemsSource="{Binding TerrainData}"
+        ShowContourLine="True"
+        Title="Terrain Elevation Contours"
+        Type="Contour"
+        XBindingPath="X"
+        YBindingPath="Y"
+        ZBindingPath="Z">
+
+        <chart:SfSurfaceChart.XAxis>
+            <chart:SurfaceAxis Minimum="0" Maximum="30" Interval="5">
+                <chart:SurfaceAxis.Title>
+                    <chart:SurfaceAxisTitle Text="East-West Distance (km)" />
+                </chart:SurfaceAxis.Title>
+            </chart:SurfaceAxis>
+        </chart:SfSurfaceChart.XAxis>
+
+        <chart:SfSurfaceChart.YAxis>
+            <chart:SurfaceAxis Minimum="0" Maximum="30" Interval="5">
+                <chart:SurfaceAxis.Title>
+                    <chart:SurfaceAxisTitle Text="Elevation (m)" />
+                </chart:SurfaceAxis.Title>
+            </chart:SurfaceAxis>
+        </chart:SfSurfaceChart.YAxis>
+
+        <chart:SfSurfaceChart.ZAxis>
+            <chart:SurfaceAxis Minimum="0" Maximum="30" Interval="5">
+                <chart:SurfaceAxis.Title>
+                    <chart:SurfaceAxisTitle Text="North-South Distance (km)" />
+                </chart:SurfaceAxis.Title>
+            </chart:SurfaceAxis>
+        </chart:SfSurfaceChart.ZAxis>
+
+        <chart:SfSurfaceChart.ColorBarSettings>
+            <chart:SurfaceColorBarSettings Placement="Auto" />
+        </chart:SfSurfaceChart.ColorBarSettings>
+    </chart:SfSurfaceChart>
+
+    <localCore:SampleView.OptionView>
+        <Grid Padding="10">
+            <VerticalStackLayout Spacing="8">
+                <Label
+                    FontAttributes="Bold"
+                    Text="Contour Type"/>
+
+                <Picker
+                    x:Name="ChartType"
+                    ItemsSource="{Binding SurfaceChartTypes}"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="ChartType_SelectedIndexChanged"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center"
+                    TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Light={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                    BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}" >
+                </Picker>
+            </VerticalStackLayout>
+        </Grid>
+    </localCore:SampleView.OptionView>
+</localCore:SampleView>

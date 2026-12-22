@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+  <ControlCategory Name="Project Management">
+    <Control Title="Gantt" ControlName="SfGantt" Image="gantt.png" StatusTag="New" IsPreview="true" Description="Visualizes project schedules with a hierarchical task grid, timeline, task bars, milestones and dependencies.">
+      <Category Title="Getting Started">
+        <Sample StatusTag="New" SampleName="Overview" Title="Overview" SearchTags="overview, getting started, default, project, milestone, dependency" WhatsNew="This sample demonstrates the .NET MAUI Gantt with a hierarchical task grid, timeline, task bars, milestones and dependencies" CodeViewerPath="Gantt/GettingStarted/Overview/View/"/>
+        <Sample StatusTag="New" SampleName="Editing" Title="Editing" SearchTags="editing, drag, resize, progress, grid editing" WhatsNew="This sample demonstrates editing tasks in the .NET MAUI Gantt through taskbar drag and resize, progress editing and grid cell editing" CodeViewerPath="Gantt/GettingStarted/Editing/View/"/>
+        <Sample StatusTag="New" SampleName="Selection" Title="Selection" SearchTags="selection, single, multiple" WhatsNew="This sample demonstrates single and multiple task selection in the .NET MAUI Gantt, synchronized between the grid and the chart" CodeViewerPath="Gantt/GettingStarted/Selection/View/"/>
+        <Sample StatusTag="New" SampleName="Sorting" Title="Sorting" SearchTags="sorting, sort, multi sort, header tap" WhatsNew="This sample demonstrates sorting and multi-column sorting by tapping the column headers of the .NET MAUI Gantt" CodeViewerPath="Gantt/GettingStarted/Sorting/View/"/>
+      </Category>
+      <Category Title="Data Binding">
+        <Sample StatusTag="New" SampleName="CustomModel" Title="Custom Model" SearchTags="custom model, task mapping, binding" WhatsNew="This sample demonstrates binding the .NET MAUI Gantt to a custom data model using task field mapping" CodeViewerPath="Gantt/DataBinding/CustomModel/View/"/>
+        <Sample StatusTag="New" SampleName="Hierarchy" Title="Hierarchy" SearchTags="hierarchy, nested collection, child collection, expand, collapse" WhatsNew="This sample demonstrates binding hierarchical data with nested child collections to the .NET MAUI Gantt" CodeViewerPath="Gantt/DataBinding/Hierarchy/View/"/>
+        <Sample StatusTag="New" SampleName="SelfRelation" Title="Self Relation" SearchTags="self relation, parent id, flat data, hierarchy" WhatsNew="This sample demonstrates binding flat data with a parent-child self relation to the .NET MAUI Gantt" CodeViewerPath="Gantt/DataBinding/SelfRelation/View/"/>
+      </Category>
+      <Category Title="Scheduling Concepts">
+        <Sample StatusTag="New" SampleName="SchedulingMode" Title="Scheduling Mode" SearchTags="scheduling, task mode, auto, manual, custom" WhatsNew="This sample demonstrates the auto and manual scheduling modes of tasks in the .NET MAUI Gantt" CodeViewerPath="Gantt/SchedulingConcepts/SchedulingMode/View/"/>
+        <Sample StatusTag="New" SampleName="WorkWeek" Title="Work Week" SearchTags="work week, weekend, working days" WhatsNew="This sample demonstrates customizing the working days and working hours used to schedule tasks in the .NET MAUI Gantt" CodeViewerPath="Gantt/SchedulingConcepts/WorkWeek/View/"/>
+        <Sample StatusTag="New" SampleName="Predecessors" Title="Predecessors" SearchTags="predecessors, dependency, FS, SS, FF, SF" WhatsNew="This sample demonstrates task dependencies using predecessor links and their types in the .NET MAUI Gantt" CodeViewerPath="Gantt/SchedulingConcepts/Predecessors/View/"/>
+        <Sample StatusTag="New" SampleName="Baseline" Title="Baseline" SearchTags="baseline, planned dates, variance" WhatsNew="This sample demonstrates displaying baseline start and end dates to compare planned and actual schedules in the .NET MAUI Gantt" CodeViewerPath="Gantt/SchedulingConcepts/Baseline/View/"/>
+        <Sample StatusTag="New" SampleName="EventMarkers" Title="Event Markers" SearchTags="event marker, indicator, milestone line, label" WhatsNew="This sample demonstrates marking important dates on the timeline with event markers in the .NET MAUI Gantt" CodeViewerPath="Gantt/EventMarkers/EventMarkers/View/"/>
+      </Category>
+      <Category Title="Timeline">
+        <Sample StatusTag="New" SampleName="TimelineApi" Title="Timeline API" SearchTags="timeline, tiers, top tier, bottom tier" WhatsNew="This sample demonstrates configuring the timeline tiers and visible range of the .NET MAUI Gantt through its API" CodeViewerPath="Gantt/Timeline/TimelineApi/View/"/>
+        <Sample StatusTag="New" SampleName="Holidays" Title="Holidays" SearchTags="holidays, non working days" WhatsNew="This sample demonstrates highlighting holidays and non-working days in the timeline of the .NET MAUI Gantt" CodeViewerPath="Gantt/Timeline/Holidays/View/"/>
+      </Category>
+      <Category Title="Columns">
+        <Sample StatusTag="New" SampleName="ColumnResizing" Title="Resizing" SearchTags="column resizing, resize, width" WhatsNew="This sample demonstrates resizing the grid columns of the .NET MAUI Gantt" CodeViewerPath="Gantt/Columns/ColumnResizing/View/"/>
+        <Sample StatusTag="New" SampleName="ColumnReorder" Title="Reorder" SearchTags="column reorder, drag column" WhatsNew="This sample demonstrates reordering the grid columns of the .NET MAUI Gantt by dragging the column headers" CodeViewerPath="Gantt/Columns/ColumnReorder/View/"/>
+        <Sample StatusTag="New" SampleName="FrozenColumns" Title="Frozen Columns" SearchTags="frozen columns, freeze" WhatsNew="This sample demonstrates freezing columns of the .NET MAUI Gantt grid so they stay visible while scrolling" CodeViewerPath="Gantt/Columns/FrozenColumns/View/"/>
+      </Category>
+      <Category Title="Rows">
+        <Sample StatusTag="New" SampleName="RowHeight" Title="Row Height" SearchTags="row height" WhatsNew="This sample demonstrates customizing the row height of the .NET MAUI Gantt" CodeViewerPath="Gantt/Rows/RowHeight/View/"/>
+        <Sample StatusTag="New" SampleName="RowDragAndDrop" Title="Row Drag and Drop" SearchTags="row drag and drop, drag row, reorder rows, move task" WhatsNew="This sample demonstrates rearranging tasks by dragging and dropping rows in the .NET MAUI Gantt" CodeViewerPath="Gantt/Rows/RowDragAndDrop/View/"/>
+        <Sample StatusTag="New" SampleName="Splitter" Title="Splitter" SearchTags="splitter, pane, grid width, resize, view" WhatsNew="This sample demonstrates resizing the grid and chart areas of the .NET MAUI Gantt using the splitter" CodeViewerPath="Gantt/Rows/Splitter/View/"/>
+    </Category>
+    </Control>
+  </ControlCategory>
+</SyncfusionControls>

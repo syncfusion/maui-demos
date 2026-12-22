@@ -1,0 +1,100 @@
+<localCore:SampleView
+    x:Class="SampleBrowser.Maui.SurfaceChart.SfSurfaceChart.Surface"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:chart="http://schemas.syncfusion.com/maui"
+    xmlns:local="clr-namespace:SampleBrowser.Maui.SurfaceChart.SfSurfaceChart"
+    xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+    x:DataType="local:DefaultViewModel">
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <local:SurfaceChartColorResources/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.BindingContext>
+        <local:DefaultViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <chart:SfSurfaceChart
+        x:Name="surfaceChart"
+        ItemsSource="{Binding SurfaceData}"
+        PaletteBrushes="{Binding PaletteBrushes}"
+        Title="Terrain Surface Model"
+        Type="WireframeSurface"
+        XBindingPath="X"
+        YBindingPath="Y"
+        ZBindingPath="Z">
+
+        <chart:SfSurfaceChart.XAxis>
+            <chart:SurfaceAxis
+                Maximum="3"
+                Minimum="-3"
+                Interval="1.5">
+                <chart:SurfaceAxis.Title>
+                    <chart:SurfaceAxisTitle Text="East-West (km)" />
+                </chart:SurfaceAxis.Title>
+            </chart:SurfaceAxis>
+        </chart:SfSurfaceChart.XAxis>
+
+        <chart:SfSurfaceChart.YAxis>
+            <chart:SurfaceAxis
+                Maximum="9"
+                Minimum="-9"
+                Interval="3">
+                <chart:SurfaceAxis.Title>
+                    <chart:SurfaceAxisTitle Text="Elevation (m)" />
+                </chart:SurfaceAxis.Title>
+            </chart:SurfaceAxis>
+        </chart:SfSurfaceChart.YAxis>
+
+        <chart:SfSurfaceChart.ZAxis>
+            <chart:SurfaceAxis
+                Maximum="3"
+                Minimum="-3"
+                Interval="1.5">
+                <chart:SurfaceAxis.Title>
+                    <chart:SurfaceAxisTitle Text="North-South (km)" />
+                </chart:SurfaceAxis.Title>
+            </chart:SurfaceAxis>
+        </chart:SfSurfaceChart.ZAxis>
+
+        <chart:SfSurfaceChart.ColorBarSettings>
+            <chart:SurfaceColorBarSettings Placement="Auto" />
+        </chart:SfSurfaceChart.ColorBarSettings>
+    </chart:SfSurfaceChart>
+
+    <localCore:SampleView.OptionView>
+        <Grid Padding="10">
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    FontAttributes="Bold"
+                    Text="Chart Type" />
+
+                <Picker
+                    x:Name="ChartType"
+                    ItemsSource="{Binding SurfaceChartTypes}"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="ChartType_SelectedIndexChanged"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center"
+                    TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                    BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}" />
+
+                <Label
+                    FontAttributes="Bold"
+                    Text="Color Palette" />
+
+                <Picker
+                    ItemsSource="{Binding PaletteNames}"
+                    SelectedItem="{Binding SelectedPalette, Mode=TwoWay}"
+                    TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                    BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}"/>
+            </VerticalStackLayout>
+        </Grid>
+    </localCore:SampleView.OptionView>
+</localCore:SampleView>

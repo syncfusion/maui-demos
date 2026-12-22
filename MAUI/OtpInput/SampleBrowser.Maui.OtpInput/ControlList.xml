@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<SampleBrowser>
+	<Assemblies Prefix="SampleBrowser.Maui.OtpInput" QualifiedInfo="Version=1.0.0.0, Culture=neutral, PublicKeyToken=null">
+		<Assembly Name="OtpInput" />
+	</Assemblies>
+</SampleBrowser>

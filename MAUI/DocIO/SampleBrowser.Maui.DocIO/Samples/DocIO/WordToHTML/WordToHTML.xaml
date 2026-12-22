@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:badge="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      x:Class="SampleBrowser.Maui.DocIO.DocIO.WordToHTML">
+	<localCore:SampleView.Content>
+		<StackLayout Margin ="10">
+            <Label x:Name="description" LineBreakMode="WordWrap" Text="This example demonstrates how to convert a Word document to an HTML or MHTML file using .NET Word Library (DocIO). Export Word documents as HTML or MHTML files for web publishing and archival scenarios."
+                  VerticalOptions="Center" Margin="0,0,5,0">
+			</Label>
+			<Label x:Name="label1" Text=" "></Label>
+            <Label x:Name="viewButtonDescription" LineBreakMode="WordWrap" Text="Click the &quot;View Template&quot; button to view the input Word document. Please note that a Word-compatible viewer is required to open and view the Word document."
+                  VerticalOptions="Center" Margin="0,0,5,0">
+			</Label>
+			<Label x:Name="label2" Text=" "></Label>
+            <Label x:Name="generateButtonDescription" LineBreakMode="WordWrap" Text="Select the save format and click the &quot;Generate Document&quot; button to view the converted HTML or MHTML file."
+                 VerticalOptions="Center" Margin="0,0,5,0">
+			</Label>
+			<Label x:Name="label3" Text=" "></Label>
+            <StackLayout x:Name="saveFormatLayout" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+				<Label Text="Save Format :" VerticalOptions="Center"/>
+				<RadioButton x:Name="radioHtml" GroupName="Group1" Content="HTML" IsChecked="True"/>
+				<RadioButton x:Name="radioMhtml" GroupName="Group1" Content="MHTML"/>
+			</StackLayout>
+            <StackLayout x:Name="stkLayout" Orientation="Horizontal" Spacing="10">
+				<Button x:Name="btnViewTemplate" Clicked ="ButtonView_Click" Text ="View Template " HorizontalOptions="Start"/>
+                <Button x:Name="btnGenerateDocument" Clicked ="Button_Click" Text ="Generate Document" HorizontalOptions="Start"/>
+			</StackLayout>
+		</StackLayout>
+	</localCore:SampleView.Content>
+</localCore:SampleView>

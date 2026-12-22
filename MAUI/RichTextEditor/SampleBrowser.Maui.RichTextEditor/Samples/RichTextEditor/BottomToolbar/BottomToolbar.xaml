@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:core="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+                      xmlns:button="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+                      xmlns:listView="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+                      xmlns:rte="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Syncfusion.Maui.RichTextEditor"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.RichTextEditor.RichTextEditor"
+                      x:Class="SampleBrowser.Maui.RichTextEditor.RichTextEditor.BottomToolbar"
+                      BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+
+    <localCore:SampleView.BindingContext>
+        <local:BottomToolbarViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="DateTemplate" x:DataType="local:ChatMessage">
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="10" Margin="8,10">
+                    <BoxView HeightRequest="1" VerticalOptions="Center"
+                             Color="{AppThemeBinding Light=#D1D5DB, Dark=#4D4D4D}" />
+                    <Border Grid.Column="1" Padding="10,4" StrokeThickness="1"
+                            Stroke="{AppThemeBinding Light=#E5E7EB, Dark=#4D4D4D}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#2B2B2B}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="4" />
+                        </Border.StrokeShape>
+                        <Label Text="{Binding DateText}" FontSize="12"
+                               TextColor="{AppThemeBinding Light=#111827, Dark=#F5F5F5}" />
+                    </Border>
+                    <BoxView Grid.Column="2" HeightRequest="1" VerticalOptions="Center"
+                             Color="{AppThemeBinding Light=#D1D5DB, Dark=#4D4D4D}" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="OutgoingTemplate" x:DataType="local:ChatMessage">
+                <Grid RowDefinitions="18,Auto" HorizontalOptions="End" Margin="40,8,12,8">
+                    <Grid.GestureRecognizers>
+                        <PointerGestureRecognizer PointerEntered="OnMessagePointerEntered" PointerExited="OnMessagePointerExited" />
+                        <TapGestureRecognizer Tapped="OnMessageTapped" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Row="0" Text="{Binding Time}" FontSize="10" HorizontalOptions="End" VerticalOptions="End"
+                           TextColor="{AppThemeBinding Light=#6B7280, Dark=#B0B0B0}" />
+                    <Border Grid.Row="0" IsVisible="{Binding IsHovered}" HorizontalOptions="End" VerticalOptions="Start"
+                            Margin="0,-10,0,0" Padding="2" StrokeThickness="1" ZIndex="5"
+                            Stroke="{AppThemeBinding Light=#E5E7EB, Dark=#4D4D4D}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#2B2B2B}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="4" />
+                        </Border.StrokeShape>
+                        <HorizontalStackLayout Spacing="2">
+                            <button:SfButton WidthRequest="28" HeightRequest="24" Padding="0" Background="Transparent"
+                                             Command="{Binding CopyCommand}"
+                                             Text="&#xE7A0;" FontFamily="MauiMaterialAssets" FontSize="14"
+                                             TextColor="{AppThemeBinding Light=#111827, Dark=#F5F5F5}" />
+                            <button:SfButton WidthRequest="28" HeightRequest="24" Padding="0" Background="Transparent"
+                                             Command="{Binding DeleteCommand}"
+                                             Text="&#xE70F;" FontFamily="MauiMaterialAssets" FontSize="14"
+                                             TextColor="{AppThemeBinding Light=#111827, Dark=#F5F5F5}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Padding="10,6" StrokeThickness="0" HorizontalOptions="End"
+                            BackgroundColor="{AppThemeBinding Light=#E0E7FF, Dark=#1F2A52}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <local:ChatHtmlView Html="{Binding Html}" FontSize="12" MaximumWidthRequest="260"
+                               TextColor="{AppThemeBinding Light=#1F2937, Dark=#F5F5F5}" />
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="IncomingTemplate" x:DataType="local:ChatMessage">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="8,8,40,8">
+                    <core:SfAvatarView ContentType="Custom" ImageSource="{Binding Avatar}"
+                                       AvatarShape="Circle" AvatarSize="ExtraSmall"
+                                       VerticalOptions="End" />
+                    <Grid Grid.Column="1" RowDefinitions="18,Auto" HorizontalOptions="Start">
+                        <Grid.GestureRecognizers>
+                        <PointerGestureRecognizer PointerEntered="OnMessagePointerEntered" PointerExited="OnMessagePointerExited" />
+                        <TapGestureRecognizer Tapped="OnMessageTapped" />
+                    </Grid.GestureRecognizers>
+                        <HorizontalStackLayout Grid.Row="0" Spacing="6" VerticalOptions="End">
+                            <Label Text="{Binding Author}" FontSize="10" VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=#4F46E5, Dark=#818CF8}" />
+                            <Label Text="{Binding Time}" FontSize="10" VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=#6B7280, Dark=#B0B0B0}" />
+                        </HorizontalStackLayout>
+                        <Border Grid.Row="0" IsVisible="{Binding IsHovered}" HorizontalOptions="End" VerticalOptions="Start"
+                            Margin="0,-10,0,0" Padding="2" StrokeThickness="1" ZIndex="5"
+                            Stroke="{AppThemeBinding Light=#E5E7EB, Dark=#4D4D4D}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#2B2B2B}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="4" />
+                        </Border.StrokeShape>
+                        <HorizontalStackLayout Spacing="2">
+                            <button:SfButton WidthRequest="28" HeightRequest="24" Padding="0" Background="Transparent"
+                                             Command="{Binding CopyCommand}"
+                                             Text="&#xE7A0;" FontFamily="MauiMaterialAssets" FontSize="14"
+                                             TextColor="{AppThemeBinding Light=#111827, Dark=#F5F5F5}" />
+                            <button:SfButton WidthRequest="28" HeightRequest="24" Padding="0" Background="Transparent"
+                                             Command="{Binding DeleteCommand}"
+                                             Text="&#xE70F;" FontFamily="MauiMaterialAssets" FontSize="14"
+                                             TextColor="{AppThemeBinding Light=#111827, Dark=#F5F5F5}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                        <Border Grid.Row="1" Padding="10,6" StrokeThickness="0" HorizontalOptions="Start"
+                                BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#2B2B2B}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <local:ChatHtmlView Html="{Binding Html}" FontSize="12" MaximumWidthRequest="260"
+                               TextColor="{AppThemeBinding Light=#1F2937, Dark=#F5F5F5}" />
+                        </Border>
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+
+            <local:ChatMessageTemplateSelector x:Key="MessageSelector"
+                                               DateTemplate="{StaticResource DateTemplate}"
+                                               OutgoingTemplate="{StaticResource OutgoingTemplate}"
+                                               IncomingTemplate="{StaticResource IncomingTemplate}" />
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <Grid x:Name="pageGrid" RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition x:Name="messagesRow" Height="*"/>
+            <RowDefinition x:Name="editorRow" Height="150"/>
+        </Grid.RowDefinitions>
+        <!--Conversation header-->
+        <Grid BackgroundColor="{AppThemeBinding Light=#4F46E5, Dark=#3730A3}" Padding="14,8" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <core:SfAvatarView ContentType="Custom" ImageSource="{Binding ContactAvatar}"
+                               AvatarShape="Circle" AvatarSize="ExtraSmall" VerticalOptions="Center" />
+            <Label Grid.Column="1" Text="{Binding ContactName}" TextColor="White"
+                   FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
+        </Grid>
+
+        <!--Conversation area-->
+        <listView:SfListView Grid.Row="1" VerticalOptions="Fill"
+                             x:Name="messageList"
+                             ItemsSource="{Binding Messages}"
+                             ItemTemplate="{StaticResource MessageSelector}"
+                             AutoFitMode="DynamicHeight"
+                             SelectionMode="None">
+            <listView:SfListView.Resources>
+                <ResourceDictionary>
+                    <Style TargetType="listView:ListViewItem">
+                        <Setter Property="VisualStateManager.VisualStateGroups">
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="Transparent" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="Transparent" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </Setter>
+                    </Style>
+                </ResourceDictionary>
+            </listView:SfListView.Resources>
+        </listView:SfListView>
+
+        <!--Composer with bottom toolbar-->
+        <Grid x:Name="composerGrid" Grid.Row="2">
+            <rte:SfRichTextEditor x:Name="chatEditor" Focused="OnEditorFocused" Unfocused="OnEditorUnfocused"
+                                  Placeholder="Type something..."
+                                  ToolbarPosition="Bottom"
+                                  IsGrouped="True"
+                                  TValue="HTML"
+                                  Value="{Binding EditorValue, Mode=TwoWay}">
+                <rte:SfRichTextEditor.ToolbarItems>
+                    <rte:RichTextToolbarItem Type="Bold" />
+                    <rte:RichTextToolbarItem Type="Italic" />
+                    <rte:RichTextToolbarItem Type="Underline" />
+                    <rte:RichTextToolbarItem Type="InlineCode" />
+                    <rte:RichTextToolbarItem Type="Separator" />
+                    <rte:RichTextToolbarItem Type="TextColor" />
+                    <rte:RichTextToolbarItem Type="HighlightColor" />
+                    <rte:RichTextToolbarItem Type="Separator" />
+                    <rte:RichTextToolbarItem Type="Alignment" />
+                    <rte:RichTextToolbarItem Type="BlockQuote" />
+                    <rte:RichTextToolbarItem Type="Separator" />
+                    <rte:RichTextToolbarItem Type="NumberList" />
+                    <rte:RichTextToolbarItem Type="BulletList" />
+                    <rte:RichTextToolbarItem Type="Separator" />
+                    <rte:RichTextToolbarItem Type="Hyperlink" />
+                    <rte:RichTextToolbarItem Type="Image" />
+                    <rte:RichTextToolbarItem Type="Table" />
+                </rte:SfRichTextEditor.ToolbarItems>
+            </rte:SfRichTextEditor>
+
+            <HorizontalStackLayout x:Name="actionButtons" HorizontalOptions="End" VerticalOptions="End"
+                                   Spacing="6" Margin="0,0,14,60">
+                <button:SfButton WidthRequest="30" HeightRequest="28" Padding="0" CornerRadius="4"
+                                 Background="{AppThemeBinding Light=#F3F4F6, Dark=#2B2B2B}"
+                                 Command="{Binding DeleteCommand}"
+                                 Text="&#xE70F;" FontFamily="MauiMaterialAssets" FontSize="16"
+                                 TextColor="{AppThemeBinding Light=#111827, Dark=#F5F5F5}"
+                                 />
+                <button:SfButton WidthRequest="38" HeightRequest="28" Padding="0" CornerRadius="4"
+                                 Background="{AppThemeBinding Light=#4F46E5, Dark=#3730A3}"
+                                 Command="{Binding SendCommand}"
+                                 Text="&#xE784;" FontFamily="MauiMaterialAssets" FontSize="16"
+                                 TextColor="White" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Grid>
+</localCore:SampleView>

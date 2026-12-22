@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.TreeGrid.SfTreeGrid.Exporting"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.TreeGrid"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                      xmlns:sfgrid="clr-namespace:Syncfusion.Maui.TreeGrid;assembly=Syncfusion.Maui.TreeGrid">
+
+    <localCore:SampleView.Resources>
+        <Color x:Key="lightThemeColor">#6750A4</Color>
+        <Color x:Key="darkThemeColor">#D0BCFF</Color>
+        <Color x:Key="borderLightThemeColor">#79747E</Color>
+        <Color x:Key="borderDarkThemeColor">#938F99</Color>
+        <OnPlatform x:Key="margin"
+                    x:TypeArguments="Thickness">
+            <On Platform="WinUI,MacCatalyst"
+                Value="-10,-5,-10,-12"/>
+        </OnPlatform>
+        <OnPlatform x:Key="frameMargin"
+                    x:TypeArguments="Thickness">
+            <On Platform="Android,MacCatalyst,WinUI"
+                Value="5,0,10,0"/>
+            <On Platform="iOS"
+                Value="5,10,10,0"/>
+        </OnPlatform>
+
+        <Style TargetType="sfgrid:TreeGridHeaderCell">
+            <Setter Property="FontFamily"
+                    Value="Roboto-Medium"/>
+            <Setter Property="FontSize"
+                    Value="14"/>
+            <Setter Property="Padding">
+                <Setter.Value>
+                    <OnPlatform x:TypeArguments="Thickness">
+                        <On Platform="iOS,WinUI,MacCatalyst"
+                            Value="16,14"/>
+                        <On Platform="Android"
+                            Value="16,17"/>
+                    </OnPlatform>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="sfgrid:TreeGridCell">
+            <Setter Property="FontSize"
+                    Value="14"/>
+        </Style>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.BindingContext>
+        <local:EmployeeViewModel/>
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Content>
+        <Grid RowDefinitions="56,*">
+            <HorizontalStackLayout HeightRequest="56"
+                                   Margin="10,0,0,10">
+
+                <Border HeightRequest="40"
+                        WidthRequest="140"
+                        Padding="0"
+                        Margin="{StaticResource frameMargin}"
+                        Background="Transparent"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Stroke="{AppThemeBinding Light={StaticResource borderLightThemeColor}, Dark={StaticResource borderDarkThemeColor}}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20"/>
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer NumberOfTapsRequired="1"
+                                              Tapped="Button_Clicked"/>
+                    </Border.GestureRecognizers>
+                    <Grid x:Name="myGrid"
+                          ColumnDefinitions="35,90"
+                          RowDefinitions="40">
+                        <Label Grid.Column="0"
+                               FontSize="18"
+                               Padding="0,0,0,0"
+                               Text="&#xe799;"
+                               TextColor="{AppThemeBinding Light={StaticResource lightThemeColor}, Dark={StaticResource darkThemeColor}}"
+                               FontFamily="{OnPlatform Default ='MauiMaterialAssets', WinUI ='MauiMaterialAssets.ttf#MauiMaterialAssets'}"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="Export PDF"
+                               TextColor="{AppThemeBinding Light={StaticResource lightThemeColor}, Dark={StaticResource darkThemeColor}}"
+                               HeightRequest="20"
+                               WidthRequest="70"
+                               Padding="0,0,0,1"
+                               HorizontalTextAlignment="Start"
+                               VerticalTextAlignment="Center"/>
+                    </Grid>
+
+                </Border>
+                <Border HeightRequest="40"
+                        WidthRequest="145"
+                        Padding="0"
+                        Margin="{StaticResource frameMargin}"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Stroke="{AppThemeBinding Light={StaticResource borderLightThemeColor}, Dark={StaticResource borderDarkThemeColor}}"
+                        Background="Transparent">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20"/>
+                    </Border.StrokeShape>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer NumberOfTapsRequired="1"
+                                              Tapped="Button_Clicked_1"/>
+                    </Border.GestureRecognizers>
+                    <Grid x:Name="myGrid2"
+                          ColumnDefinitions="35,95"
+                          RowDefinitions="40">
+                        <Label Grid.Column="0"
+                               FontSize="18"
+                               Text="&#xe79a;"
+                               Padding="0,0,0,0"
+                               TextColor="{AppThemeBinding Light={StaticResource lightThemeColor}, Dark={StaticResource darkThemeColor}}"
+                               FontFamily="{OnPlatform Default ='MauiMaterialAssets', WinUI ='MauiMaterialAssets.ttf#MauiMaterialAssets'}"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="Export Excel"
+                               HeightRequest="20"
+                               WidthRequest="90"
+                               TextColor="{AppThemeBinding Light={StaticResource lightThemeColor}, Dark={StaticResource darkThemeColor}}"
+                               Padding="5,0,0,1"
+                               HorizontalTextAlignment="Start"
+                               VerticalTextAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </HorizontalStackLayout>
+            <sfgrid:SfTreeGrid x:Name="treeGrid"
+                               Grid.Row="1"
+                               x:DataType="local:EmployeeViewModel"
+                               ItemsSource="{Binding PersonDetails}"
+                               ChildPropertyName="Children"
+                               ExpanderColumn="FirstName"
+                               Margin="{StaticResource margin}"
+                               ColumnWidthMode="Fill"
+                               AutoGenerateColumnsMode="None"
+                               AutoExpandMode="AllNodesExpanded"
+                               HeaderRowHeight="56"
+                               RowHeight="48"
+                               GridLinesVisibility="Both"
+                               HeaderGridLinesVisibility="Both">
+                <sfgrid:SfTreeGrid.Columns>
+                    <sfgrid:TreeGridTextColumn MappingName="FirstName"
+                                               HeaderText="Name"
+                                               MinimumWidth="140"
+                                               CellPadding="0,14,16,14"
+                                               HeaderTextAlignment="Start"
+                                               CellTextAlignment="Start"/>
+                    <sfgrid:TreeGridNumericColumn MappingName="ID"
+                                                  HeaderText="Employee ID"
+                                                  MinimumWidth="120"
+                                                  CellTextAlignment="End"
+                                                  HeaderTextAlignment="End"/>
+                    <sfgrid:TreeGridTextColumn MappingName="City"
+                                               HeaderText="City"
+                                               MinimumWidth="120"
+                                               HeaderTextAlignment="Start"
+                                               CellTextAlignment="Start"/>
+                    <sfgrid:TreeGridTextColumn MappingName="Title"
+                                               HeaderText="Title"
+                                               MinimumWidth="140"
+                                               HeaderTextAlignment="Start"
+                                               CellTextAlignment="Start"/>
+                    <sfgrid:TreeGridNumericColumn MappingName="Salary"
+                                                  HeaderText="Salary"
+                                                  MinimumWidth="120"
+                                                  Format="C0"
+                                                  CellTextAlignment="End"
+                                                  HeaderTextAlignment="End"/>
+                </sfgrid:SfTreeGrid.Columns>
+            </sfgrid:SfTreeGrid>
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

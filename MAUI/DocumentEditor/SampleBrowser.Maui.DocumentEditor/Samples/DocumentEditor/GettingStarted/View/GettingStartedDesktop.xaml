@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.DocumentEditor.SfDocumentEditor.GettingStartedDesktop"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.DocumentEditor.SfDocumentEditor"
+                      xmlns:customView="clr-namespace:SampleBrowser.Maui.Base.CustomView;assembly=SampleBrowser.Maui.Base"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:editor="clr-namespace:Syncfusion.Maui.DocumentEditor;assembly=Syncfusion.Maui.DocumentEditor"
+                      xmlns:imageExtension="clr-namespace:SampleBrowser.Maui.Base.Converters;assembly=SampleBrowser.Maui.Base"
+                      xmlns:converters="clr-namespace:SampleBrowser.Maui.Base.Converters;assembly=SampleBrowser.Maui.Base">
+
+    <editor:SfDocumentEditor 
+     x:Name="DocumentEditor" />
+     
+</localCore:SampleView>

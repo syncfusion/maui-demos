@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+	<ControlCategory Name="Grids">
+		<Control Title="Tree Grid" ControlName="SfTreeGrid" Image="TreeGrid.png" StatusTag="Updated" Description="Displays hierarchical data using a powerful data visualization control that combines the features of a tree view and a data grid." >
+			<Category Title="Getting Started">
+				<Sample SampleName="SelfRelationalCollection" Title="Self Relational Collection" SearchTags="relational collection" CodeViewerPath="TreeGrid/Views/GettingStarted/"/>
+				<Sample SampleName="NestedCollection" Title="Nested Collection" SearchTags="nested collection" CodeViewerPath="TreeGrid/Views/GettingStarted/"/>
+			</Category>
+			<Sample SampleName="DataBinding" StatusTag="New" Title="Data Binding" SearchTags="data binding, observable collection, dynamic binding, expando object" CodeViewerPath="TreeGrid/Views/DataBinding/"/>
+			<Sample SampleName="Sorting" Title="Sorting" SearchTags="sorting" CodeViewerPath="TreeGrid/Views/DataPresentation/"/>
+
+			<Category Title="Filtering" StatusTag="Updated">
+			<Sample SampleName="Filtering" Title="Filtering" SearchTags="filtering, filter" CodeViewerPath="TreeGrid/Views/Filtering"/>
+			<Sample SampleName="Searching" StatusTag="New" Title="Searching" SearchTags="searching, search, find" CodeViewerPath="TreeGrid/Views/Filtering"/>
+			</Category>
+
+			<Category Title="Editing" StatusTag="New">
+				<Sample SampleName="Editing" Title="Editing" StatusTag="New" SearchTags="editing, edit cells" CodeViewerPath="TreeGrid/Views/Editing/"/>
+				<Sample SampleName="DropDownColumns" Title="Drop Down Columns" StatusTag="New" SearchTags="combobox column, date column, datetime, drop down" CodeViewerPath="TreeGrid/Views/Editing/"/>
+			</Category>
+			<Category Title="Rows" StatusTag="New">
+				<Sample SampleName="RowHeight" Title="Row Height" StatusTag="New" SearchTags="auto fit row height, row height" CodeViewerPath="TreeGrid/Views/Rows/AutoFitRowHeight"/>
+				<Sample SampleName="StackedHeader" Title="Stacked Header" StatusTag="New" SearchTags="stacked header, stacked header rows, header grouping" CodeViewerPath="TreeGrid/Views/Rows/StackedHeader"/>
+			</Category>
+			<Category Title="Columns" StatusTag="Updated">
+				<Sample SampleName="ColumnTypes" StatusTag="Updated" Title="Column Types" SearchTage="columns, column types, types of columns, template column, switch column,image column" CodeViewerPath="TreeGrid/Views/Columns"/>
+				<Sample SampleName="ColumnSizing" Title="Column Sizing" SearchTage="column sizing" CodeViewerPath="TreeGrid/Views/Columns"/>		
+			</Category>
+			<Sample SampleName="Selection" StatusTag="Updated" Title="Selection" SearchTags="selection, row selection" CodeViewerPath="TreeGrid/Views/Selection"/>
+			<Category Title="Appearance">
+				<Sample SampleName="Styling"  Title="Styling" SearchTags="styling" CodeViewerPath="TreeGrid/Views/Appearance/Styling/"/>
+				<Sample SampleName="ConditionalStyling" Title="Conditional Styling" SearchTags="conditional styling" CodeViewerPath="TreeGrid/Views/Appearance/ConditionalStyling/"/>
+				<Sample SampleName="FreezePanes" Title="Freeze Panes" SearchTags="freeze panes" CodeViewerPath="TreeGrid/Views/FreezePanes/"/>
+			</Category>
+			<Category Title="Interactive Features" StatusTag="New">
+				<Sample SampleName="ColumnResizing" StatusTag="New" Title="Column Resizing" SearchTags="column resizing, resize columns" CodeViewerPath="TreeGrid/Views/InteractiveFeatures/ColumnResizing"/>
+				<Sample SampleName="DragAndDrop" StatusTag="New" Title="Drag and Drop" SearchTags="drag and drop, column dragging, reorder" CodeViewerPath="TreeGrid/Views/InteractiveFeatures/DragAndDrop/"/>
+				<Sample SampleName="LoadMore" StatusTag="New" Title="Load More" SearchTags="load more, lazy loading, paging" CodeViewerPath="TreeGrid/Views/InteractiveFeatures/LoadMore/"/>
+			</Category>
+			<Sample SampleName="Exporting" StatusTag="New" Title="Exporting" SearchTags="export, excel, pdf" CodeViewerPath="TreeGrid/Views/Exporting/"/>
+		</Control>
+	</ControlCategory>
+</SyncfusionControls>

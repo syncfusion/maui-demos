@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+	<ControlCategory Name="Data Visualization">
+		<Control IsPreview="true" Title="Surface Chart" StatusTag="New" Image="surfacechart.png" ControlName="SfSurfaceChart"  Description="A 3D chart used to visualize data trends across multiple dimensions.">
+			<Sample SearchTags="Surface" StatusTag="New" Name="Surface"  SampleName="Surface" Title="Surface"		
+					CodeViewerPath="SurfaceChart/Surface/"/>
+			<Sample SearchTags="Contour" StatusTag="New" Name="Contour" Tag="New" SampleName="Contour" Title="Contour"					
+					CodeViewerPath="SurfaceChart/Contour/"/>
+		</Control>
+	</ControlCategory>
+</SyncfusionControls>

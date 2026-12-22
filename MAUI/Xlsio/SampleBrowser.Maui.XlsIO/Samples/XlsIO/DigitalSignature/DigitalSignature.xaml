@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="SampleBrowser.Maui.XlsIO.XlsIO.DigitalSignature"
+            xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base">
+    <localCore:SampleView.Content>
+        <StackLayout Margin="10">
+            <Label x:Name="SampleDescription" LineBreakMode="WordWrap" Text="This example demonstrates how to digitally sign an Excel workbook with a PFX certificate file using XlsIO."
+                 VerticalOptions="Center"/>
+            <Label Text=" "/>
+            <Label x:Name="textBlock1" LineBreakMode="WordWrap" Text="Click the &quot;Create and Sign Excel Workbook&quot; button to create and digitally sign an Excel workbook. Please note that a valid certificate is required to digitally sign the generated workbook."/>
+            <Label Text=" "/>
+            <VerticalStackLayout>
+                <Label x:Name="signatureStandardLabel" VerticalOptions="Center" Text="Signature Standard"/>
+                <RadioButton x:Name="xmlDSig" GroupName="signatureStandard" Content="XML-DSig" IsChecked="True"/>
+                <RadioButton x:Name="xades" GroupName="signatureStandard" Content="XAdES"/>
+            </VerticalStackLayout>
+            <Label Text=" "/>
+            <Button x:Name="btnSign" Clicked="SignWorkbook" Text="Create and Sign Excel Workbook" HorizontalOptions="Start" VerticalOptions="Center"/>
+        </StackLayout>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

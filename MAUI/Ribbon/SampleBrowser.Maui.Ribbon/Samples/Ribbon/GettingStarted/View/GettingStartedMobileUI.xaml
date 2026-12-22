@@ -1,0 +1,574 @@
+<localcore:SampleView x:Class="SampleBrowser.Maui.Ribbon.SfRibbon.GettingStartedMobileUI"
+                      xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localcore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:ribbon="clr-namespace:Syncfusion.Maui.Ribbon;assembly=Syncfusion.Maui.Ribbon"
+                      xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                      xmlns:core="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+                      xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.Ribbon.SfRibbon">
+
+    <localcore:SampleView.BindingContext>
+        <local:GettingStartedViewModel x:Name="viewModel"/>
+    </localcore:SampleView.BindingContext>
+
+    <localcore:SampleView.Content>
+        <Grid RowDefinitions="Auto,*"
+              RowSpacing="12"
+              Padding="12"
+              Background="Transparent">
+
+            <Border
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8"
+                    Background="{StaticResource ContentBackgroundAlt1}"
+                    Padding="8">
+                <ribbon:SfRibbon x:Name="ribbon"
+                                 AllowMinimize="True"
+                                 SelectedIndex="1">
+                    <ribbon:SfRibbon.RightPane>
+                        <HorizontalStackLayout Spacing="8">
+                            <ImageButton Source="{AppThemeBinding Light=undo.png, Dark=undo_dark.png}"
+                                         WidthRequest="36"
+                                         HeightRequest="32"
+                                         Padding="6,4"
+                                         BackgroundColor="Transparent"
+                                         SemanticProperties.Description="Undo"/>
+                            <ImageButton Source="{AppThemeBinding Light=redo.png, Dark=redo_dark.png}"
+                                         WidthRequest="36"
+                                         HeightRequest="32"
+                                         Padding="6,4"
+                                         BackgroundColor="Transparent"
+                                         SemanticProperties.Description="Redo"/>
+                        </HorizontalStackLayout>
+                    </ribbon:SfRibbon.RightPane>
+                    <ribbon:SfRibbon.Tabs>
+                        <ribbon:SfRibbonTab Header="File">
+                            <ribbon:SfRibbonGroup Header="Files">
+                                <ribbon:SfRibbonButton Text="New"
+                                                       Icon="{AppThemeBinding Light=new_file.png, Dark=new_file_dark.png}"
+                                                       AllowedSizeModes="Large"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="New"/>
+                                <ribbon:SfRibbonButton Text="Open"
+                                                       Icon="{AppThemeBinding Light=open.png, Dark=open_dark.png}"
+                                                       AllowedSizeModes="Large"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="Open"/>
+                                <ribbon:SfRibbonButton Text="Save"
+                                                       Icon="{AppThemeBinding Light=save.png, Dark=save_dark.png}"
+                                                       AllowedSizeModes="Large"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="Save"/>
+                                <ribbon:SfRibbonButton Text="Print"
+                                                       Icon="{AppThemeBinding Light=print.png, Dark=print_dark.png}"
+                                                       AllowedSizeModes="Large"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="Print"/>
+                            </ribbon:SfRibbonGroup>
+                        </ribbon:SfRibbonTab>
+
+                        <ribbon:SfRibbonTab Header="Home">
+
+                            <!-- Clipboard -->
+                            <ribbon:SfRibbonGroup Header="Clipboard">
+                                <ribbon:SfRibbonItemsHost MaxRowCount="2">
+                                    <ribbon:SfRibbonItemsHost MaxRowCount="1">
+                                        <ribbon:SfRibbonSplitButton Text="Paste"
+                                                                    Command="{Binding ButtonCommand}"
+                                                                    CommandParameter="Paste"
+                                                                    AllowedSizeModes="Large"
+                                                                    Icon="{AppThemeBinding Light=paste.png, Dark=paste_dark.png}"
+                                                                    Click="OnRibbonButtonClick">
+                                            <ribbon:SfRibbonSplitButton.MenuItems>
+                                                <ribbon:SfRibbonMenuItem Text="Paste"
+                                                                         Command="{Binding ButtonCommand}"
+                                                                         CommandParameter="Paste"
+                                                                         Icon="{AppThemeBinding Light=paste.png, Dark=paste_dark.png}"/>
+                                                <ribbon:SfRibbonMenuItem Text="Paste Special"
+                                                                         Command="{Binding ButtonCommand}"
+                                                                         CommandParameter="Paste Special"
+                                                                         Icon="{AppThemeBinding Light=paste_merge.png, Dark=paste_merge_dark.png}"/>
+                                                <ribbon:SfRibbonMenuItem Text="Set Default Paste"
+                                                                         Command="{Binding ButtonCommand}"
+                                                                         CommandParameter="Set Default Paste"
+                                                                         Icon="{AppThemeBinding Light=paste_keep_source.png, Dark=paste_keep_source_dark.png}"/>
+                                            </ribbon:SfRibbonSplitButton.MenuItems>
+                                        </ribbon:SfRibbonSplitButton>
+                                    </ribbon:SfRibbonItemsHost>
+                                    <ribbon:SfRibbonItemsHost MaxRowCount="1"
+                                                              ItemsArrangement="Fill">
+                                        <ribbon:SfRibbonButton Text="Cut"
+                                                               Command="{Binding ButtonCommand}"
+                                                               CommandParameter="Cut"
+                                                               AllowedSizeModes="Small"
+                                                               Icon="{AppThemeBinding Light=cut.png, Dark=cut_dark.png}"
+                                                               Click="OnRibbonButtonClick"/>
+                                        <ribbon:SfRibbonButton Text="Copy"
+                                                               Command="{Binding ButtonCommand}"
+                                                               CommandParameter="Copy"
+                                                               AllowedSizeModes="Small"
+                                                               Icon="{AppThemeBinding Light=copy.png, Dark=copy_dark.png}"
+                                                               Click="OnRibbonButtonClick"/>
+                                        <ribbon:SfRibbonButton Text="Format Painter"
+                                                               Command="{Binding ButtonCommand}"
+                                                               CommandParameter="Format Painter"
+                                                               AllowedSizeModes="Small"
+                                                               Icon="{AppThemeBinding Light=format_painter.png, Dark=format_painter_dark.png}"
+                                                               Click="OnRibbonButtonClick"/>
+                                    </ribbon:SfRibbonItemsHost>
+                                </ribbon:SfRibbonItemsHost>
+                            </ribbon:SfRibbonGroup>
+
+                            <!-- Font -->
+                            <ribbon:SfRibbonGroup Header="Font"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonItemsHost MaxRowCount="2">
+                                    <ribbon:SfRibbonItemsHost MaxRowCount="1">
+                                        <ribbon:SfRibbonComboBox Text="Font Family"
+                                                                 Width="200"
+                                                                 SelectedIndex="0">
+                                            <ribbon:SfRibbonComboBox.ItemsSource>
+                                                <x:Array Type="{x:Type x:String}">
+                                                    <x:String>Arial</x:String>
+                                                    <x:String>Calibri</x:String>
+                                                    <x:String>Segoe UI</x:String>
+                                                </x:Array>
+                                            </ribbon:SfRibbonComboBox.ItemsSource>
+                                        </ribbon:SfRibbonComboBox>
+                                        <ribbon:SfRibbonComboBox Text="Font Size"
+                                                                 Width="97"
+                                                                 SelectedIndex="0">
+                                            <ribbon:SfRibbonComboBox.ItemsSource>
+                                                <x:Array Type="{x:Type x:String}">
+                                                    <x:String>12</x:String>
+                                                    <x:String>14</x:String>
+                                                    <x:String>18</x:String>
+                                                    <x:String>20</x:String>
+                                                    <x:String>24</x:String>
+                                                    <x:String>34</x:String>
+                                                    <x:String>46</x:String>
+                                                </x:Array>
+                                            </ribbon:SfRibbonComboBox.ItemsSource>
+                                        </ribbon:SfRibbonComboBox>
+                                    </ribbon:SfRibbonItemsHost>
+                                    <ribbon:SfRibbonItemsHost MaxRowCount="1"
+                                                              ItemsArrangement="Fill">
+                                        <ribbon:SfRibbonToggleButton Text="Bold"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Bold"
+                                                                     AllowedSizeModes="Small"
+                                                                     Icon="{AppThemeBinding Light=bold.png, Dark=bold_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                        <ribbon:SfRibbonToggleButton Text="Italic"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Italic"
+                                                                     AllowedSizeModes="Small"
+                                                                     Icon="{AppThemeBinding Light=italic.png, Dark=italic_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                        <ribbon:SfRibbonToggleButton Text="Underline"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Underline"
+                                                                     AllowedSizeModes="Small"
+                                                                     Icon="{AppThemeBinding Light=underline.png, Dark=underline_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                        <ribbon:SfRibbonToggleButton Text="Strikethrough"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Strikethrough"
+                                                                     AllowedSizeModes="Small"
+                                                                     Icon="{AppThemeBinding Light=strikethrough.png, Dark=strikethrough_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                        <ribbon:SfRibbonToggleButton Text="Change Case"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Change Case"
+                                                                     AllowedSizeModes="Small"
+                                                                     Icon="{AppThemeBinding Light=change_case.png, Dark=change_case_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+
+                                        <!-- Highlight -->
+                                        <ribbon:SfRibbonDropDownButton Text="Highlight"
+                                                                       Icon="{AppThemeBinding Light=highlight.png, Dark=highlight_dark.png}">
+                                            <ribbon:SfRibbonDropDownButton.Content>
+                                                <inputs:SfColorPicker IsInline="True"
+                                                                      ColorMode="Spectrum"
+                                                                      IsActionButtonsVisible="False"
+                                                                      IsColorModeSwitcherVisible="False"
+                                                                      ShowInputArea="False"
+                                                                      ShowAlphaSlider="True"/>
+                                            </ribbon:SfRibbonDropDownButton.Content>
+                                        </ribbon:SfRibbonDropDownButton>
+
+                                        <!-- Font Color -->
+                                        <ribbon:SfRibbonDropDownButton Text="Font Color"
+                                                                       Icon="{AppThemeBinding Light=font_color.png, Dark=font_color_dark.png}">
+                                            <ribbon:SfRibbonDropDownButton.Content>
+                                                <inputs:SfColorPicker IsInline="True"
+                                                                      ColorMode="Spectrum"
+                                                                      IsActionButtonsVisible="False"
+                                                                      IsColorModeSwitcherVisible="False"
+                                                                      ShowInputArea="False"
+                                                                      ShowAlphaSlider="True"/>
+                                            </ribbon:SfRibbonDropDownButton.Content>
+                                        </ribbon:SfRibbonDropDownButton>
+                                    </ribbon:SfRibbonItemsHost>
+                                </ribbon:SfRibbonItemsHost>
+                            </ribbon:SfRibbonGroup>
+
+                            <!-- Paragraph -->
+                            <ribbon:SfRibbonGroup Header="Paragraph"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonItemsHost MaxRowCount="2">
+                                    <ribbon:SfRibbonItemsHost MaxRowCount="1"
+                                                              ItemsArrangement="Fill">
+                                        <ribbon:SfRibbonToggleButton Text="Align Left"
+                                                                     AllowedSizeModes="Small"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Align Left"
+                                                                     Icon="{AppThemeBinding Light=align_left.png, Dark=align_left_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                        <ribbon:SfRibbonToggleButton Text="Align Center"
+                                                                     AllowedSizeModes="Small"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Align Center"
+                                                                     Icon="{AppThemeBinding Light=align_center.png, Dark=align_center_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                        <ribbon:SfRibbonToggleButton Text="Align Right"
+                                                                     AllowedSizeModes="Small"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Align Right"
+                                                                     Icon="{AppThemeBinding Light=align_right.png, Dark=align_right_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                        <ribbon:SfRibbonToggleButton Text="Justify"
+                                                                     AllowedSizeModes="Small"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Justify"
+                                                                     Icon="{AppThemeBinding Light=justify.png, Dark=justify_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                    </ribbon:SfRibbonItemsHost>
+                                    <ribbon:SfRibbonItemsHost MaxRowCount="1"
+                                                              ItemsArrangement="Fill">
+                                        <ribbon:SfRibbonButton Text="Decrease Indent"
+                                                               Command="{Binding ButtonCommand}"
+                                                               CommandParameter="Decrease Indent"
+                                                               AllowedSizeModes="Small"
+                                                               Icon="{AppThemeBinding Light=decrease_indent.png, Dark=decrease_indent_dark.png}"
+                                                               Click="OnRibbonButtonClick"/>
+                                        <ribbon:SfRibbonButton Text="Increase Indent"
+                                                               Command="{Binding ButtonCommand}"
+                                                               CommandParameter="Increase Indent"
+                                                               AllowedSizeModes="Small"
+                                                               Icon="{AppThemeBinding Light=increase_indent.png, Dark=increase_indent_dark.png}"
+                                                               Click="OnRibbonButtonClick"/>
+                                        <ribbon:SfRibbonToggleButton Text="Paragraph"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Paragraph"
+                                                                     AllowedSizeModes="Small"
+                                                                     Icon="{AppThemeBinding Light=paragraph_mark.png, Dark=paragraph_mark_dark.png}"
+                                                                     Checked="OnRibbonToggleButtonChecked"/>
+                                    </ribbon:SfRibbonItemsHost>
+                                </ribbon:SfRibbonItemsHost>
+                            </ribbon:SfRibbonGroup>
+
+                            <!-- Editing -->
+                            <ribbon:SfRibbonGroup Header="Editing"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonDropDownButton Text="Find"
+                                                               Icon="{AppThemeBinding Light=find.png, Dark=find_dark.png}">
+                                    <ribbon:SfRibbonMenuItem Text="Find"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Find"
+                                                             Icon="{AppThemeBinding Light=find.png, Dark=find_dark.png}"/>
+                                    <ribbon:SfRibbonMenuItem Text="Advanced Find"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Advanced Find"
+                                                             Icon="{AppThemeBinding Light=zoom.png, Dark=zoom_dark.png}"/>
+                                </ribbon:SfRibbonDropDownButton>
+                                <ribbon:SfRibbonButton Text="Replace"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="Replace"
+                                                       Icon="{AppThemeBinding Light=replace.png, Dark=replace_dark.png}"/>
+                                <ribbon:SfRibbonDropDownButton Text="Select"
+                                                               Icon="{AppThemeBinding Light=select.png, Dark=select_dark.png}">
+                                    <ribbon:SfRibbonMenuItem Text="Select All"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Select All"
+                                                             Icon="{AppThemeBinding Light=select_all.png, Dark=select_all_dark.png}"/>
+                                    <ribbon:SfRibbonMenuItem Text="Select Objects"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Select Objects"
+                                                             Icon="{AppThemeBinding Light=select.png, Dark=select_dark.png}"/>
+                                    <ribbon:SfRibbonMenuItem Text="Select Pane"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Select Pane"
+                                                             Icon="{AppThemeBinding Light=navigation_pane.png, Dark=navigation_pane_dark.png}"/>
+                                </ribbon:SfRibbonDropDownButton>
+                            </ribbon:SfRibbonGroup>
+
+                            <!-- Voice -->
+                            <ribbon:SfRibbonGroup Header="Voice"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonDropDownButton Text="Dictate"
+                                                               Icon="{AppThemeBinding Light=dictate.png, Dark=dictate_dark.png}">
+                                    <ribbon:SfRibbonMenuItem Text="Chinese"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Dictate: Chinese"/>
+                                    <ribbon:SfRibbonMenuItem Text="English"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Dictate: English"/>
+                                    <ribbon:SfRibbonMenuItem Text="French"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Dictate: French"/>
+                                    <ribbon:SfRibbonMenuItem Text="German"
+                                                             Command="{Binding ButtonCommand}"
+                                                             CommandParameter="Dictate: German"/>
+                                </ribbon:SfRibbonDropDownButton>
+                            </ribbon:SfRibbonGroup>
+                        </ribbon:SfRibbonTab>
+
+                        <ribbon:SfRibbonTab Header="Insert">
+                            <ribbon:SfRibbonGroup Header="Tables">
+                                <ribbon:SfRibbonDropDownButton Text="Table"
+                                                               Icon="{AppThemeBinding Light=table.png, Dark=table_dark.png}"
+                                                               AllowedSizeModes="Large">
+                                    <ribbon:SfRibbonDropDownButton.MenuItems>
+                                        <ribbon:SfRibbonMenuItem Text="Insert Table"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Insert Table"/>
+                                        <ribbon:SfRibbonMenuItem Text="Draw Table"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Draw Table"/>
+                                        <ribbon:SfRibbonMenuItem Text="Convert Table"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Convert Table"/>
+                                        <ribbon:SfRibbonMenuItem Text="Excel SpreadSheet"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Excel SpreadSheet"/>
+                                    </ribbon:SfRibbonDropDownButton.MenuItems>
+                                </ribbon:SfRibbonDropDownButton>
+                            </ribbon:SfRibbonGroup>
+                            <ribbon:SfRibbonGroup Header="Illustrations"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonItemsHost MaxRowCount="1">
+                                    <ribbon:SfRibbonDropDownButton Text="Pictures"
+                                                                   Icon="{AppThemeBinding Light=pictures.png, Dark=pictures_dark.png}"
+                                                                   AllowedSizeModes="Large">
+                                        <ribbon:SfRibbonDropDownButton.MenuItems>
+                                            <ribbon:SfRibbonMenuItem Text="Insert Picture From"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Insert Picture From"/>
+                                            <ribbon:SfRibbonMenuItem Text="This Device"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="This Device"/>
+                                            <ribbon:SfRibbonMenuItem Text="Stock Images"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Stock Images"/>
+                                            <ribbon:SfRibbonMenuItem Text="Online Images"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Online Images"/>
+                                        </ribbon:SfRibbonDropDownButton.MenuItems>
+                                    </ribbon:SfRibbonDropDownButton>
+                                    <ribbon:SfRibbonDropDownButton Text="Shapes"
+                                                                   Icon="{AppThemeBinding Light=shapes.png, Dark=shapes_dark.png}"
+                                                                   AllowedSizeModes="Large">
+                                        <ribbon:SfRibbonDropDownButton.MenuItems>
+                                            <ribbon:SfRibbonMenuItem Text="Lines"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Lines"/>
+                                            <ribbon:SfRibbonMenuItem Text="Rectangles"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Rectangles"/>
+                                            <ribbon:SfRibbonMenuItem Text="Basic Arrows"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Basic Arrows"/>
+                                            <ribbon:SfRibbonMenuItem Text="Basic Shapes"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="Basic Shapes"/>
+                                            <ribbon:SfRibbonMenuItem Text="FlowChart"
+                                                                     Command="{Binding ButtonCommand}"
+                                                                     CommandParameter="FlowChart"/>
+                                        </ribbon:SfRibbonDropDownButton.MenuItems>
+                                    </ribbon:SfRibbonDropDownButton>
+                                    <ribbon:SfRibbonButton Text="Icons"
+                                                           Command="{Binding ButtonCommand}"
+                                                           CommandParameter="Icons"
+                                                           Icon="{AppThemeBinding Light=symbol.png, Dark=symbol_dark.png}"/>
+                                    <ribbon:SfRibbonButton Text="3D Models"
+                                                           Command="{Binding ButtonCommand}"
+                                                           CommandParameter="3D Models"
+                                                           Icon="{AppThemeBinding Light=models_3d.png, Dark=models_3d_dark.png}"/>
+                                    <ribbon:SfRibbonButton Text="SmartArt"
+                                                           Command="{Binding ButtonCommand}"
+                                                           CommandParameter="SmartArt"
+                                                           Icon="{AppThemeBinding Light=smartart.png, Dark=smartart_dark.png}"/>
+                                    <ribbon:SfRibbonButton Text="Chart"
+                                                           Command="{Binding ButtonCommand}"
+                                                           CommandParameter="Chart"
+                                                           Icon="{AppThemeBinding Light=chart.png, Dark=chart_dark.png}"/>
+                                    <ribbon:SfRibbonButton Text="Screenshot"
+                                                           Command="{Binding ButtonCommand}"
+                                                           CommandParameter="Screenshot"
+                                                           Icon="{AppThemeBinding Light=screenshot.png, Dark=screenshot_dark.png}"/>
+                                </ribbon:SfRibbonItemsHost>
+                            </ribbon:SfRibbonGroup>
+                            <ribbon:SfRibbonGroup Header="Header and Footer">
+                                <ribbon:SfRibbonDropDownButton Text="Header"
+                                                               Icon="{AppThemeBinding Light=header.png, Dark=header_dark.png}"
+                                                               AllowedSizeModes="Large">
+                                    <ribbon:SfRibbonDropDownButton.MenuItems>
+                                        <ribbon:SfRibbonMenuItem Text="Insert Header"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Insert Header"/>
+                                        <ribbon:SfRibbonMenuItem Text="Edit Header"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Edit Header"/>
+                                        <ribbon:SfRibbonMenuItem Text="Remove Header"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Remove Header"/>
+                                    </ribbon:SfRibbonDropDownButton.MenuItems>
+                                </ribbon:SfRibbonDropDownButton>
+                                <ribbon:SfRibbonDropDownButton Text="Footer"
+                                                               Icon="{AppThemeBinding Light=footer.png, Dark=footer_dark.png}"
+                                                               AllowedSizeModes="Large">
+                                    <ribbon:SfRibbonDropDownButton.MenuItems>
+                                        <ribbon:SfRibbonMenuItem Text="Insert Footer"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Insert Footer"/>
+                                        <ribbon:SfRibbonMenuItem Text="Edit Footer"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Edit Footer"/>
+                                        <ribbon:SfRibbonMenuItem Text="Remove Footer"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Remove Footer"/>
+                                    </ribbon:SfRibbonDropDownButton.MenuItems>
+                                </ribbon:SfRibbonDropDownButton>
+                                <ribbon:SfRibbonDropDownButton Text="Page Number"
+                                                               Icon="{AppThemeBinding Light=page_number.png, Dark=page_number_dark.png}"
+                                                               AllowedSizeModes="Large">
+                                    <ribbon:SfRibbonDropDownButton.MenuItems>
+                                        <ribbon:SfRibbonMenuItem Text="Insert Top of page"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Insert Top of page"/>
+                                        <ribbon:SfRibbonMenuItem Text="Insert Bottom of page"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Insert Bottom of page"/>
+                                        <ribbon:SfRibbonMenuItem Text="Format Page Number"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Format Page Number"/>
+                                        <ribbon:SfRibbonMenuItem Text="Remove Page Number"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Remove Page Number"/>
+                                    </ribbon:SfRibbonDropDownButton.MenuItems>
+                                </ribbon:SfRibbonDropDownButton>
+                            </ribbon:SfRibbonGroup>
+                            <ribbon:SfRibbonGroup Header="Comments"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonButton Text="New Comment"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="New Comment"
+                                                       Icon="{AppThemeBinding Light=comment.png, Dark=comment_dark.png}"/>
+                            </ribbon:SfRibbonGroup>
+                            <ribbon:SfRibbonGroup Header="Links"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonDropDownButton Text="Link"
+                                                               Icon="{AppThemeBinding Light=link.png, Dark=link_dark.png}"
+                                                               AllowedSizeModes="Large">
+                                    <ribbon:SfRibbonDropDownButton.MenuItems>
+                                        <ribbon:SfRibbonMenuItem Text="Insert Link"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Insert Link"
+                                                                 Icon="{AppThemeBinding Light=link.png, Dark=link_dark.png}"/>
+                                        <ribbon:SfRibbonMenuItem Text="Recent Link"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Recent Link"
+                                                                 Icon="{AppThemeBinding Light=recent.png, Dark=recent_dark.png}"/>
+                                        <ribbon:SfRibbonMenuItem Text="Bookmarks"
+                                                                 Command="{Binding ButtonCommand}"
+                                                                 CommandParameter="Bookmarksview"
+                                                                 Icon="{AppThemeBinding Light=bookmark.png, Dark=bookmark_dark.png}"/>
+                                    </ribbon:SfRibbonDropDownButton.MenuItems>
+                                </ribbon:SfRibbonDropDownButton>
+                            </ribbon:SfRibbonGroup>
+                        </ribbon:SfRibbonTab>
+
+                        <ribbon:SfRibbonTab Header="View">
+                            <ribbon:SfRibbonGroup Header="Views"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonButton Text="Read Mode"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="Read Mode"
+                                                       Icon="{AppThemeBinding Light=read_mode.png, Dark=read_mode_dark.png}"/>
+                                <ribbon:SfRibbonButton Text="Print Layout"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="Print Layout"
+                                                       Icon="{AppThemeBinding Light=print_layout.png, Dark=print_layout_dark.png}"/>
+                                <ribbon:SfRibbonButton Text="Web Layout"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="Web Layout"
+                                                       Icon="{AppThemeBinding Light=web_layout.png, Dark=web_layout_dark.png}"/>
+                            </ribbon:SfRibbonGroup>
+                            <ribbon:SfRibbonGroup Header="Zoom"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonItemsHost MaxRowCount="1"
+                                                          ItemsArrangement="Fill">
+                                    <ribbon:SfRibbonButton Text="Zoom In"
+                                                           Command="{Binding ButtonCommand}"
+                                                           CommandParameter="Zoom In"
+                                                           Icon="{AppThemeBinding Light=zoom_in.png, Dark=zoom_in_dark.png}"
+                                                           AllowedSizeModes="Large"/>
+                                    <ribbon:SfRibbonButton Text="Zoom Out"
+                                                           Command="{Binding ButtonCommand}"
+                                                           CommandParameter="Zoom Out"
+                                                           Icon="{AppThemeBinding Light=zoom_out.png, Dark=zoom_out_dark.png}"
+                                                           AllowedSizeModes="Large"/>
+                                </ribbon:SfRibbonItemsHost>
+                            </ribbon:SfRibbonGroup>
+                            <ribbon:SfRibbonGroup Header="Show">
+                                <ribbon:SfRibbonItemsHost>
+                                    <buttons:SfCheckBox x:Name="RulerCheckBox"
+                                                        IsChecked="False"
+                                                        Text="Ruler"
+                                                        ControlSize="14"
+                                                        FontSize="16"/>
+                                    <buttons:SfCheckBox x:Name="GridlinesGheckBox"
+                                                        IsChecked="False"
+                                                        Text="Gridlines"
+                                                        ControlSize="14"
+                                                        FontSize="16"/>
+                                    <buttons:SfCheckBox x:Name="NavigationPaneCheckBox"
+                                                        IsChecked="False"
+                                                        Text="Navigation Pane"
+                                                        ControlSize="14"
+                                                        FontSize="16"/>
+                                </ribbon:SfRibbonItemsHost>
+                            </ribbon:SfRibbonGroup>
+                            <ribbon:SfRibbonGroup Header="Dark Mode"
+                                                  ShowLauncherButton="False">
+                                <ribbon:SfRibbonButton Text="Dark Mode"
+                                                       Command="{Binding ButtonCommand}"
+                                                       CommandParameter="Dark Mode"
+                                                       Icon="{AppThemeBinding Light=dark_mode.png, Dark=dark_mode_dark.png}"/>
+                            </ribbon:SfRibbonGroup>
+                        </ribbon:SfRibbonTab>
+                    </ribbon:SfRibbon.Tabs>
+
+                </ribbon:SfRibbon>
+            </Border>
+
+            <Border Grid.Row="1"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8"
+                    Background="{StaticResource ContentBackgroundAlt1}"
+                    Padding="12">
+                <Grid RowDefinitions="Auto,*"
+                      RowSpacing="6">
+                    <Label Text="Command log"
+                           FontAttributes="Bold"/>
+                    <ScrollView Grid.Row="1">
+                        <Label Text="{Binding CommandLogText}"
+                               LineBreakMode="CharacterWrap"/>
+                    </ScrollView>
+                </Grid>
+            </Border>
+        </Grid>
+    </localcore:SampleView.Content>
+</localcore:SampleView>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<SyncfusionControls>
+		<ControlCategory Name="Viewer" StatusTag="New">
+		<Control ControlName="SfDocumentEditor"
+             Title="Document Editor"
+             Image="documenteditor.png"
+             StatusTag="New"
+           IsPreview="true"
+             Description="Create, edit, and print Word documents with ease." >
+			<Sample SampleName="GettingStarted"
+					Title="Getting Started" StatusTag="New"
+					SearchTags="documenteditor,editor,word,document,richtext,ribbon"
+					CodeViewerPath="DocumentEditor/GettingStarted/"/>
+			<Sample SampleName="ReadOnly"
+					Title="Protected Document" StatusTag="New"
+					SearchTags="documenteditor,editor,word,document,richtext,ribbon"
+					CodeViewerPath="DocumentEditor/ProtectedDocument/"/>
+			<Sample SampleName="ChartPage"
+					Title="Chart Preservation" StatusTag="New"
+					SearchTags="documenteditor,editor,word,document,richtext,ribbon"
+					CodeViewerPath="DocumentEditor/ProtectedDocument/"/>
+            <Sample SampleName="Ruler"
+					Title="Ruler" StatusTag="New"
+					SearchTags="documenteditor,editor,word,document,richtext,ribbon"
+					CodeViewerPath="DocumentEditor/Ruler/"/>
+		</Control>
+		</ControlCategory>
+	
+</SyncfusionControls>

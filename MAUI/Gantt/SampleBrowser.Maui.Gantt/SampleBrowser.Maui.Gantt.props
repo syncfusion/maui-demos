@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+	<!-- Models, ViewModels, Behaviors and Code-behind -->
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\ColumnReorder\Behavior\ColumnReorderBehavior.cs">
+			<Link>Samples\Gantt\Columns\ColumnReorder\Behavior\ColumnReorderBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\ColumnReorder\ViewModel\ColumnReorderViewModel.cs">
+			<Link>Samples\Gantt\Columns\ColumnReorder\ViewModel\ColumnReorderViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\ColumnReorder\View\ColumnReorder.xaml.cs">
+			<Link>Samples\Gantt\Columns\ColumnReorder\View\ColumnReorder.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\Columns\ColumnReorder\View\ColumnReorder.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\ColumnResizing\Behavior\ColumnResizingBehavior.cs">
+			<Link>Samples\Gantt\Columns\ColumnResizing\Behavior\ColumnResizingBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\ColumnResizing\ViewModel\ColumnResizingViewModel.cs">
+			<Link>Samples\Gantt\Columns\ColumnResizing\ViewModel\ColumnResizingViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\ColumnResizing\View\ColumnResizing.xaml.cs">
+			<Link>Samples\Gantt\Columns\ColumnResizing\View\ColumnResizing.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\Columns\ColumnResizing\View\ColumnResizing.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\FrozenColumns\Behavior\FrozenColumnsBehavior.cs">
+			<Link>Samples\Gantt\Columns\FrozenColumns\Behavior\FrozenColumnsBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\FrozenColumns\ViewModel\FrozenColumnsViewModel.cs">
+			<Link>Samples\Gantt\Columns\FrozenColumns\ViewModel\FrozenColumnsViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\FrozenColumns\View\FrozenColumns.xaml.cs">
+			<Link>Samples\Gantt\Columns\FrozenColumns\View\FrozenColumns.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\Columns\FrozenColumns\View\FrozenColumns.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\CustomModel\ViewModel\CustomModelViewModel.cs">
+			<Link>Samples\Gantt\DataBinding\CustomModel\ViewModel\CustomModelViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\CustomModel\View\CustomModel.xaml.cs">
+			<Link>Samples\Gantt\DataBinding\CustomModel\View\CustomModel.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\DataBinding\CustomModel\View\CustomModel.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\Hierarchy\ViewModel\HierarchyViewModel.cs">
+			<Link>Samples\Gantt\DataBinding\Hierarchy\ViewModel\HierarchyViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\Hierarchy\View\Hierarchy.xaml.cs">
+			<Link>Samples\Gantt\DataBinding\Hierarchy\View\Hierarchy.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\DataBinding\Hierarchy\View\Hierarchy.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\SelfRelation\ViewModel\SelfRelationViewModel.cs">
+			<Link>Samples\Gantt\DataBinding\SelfRelation\ViewModel\SelfRelationViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\SelfRelation\View\SelfRelation.xaml.cs">
+			<Link>Samples\Gantt\DataBinding\SelfRelation\View\SelfRelation.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\DataBinding\SelfRelation\View\SelfRelation.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\EventMarkers\EventMarkers\ViewModel\EventMarkersViewModel.cs">
+			<Link>Samples\Gantt\EventMarkers\EventMarkers\ViewModel\EventMarkersViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\EventMarkers\EventMarkers\View\EventMarkers.xaml.cs">
+			<Link>Samples\Gantt\EventMarkers\EventMarkers\View\EventMarkers.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\EventMarkers\EventMarkers\View\EventMarkers.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Editing\Behavior\EditingBehavior.cs">
+			<Link>Samples\Gantt\GettingStarted\Editing\Behavior\EditingBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Editing\ViewModel\EditingViewModel.cs">
+			<Link>Samples\Gantt\GettingStarted\Editing\ViewModel\EditingViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Editing\View\Editing.xaml.cs">
+			<Link>Samples\Gantt\GettingStarted\Editing\View\Editing.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\GettingStarted\Editing\View\Editing.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Overview\ViewModel\OverviewViewModel.cs">
+			<Link>Samples\Gantt\GettingStarted\Overview\ViewModel\OverviewViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Overview\View\Overview.xaml.cs">
+			<Link>Samples\Gantt\GettingStarted\Overview\View\Overview.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\GettingStarted\Overview\View\Overview.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Selection\Behavior\SelectionBehavior.cs">
+			<Link>Samples\Gantt\GettingStarted\Selection\Behavior\SelectionBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Selection\ViewModel\SelectionViewModel.cs">
+			<Link>Samples\Gantt\GettingStarted\Selection\ViewModel\SelectionViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Selection\View\Selection.xaml.cs">
+			<Link>Samples\Gantt\GettingStarted\Selection\View\Selection.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\GettingStarted\Selection\View\Selection.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Sorting\Behavior\SortingBehavior.cs">
+			<Link>Samples\Gantt\GettingStarted\Sorting\Behavior\SortingBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Sorting\ViewModel\SortingViewModel.cs">
+			<Link>Samples\Gantt\GettingStarted\Sorting\ViewModel\SortingViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Sorting\View\Sorting.xaml.cs">
+			<Link>Samples\Gantt\GettingStarted\Sorting\View\Sorting.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\GettingStarted\Sorting\View\Sorting.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\Splitter\Behavior\SplitterBehavior.cs">
+			<Link>Samples\Gantt\Rows\Splitter\Behavior\SplitterBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\Splitter\ViewModel\SplitterViewModel.cs">
+			<Link>Samples\Gantt\Rows\Splitter\ViewModel\SplitterViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\Splitter\View\Splitter.xaml.cs">
+			<Link>Samples\Gantt\Rows\Splitter\View\Splitter.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\Rows\Splitter\View\Splitter.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Models\GanttSampleHolidays.cs">
+			<Link>Samples\Gantt\Models\GanttSampleHolidays.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Models\GanttSampleTask.cs">
+			<Link>Samples\Gantt\Models\GanttSampleTask.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Models\ProjectTask.cs">
+			<Link>Samples\Gantt\Models\ProjectTask.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Models\SelfRelationTask.cs">
+			<Link>Samples\Gantt\Models\SelfRelationTask.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\RowDragAndDrop\Behavior\RowDragAndDropBehavior.cs">
+			<Link>Samples\Gantt\Rows\RowDragAndDrop\Behavior\RowDragAndDropBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\RowDragAndDrop\ViewModel\RowDragAndDropViewModel.cs">
+			<Link>Samples\Gantt\Rows\RowDragAndDrop\ViewModel\RowDragAndDropViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\RowDragAndDrop\View\RowDragAndDrop.xaml.cs">
+			<Link>Samples\Gantt\Rows\RowDragAndDrop\View\RowDragAndDrop.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\Rows\RowDragAndDrop\View\RowDragAndDrop.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\RowHeight\Behavior\RowHeightBehavior.cs">
+			<Link>Samples\Gantt\Rows\RowHeight\Behavior\RowHeightBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\RowHeight\ViewModel\RowHeightViewModel.cs">
+			<Link>Samples\Gantt\Rows\RowHeight\ViewModel\RowHeightViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\RowHeight\View\RowHeight.xaml.cs">
+			<Link>Samples\Gantt\Rows\RowHeight\View\RowHeight.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\Rows\RowHeight\View\RowHeight.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\Baseline\Behavior\BaselineBehavior.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\Baseline\Behavior\BaselineBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\Baseline\ViewModel\BaselineViewModel.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\Baseline\ViewModel\BaselineViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\Baseline\View\Baseline.xaml.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\Baseline\View\Baseline.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\SchedulingConcepts\Baseline\View\Baseline.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Timeline\Holidays\Behavior\HolidaysBehavior.cs">
+			<Link>Samples\Gantt\Timeline\Holidays\Behavior\HolidaysBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Timeline\Holidays\ViewModel\HolidaysViewModel.cs">
+			<Link>Samples\Gantt\Timeline\Holidays\ViewModel\HolidaysViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Timeline\Holidays\View\Holidays.xaml.cs">
+			<Link>Samples\Gantt\Timeline\Holidays\View\Holidays.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\Timeline\Holidays\View\Holidays.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\Predecessors\Behavior\PredecessorsBehavior.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\Predecessors\Behavior\PredecessorsBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\Predecessors\ViewModel\PredecessorsViewModel.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\Predecessors\ViewModel\PredecessorsViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\Predecessors\View\Predecessors.xaml.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\Predecessors\View\Predecessors.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\SchedulingConcepts\Predecessors\View\Predecessors.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\SchedulingMode\Behavior\SchedulingModeBehavior.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\SchedulingMode\Behavior\SchedulingModeBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\SchedulingMode\ViewModel\SchedulingModeViewModel.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\SchedulingMode\ViewModel\SchedulingModeViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\SchedulingMode\View\SchedulingMode.xaml.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\SchedulingMode\View\SchedulingMode.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\SchedulingConcepts\SchedulingMode\View\SchedulingMode.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\WorkWeek\Behavior\WorkWeekBehavior.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\WorkWeek\Behavior\WorkWeekBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\WorkWeek\ViewModel\WorkWeekViewModel.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\WorkWeek\ViewModel\WorkWeekViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\WorkWeek\View\WorkWeek.xaml.cs">
+			<Link>Samples\Gantt\SchedulingConcepts\WorkWeek\View\WorkWeek.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\SchedulingConcepts\WorkWeek\View\WorkWeek.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Timeline\TimelineApi\Behavior\TimelineApiBehavior.cs">
+			<Link>Samples\Gantt\Timeline\TimelineApi\Behavior\TimelineApiBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Timeline\TimelineApi\ViewModel\TimelineApiViewModel.cs">
+			<Link>Samples\Gantt\Timeline\TimelineApi\ViewModel\TimelineApiViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Timeline\TimelineApi\View\TimelineApi.xaml.cs">
+			<Link>Samples\Gantt\Timeline\TimelineApi\View\TimelineApi.xaml.cs</Link>
+			<DependentUpon>Samples\Gantt\Timeline\TimelineApi\View\TimelineApi.xaml</DependentUpon>
+		</Compile>
+
+	</ItemGroup>
+
+	<!-- Sample list -->
+	<ItemGroup>
+		<EmbeddedResource Include="$(MSBuildThisFileDirectory)\GanttSamplesList.xml">
+			<Link>GanttSamplesList.xml</Link>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<!-- XAML Views -->
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\ColumnReorder\View\ColumnReorder.xaml">
+			<Link>Samples\Gantt\Columns\ColumnReorder\View\ColumnReorder.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\ColumnResizing\View\ColumnResizing.xaml">
+			<Link>Samples\Gantt\Columns\ColumnResizing\View\ColumnResizing.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Columns\FrozenColumns\View\FrozenColumns.xaml">
+			<Link>Samples\Gantt\Columns\FrozenColumns\View\FrozenColumns.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\CustomModel\View\CustomModel.xaml">
+			<Link>Samples\Gantt\DataBinding\CustomModel\View\CustomModel.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\Hierarchy\View\Hierarchy.xaml">
+			<Link>Samples\Gantt\DataBinding\Hierarchy\View\Hierarchy.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\DataBinding\SelfRelation\View\SelfRelation.xaml">
+			<Link>Samples\Gantt\DataBinding\SelfRelation\View\SelfRelation.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\EventMarkers\EventMarkers\View\EventMarkers.xaml">
+			<Link>Samples\Gantt\EventMarkers\EventMarkers\View\EventMarkers.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Editing\View\Editing.xaml">
+			<Link>Samples\Gantt\GettingStarted\Editing\View\Editing.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Overview\View\Overview.xaml">
+			<Link>Samples\Gantt\GettingStarted\Overview\View\Overview.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Selection\View\Selection.xaml">
+			<Link>Samples\Gantt\GettingStarted\Selection\View\Selection.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\GettingStarted\Sorting\View\Sorting.xaml">
+			<Link>Samples\Gantt\GettingStarted\Sorting\View\Sorting.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Miscellaneous\Splitter\View\Splitter.xaml">
+			<Link>Samples\Gantt\Miscellaneous\Splitter\View\Splitter.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\RowDragAndDrop\View\RowDragAndDrop.xaml">
+			<Link>Samples\Gantt\Rows\RowDragAndDrop\View\RowDragAndDrop.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Rows\RowHeight\View\RowHeight.xaml">
+			<Link>Samples\Gantt\Rows\RowHeight\View\RowHeight.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\Baseline\View\Baseline.xaml">
+			<Link>Samples\Gantt\SchedulingConcepts\Baseline\View\Baseline.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Timeline\Holidays\View\Holidays.xaml">
+			<Link>Samples\Gantt\Timeline\Holidays\View\Holidays.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\Predecessors\View\Predecessors.xaml">
+			<Link>Samples\Gantt\SchedulingConcepts\Predecessors\View\Predecessors.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\SchedulingMode\View\SchedulingMode.xaml">
+			<Link>Samples\Gantt\SchedulingConcepts\SchedulingMode\View\SchedulingMode.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\SchedulingConcepts\WorkWeek\View\WorkWeek.xaml">
+			<Link>Samples\Gantt\SchedulingConcepts\WorkWeek\View\WorkWeek.xaml</Link>
+		</MauiXaml>
+
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\Gantt\Timeline\TimelineApi\View\TimelineApi.xaml">
+			<Link>Samples\Gantt\Timeline\TimelineApi\View\TimelineApi.xaml</Link>
+		</MauiXaml>
+
+	</ItemGroup>
+</Project>

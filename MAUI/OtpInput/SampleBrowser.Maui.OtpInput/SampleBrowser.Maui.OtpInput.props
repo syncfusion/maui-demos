@@ -1,0 +1,76 @@
+<Project>
+	<ItemGroup>	
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\OtpInput\SignUpPage\View\SignUpPage.xaml.cs">
+			<Link>Samples\OtpInput\SignUpPage\View\SignUpPage.xaml.cs</Link>
+			<DependentUpon>SignUpPage.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(msbuildthisfiledirectory)\Samples\OtpInput\SignUpPage\View\SignUpDesktop.xaml.cs">
+			<Link>Samples\OtpInput\SignUpPage\View\SignUpDesktop.xaml.cs</Link>
+			<dependentupon>SignUpDesktop.xaml</dependentupon>
+		</Compile>
+
+		<Compile Include="$(msbuildthisfiledirectory)\Samples\OtpInput\SignUpPage\View\SignUpMobile.xaml.cs">
+			<Link>Samples\OtpInput\SignUpPage\View\SignUpMobile.xaml.cs</Link>
+			<dependentupon>SignUpMobile.xaml</dependentupon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\OtpInput\Customization\View\Customization.xaml.cs">
+			<Link>Samples\OtpInput\Customization\View\Customization.xaml.cs</Link>
+			<DependentUpon>Customization.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Include="$(MSBuildThisFileDirectory)\Samples\OtpInput\SignUpPage\Helper\SignUpBehavior.cs">
+			<Link>Samples\OtpInput\SignUpPage\Helper\SignUpBehavior.cs</Link>
+		</Compile>
+
+		<Compile Include="$(msbuildthisfiledirectory)\Samples\OtpInput\SignUpPage\ViewModel\SignUpViewModel.cs">
+			<Link>Samples\OtpInput\SignUpPage\ViewModel\SignUpViewModel.cs</Link>
+		</Compile>
+
+		<Compile Include="$(msbuildthisfiledirectory)\Samples\OtpInput\Customization\ViewModel\CustomizationViewModel.cs">
+		  <Link>Samples\OtpInput\Customization\ViewModel\CustomizationViewModel.cs</Link>
+		</Compile>
+		
+		<Compile Include="$(msbuildthisfiledirectory)\Samples\OtpInput\CustomView\SfEffectsViewAdv.cs">
+		  <Link>Samples\OtpInput\CustomView\SfEffectsViewAdv.cs</Link>
+		</Compile>
+		
+		<Compile Include="$(msbuildthisfiledirectory)\Samples\OtpInput\CustomView\SfEntry.cs">
+		  <Link>Samples\OtpInput\CustomView\SfEntry.cs</Link>
+		</Compile>
+
+    
+	</ItemGroup>
+	
+	<ItemGroup>
+		<EmbeddedResource Include="$(MSBuildThisFileDirectory)\OtpInputSamplesList.xml" >
+			<Link>OtpInputSamplesList.xml</Link>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\OtpInput\Customization\View\Customization.xaml">
+			<Link>Samples\OtpInput\Customization\View\Customization.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+	
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\OtpInput\SignUpPage\View\SignUpPage.xaml">
+			<Link>Samples\OtpInput\SignUpPage\View\SignUpPage.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\OtpInput\SignUpPage\View\SignUpDesktop.xaml">
+			<Link>Samples\OtpInput\SignUpPage\View\SignUpDesktop.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Include="$(MSBuildThisFileDirectory)\Samples\OtpInput\SignUpPage\View\SignUpMobile.xaml">
+			<Link>Samples\OtpInput\SignUpPage\View\SignUpMobile.xaml</Link>
+		</MauiXaml>
+	</ItemGroup>
+
+</Project>

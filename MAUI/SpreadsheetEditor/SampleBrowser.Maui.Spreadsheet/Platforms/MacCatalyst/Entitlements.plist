@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <!-- See https://aka.ms/maui-publish-app-store#add-entitlements for more information about adding entitlements.-->
+    <dict>
+        <!-- App Sandbox must be enabled to distribute a MacCatalyst app through the Mac App Store. -->
+        <key>com.apple.security.app-sandbox</key>
+        <true/>
+        <!-- When App Sandbox is enabled, this value is required to open outgoing network connections. -->
+        <key>com.apple.security.network.client</key>
+        <true/>
+        <key>com.apple.security.network.server</key>
+        <true/>
+        <!-- Required by the document editor's File > Open, Export and Insert > Picture. Without it the sandbox refuses to show the file panel, so the picker never appears and never returns. -->
+        <key>com.apple.security.files.user-selected.read-write</key>
+        <true/>
+        <!-- Required by File > Print. Without it the sandbox blocks the print panel. -->
+        <key>com.apple.security.print</key>
+        <true/>
+    </dict>
+</plist>

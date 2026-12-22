@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      xmlns:ai="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      xmlns:popup="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.PromptLibraryPrimitive"
+                      x:Name="sampleView">
+
+    <localCore:SampleView.BindingContext>
+        <local:PromptLibraryViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PlCanvasLight">#F5F3F8</Color>
+            <Color x:Key="PlCanvasDark">#121018</Color>
+            <Color x:Key="PlSurfaceLight">#FFFFFF</Color>
+            <Color x:Key="PlSurfaceDark">#1E1B24</Color>
+            <Color x:Key="PlBorderLight">#E0DCE6</Color>
+            <Color x:Key="PlBorderDark">#3A3544</Color>
+            <Color x:Key="PlTextLight">#1C1B1F</Color>
+            <Color x:Key="PlTextDark">#E6E1E5</Color>
+            <Color x:Key="PlMutedLight">#49454F</Color>
+            <Color x:Key="PlMutedDark">#CAC4D0</Color>
+            <Color x:Key="PlAccent">#6750A4</Color>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.Content>
+        <Grid BackgroundColor="{AppThemeBinding Light={StaticResource PlCanvasLight}, Dark={StaticResource PlCanvasDark}}">
+
+            <!-- Prompt library hosted in a popup; opened by the button above -->
+            <popup:SfPopup IsOpen="{Binding IsLibraryOpen, Mode=TwoWay}"
+                           ShowHeader="True"
+                           HeaderTitle="Prompt library"
+                           ShowFooter="False"
+                           WidthRequest="{OnPlatform WinUI=1200, MacCatalyst=1200, Default=400}"
+                           HeightRequest="560"
+                           Grid.Row="1">
+                <popup:SfPopup.ContentTemplate>
+                    <DataTemplate>
+                        <ai:SfPromptLibrary ItemsSource="{Binding Prompts}"
+                                            PromptSelectedCommand="{Binding PromptSelectedCommand}" />
+                    </DataTemplate>
+                </popup:SfPopup.ContentTemplate>
+            </popup:SfPopup>
+
+               <!-- Centered entry point -->
+            <VerticalStackLayout Spacing="18"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Padding="24"
+                                 MaximumWidthRequest="560">
+                <Button Text="Open prompt library"
+                        HorizontalOptions="Center"
+                        Command="{Binding OpenLibraryCommand}"
+                        BackgroundColor="{StaticResource PlAccent}"
+                        TextColor="White"
+                        Padding="24,12"
+                        FontSize="15" />
+
+                <Border Padding="16"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource PlSurfaceLight}, Dark={StaticResource PlSurfaceDark}}"
+                        Stroke="{AppThemeBinding Light={StaticResource PlBorderLight}, Dark={StaticResource PlBorderDark}}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Selected prompt" FontSize="12" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource PlMutedLight}, Dark={StaticResource PlMutedDark}}" />
+                        <Label Text="{Binding SelectedPrompt}" FontSize="15" LineBreakMode="WordWrap"
+                               TextColor="{AppThemeBinding Light={StaticResource PlTextLight}, Dark={StaticResource PlTextDark}}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </localCore:SampleView.Content>
+</localCore:SampleView>

@@ -1,0 +1,1140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Outline" xml:space="preserve">
+    <value>فهرس</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>يلغي</value>
+  </data>
+  <data name="CanOpenWebPage" xml:space="preserve">
+    <value>هل ترغب في فتح</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="OpenWebPage" xml:space="preserve">
+    <value>فتح صفحة ويب</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>غلق</value>
+  </data>
+  <data name="DocumentLoadFailed" xml:space="preserve">
+    <value>PDF فشل تحميل مستند الـ</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="NoOutline" xml:space="preserve">
+    <value>لا يوجد مخطط</value>
+  </data>
+  <data name="RequestPassword" xml:space="preserve">
+    <value>هذا الملف محمي. يرجى إدخال كلمة المرور لفتحه</value>
+  </data>
+  <data name="PasswordErrorHint" xml:space="preserve">
+    <value>تحقق من كلمة المرور</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="EnterPassword" xml:space="preserve">
+    <value>أدخل كلمة المرور</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Highlight" xml:space="preserve">
+    <value>تسليط الضوء</value>
+  </data>
+  <data name="Squiggly" xml:space="preserve">
+    <value>متعرج</value>
+  </data>
+  <data name="Strikeout" xml:space="preserve">
+    <value>شطب</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>تسطير</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="StickyNoteEditorPlaceholder" xml:space="preserve">
+    <value>اكتب ملاحظتك...</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="FreeTextEditorPlaceHolder" xml:space="preserve">
+    <value>نص...</value>
+  </data>
+  <data name="NoBookmarks" xml:space="preserve">
+    <value>لا توجد علامات مرجعية</value>
+  </data>
+  <data name="ContinuousPage" xml:space="preserve">
+    <value>صفحة مستمرة</value>
+  </data>
+  <data name="PageByPage" xml:space="preserve">
+    <value>صفحة تلو الأخرى</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>طباعة</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>إعادة تسمية</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>وضع</value>
+  </data>
+  <data name="Arrow" xml:space="preserve">
+    <value>سهم</value>
+  </data>
+  <data name="Bookmarks" xml:space="preserve">
+    <value>العلامات المرجعية</value>
+  </data>
+  <data name="Circle" xml:space="preserve">
+    <value>دائرة</value>
+  </data>
+  <data name="Cloud" xml:space="preserve">
+    <value>سحابة</value>
+  </data>
+  <data name="CreateStamps" xml:space="preserve">
+    <value>إنشاء الطوابع</value>
+  </data>
+  <data name="CustomStamps" xml:space="preserve">
+    <value>الطوابع المخصصة</value>
+  </data>
+  <data name="DragAndDropImage" xml:space="preserve">
+    <value>اسحب وأفلت صورة هنا</value>
+  </data>
+  <data name="Enter" xml:space="preserve">
+    <value>إدخال</value>
+  </data>
+  <data name="FitToPage" xml:space="preserve">
+    <value>صفحة مناسبة</value>
+  </data>
+  <data name="FitToWidth" xml:space="preserve">
+    <value>عرض مناسب</value>
+  </data>
+  <data name="GoToPage" xml:space="preserve">
+    <value>انتقل إلى الصفحة</value>
+  </data>
+  <data name="Insert" xml:space="preserve">
+    <value>أدخل</value>
+  </data>
+  <data name="Line" xml:space="preserve">
+    <value>خط</value>
+  </data>
+  <data name="MatchCase" xml:space="preserve">
+    <value>مطابقة حالة الحرف</value>
+  </data>
+  <data name="NoMatchesWereFoundToastMessage" xml:space="preserve">
+    <value>لم يتم العثور على نتائج</value>
+  </data>
+  <data name="Polygon" xml:space="preserve">
+    <value>مضلع</value>
+  </data>
+  <data name="Polyline" xml:space="preserve">
+    <value>خط متعدد</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>ابحث في المستند</value>
+  </data>
+  <data name="Square" xml:space="preserve">
+    <value>مربع</value>
+  </data>
+  <data name="StandardStamps" xml:space="preserve">
+    <value>الطوابع القياسية</value>
+  </data>
+  <data name="Stroke" xml:space="preserve">
+    <value>خط</value>
+  </data>
+  <data name="UploadImage" xml:space="preserve">
+    <value>تحميل صورة</value>
+  </data>
+  <data name="AddSignature" xml:space="preserve">
+    <value>إضافة توقيع</value>
+  </data>
+  <data name="AddFreeTextToastMessage" xml:space="preserve">
+    <value>اضغط لإضافة نص حر</value>
+  </data>
+  <data name="AddStickyNoteToastMessage" xml:space="preserve">
+    <value>اضغط لإضافة ملاحظة لاصقة</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>نظف</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>يخلق</value>
+  </data>
+  <data name="Draw" xml:space="preserve">
+    <value>ارسم توقيعك</value>
+  </data>
+  <data name="SaveSignature" xml:space="preserve">
+    <value>حفظ التوقيع</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>توقيع</value>
+  </data>
+  <data name="TypeSignaturePlaceHolder" xml:space="preserve">
+    <value>اكتب توقيعك</value>
+  </data>
+  <data name="CreateSignature" xml:space="preserve">
+    <value>إنشاء توقيع</value>
+  </data>
+  <data name="FitToHeight" xml:space="preserve">
+    <value>الارتفاع المناسب</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>اكتب</value>
+  </data>
+  <data name="Upload" xml:space="preserve">
+    <value>رفع</value>
+  </data>
+  <data name="Border" xml:space="preserve">
+    <value>الحدود</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>تعليق</value>
+  </data>
+  <data name="Fill" xml:space="preserve">
+    <value>ملء</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>مساعدة</value>
+  </data>
+  <data name="InvalidPageNumber" xml:space="preserve">
+    <value>رقم صفحة غير صالح</value>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>مفتاح</value>
+  </data>
+  <data name="NewParagraph" xml:space="preserve">
+    <value>فقرة جديدة</value>
+  </data>
+  <data name="NoColor" xml:space="preserve">
+    <value>لا يوجد لون</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>ملاحظة</value>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>التعتيم</value>
+  </data>
+  <data name="PageNumberHint" xml:space="preserve">
+    <value>أدخل رقم الصفحة هنا</value>
+  </data>
+  <data name="Paragraph" xml:space="preserve">
+    <value>فقرة</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>نص</value>
+  </data>
+  <data name="Thickness" xml:space="preserve">
+    <value>سماكة</value>
+  </data>
+  <data name="Annotations" xml:space="preserve">
+    <value>التعليقات</value>
+  </data>
+  <data name="ColorPicker" xml:space="preserve">
+    <value>اختيار اللون</value>
+  </data>
+  <data name="FreeText" xml:space="preserve">
+    <value>نص حر</value>
+  </data>
+  <data name="Ink" xml:space="preserve">
+    <value>حبر</value>
+  </data>
+  <data name="InkEraser" xml:space="preserve">
+    <value>ممحاة حبر</value>
+  </data>
+  <data name="NextPage" xml:space="preserve">
+    <value>الصفحة التالية</value>
+  </data>
+  <data name="NoMoreMatchesWereFoundToastMessage" xml:space="preserve">
+    <value>لم يتم العثور على المزيد من النتائج</value>
+  </data>
+  <data name="PageCount" xml:space="preserve">
+    <value>عدد الصفحات</value>
+  </data>
+  <data name="PageLayoutMode" xml:space="preserve">
+    <value>وضع تخطيط الصفحة</value>
+  </data>
+  <data name="PageNumberEntry" xml:space="preserve">
+    <value>حقل رقم الصفحة</value>
+  </data>
+  <data name="PreviousPage" xml:space="preserve">
+    <value>الصفحة السابقة</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>إعادة</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>يبحث</value>
+  </data>
+  <data name="Shapes" xml:space="preserve">
+    <value>الأشكال</value>
+  </data>
+  <data name="Stamps" xml:space="preserve">
+    <value>الطوابع</value>
+  </data>
+  <data name="StickyNote" xml:space="preserve">
+    <value>ملاحظة لاصقة</value>
+  </data>
+  <data name="StickyNoteIcons" xml:space="preserve">
+    <value>أيقونات الملاحظات اللاصقة</value>
+  </data>
+  <data name="TextMarkups" xml:space="preserve">
+    <value>تمييز النصوص</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="ZoomMode" xml:space="preserve">
+    <value>وضع التكبير</value>
+  </data>
+  <data name="AddHighlightToastMessage" xml:space="preserve">
+    <value>اسحب فوق النص لتحديده</value>
+  </data>
+  <data name="AddSignatureToastMessage" xml:space="preserve">
+    <value>اضغط لإضافة التوقيع</value>
+  </data>
+  <data name="AddSquigglyToastMessage" xml:space="preserve">
+    <value>اسحب فوق النص لإضافة خط تحت متعرج</value>
+  </data>
+  <data name="AddStampToastMessage" xml:space="preserve">
+    <value>اضغط لإضافة الختم</value>
+  </data>
+  <data name="AddStickyNoteToastMessage1" xml:space="preserve">
+    <value>انقر لإضافة ملاحظة لاصقة</value>
+  </data>
+  <data name="AddStrikeoutToastMessage" xml:space="preserve">
+    <value>اسحب فوق النص لشطبه</value>
+  </data>
+  <data name="AddUnderlineToastMessage" xml:space="preserve">
+    <value>اسحب فوق النص لتسطيره</value>
+  </data>
+  <data name="DrawArrowToastMessage" xml:space="preserve">
+    <value>اسحب لرسم سهم</value>
+  </data>
+  <data name="DrawCircleToastMessage" xml:space="preserve">
+    <value>اسحب لرسم دائرة</value>
+  </data>
+  <data name="DrawCloudToastMessage" xml:space="preserve">
+    <value>اضغط لبدء رسم سحابة</value>
+  </data>
+  <data name="DrawInkToastMessage" xml:space="preserve">
+    <value>اسحب لرسم حبر</value>
+  </data>
+  <data name="DrawLineToastMessage" xml:space="preserve">
+    <value>اسحب لرسم خط</value>
+  </data>
+  <data name="DrawPolygonToastMessage" xml:space="preserve">
+    <value>اضغط لبدء رسم مضلع</value>
+  </data>
+  <data name="DrawPolylineToastMessage" xml:space="preserve">
+    <value>اضغط لبدء رسم خط متعدد</value>
+  </data>
+  <data name="DrawSquareToastMessage" xml:space="preserve">
+    <value>اسحب لرسم مربع</value>
+  </data>
+  <data name="EraseInkToastMessage" xml:space="preserve">
+    <value>اسحب فوق الحبر لمسحه</value>
+  </data>
+  <data name="MoreItems" xml:space="preserve">
+    <value>المزيد من العناصر</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>العودة</value>
+  </data>
+  <data name="FontSize" xml:space="preserve">
+    <value>حجم الخط</value>
+  </data>
+  <data name="TextColor" xml:space="preserve">
+    <value>لون النص</value>
+  </data>
+  <data name="TextFillColor" xml:space="preserve">
+    <value>لون تعبئة النص</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="AddBookmark" xml:space="preserve">
+    <value>إضافة إشارة مرجعية</value>
+  </data>
+	<data name="Thumbnail" xml:space="preserve">
+    <value>مصغرالصفحة </value>
+  </data>
+	<data name="PageThumbnails" xml:space="preserve">
+    <value>مصغراتالصفحات </value>
+  </data>
+  <data name="AcceptButtonText" xml:space="preserve">
+    <value>قبول</value>
+  </data>
+  <data name="AddFreeTextCalloutToastMessage" xml:space="preserve">
+    <value>اسحب لإضافة نص توضيحي حر</value>
+  </data>
+  <data name="AddReply" xml:space="preserve">
+    <value>إضافة رد</value>
+  </data>
+  <data name="AddYourComment" xml:space="preserve">
+    <value>أضف تعليقًا...</value>
+  </data>
+  <data name="AnnotationSeparator" xml:space="preserve">
+    <value>فاصل التعليقات التوضيحية</value>
+  </data>
+  <data name="ApplyRedactionsConfirmation" xml:space="preserve">
+    <value>أنت على وشك إزالة كل المحتوى الذي تم تحديده للتنقيح بشكل دائم. بمجرد حفظ المستند، لا يمكن التراجع عن هذه العملية. هل أنت متأكد من أنك تريد المتابعة؟</value>
+  </data>
+  <data name="AtLeastOnePageRequired" xml:space="preserve">
+    <value>يجب أن تبقى صفحة واحدة على الأقل في المستند.</value>
+  </data>
+  <data name="BackIconSeparator" xml:space="preserve">
+    <value>فاصل أيقونة الرجوع</value>
+  </data>
+  <data name="BorderStyle" xml:space="preserve">
+    <value>نمط الحدود</value>
+  </data>
+  <data name="CancelDialogHint" xml:space="preserve">
+    <value>يغلق مربع حوار التوقيع دون حفظ</value>
+  </data>
+  <data name="CertificateInformation" xml:space="preserve">
+    <value>معلومات الشهادة</value>
+  </data>
+  <data name="CertificateInformationButton" xml:space="preserve">
+    <value>معلومات الشهادة...</value>
+  </data>
+  <data name="ClearImageHint" xml:space="preserve">
+    <value>يزيل صورة التوقيع المحددة</value>
+  </data>
+  <data name="ClickHereToBrowse" xml:space="preserve">
+    <value>انقر هنا للاستعراض</value>
+  </data>
+  <data name="ClickHereToBrowseHint" xml:space="preserve">
+    <value>يفتح أداة اختيار الملفات لتحديد صورة التوقيع</value>
+  </data>
+  <data name="ClickHereToDrawSignature" xml:space="preserve">
+    <value>انقر هنا لرسم التوقيع</value>
+  </data>
+  <data name="ClickHereToDrawSignatureHint" xml:space="preserve">
+    <value>يفتح لوحة رسم التوقيع</value>
+  </data>
+  <data name="CloseDialog" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="CloseDialogHint" xml:space="preserve">
+    <value>يغلق مربع حوار التوقيع دون حفظ</value>
+  </data>
+  <data name="CloseOutlineHint" xml:space="preserve">
+    <value>يغلق الفهرس</value>
+  </data>
+  <data name="ClosePageOrganizerHint" xml:space="preserve">
+    <value>يغلق منظم الصفحات</value>
+  </data>
+  <data name="ClosePageThumbnailHint" xml:space="preserve">
+    <value>يغلق مصغر الصفحة</value>
+  </data>
+  <data name="CloseSignaturePanel" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="ColorPickerSeparator" xml:space="preserve">
+    <value>فاصل منتقي الألوان</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>التعليقات</value>
+  </data>
+  <data name="CommonName" xml:space="preserve">
+    <value>الاسم الشائع</value>
+  </data>
+  <data name="ContactInformation" xml:space="preserve">
+    <value>معلومات الاتصال</value>
+  </data>
+  <data name="CurrentPage" xml:space="preserve">
+    <value>الصفحة الحالية</value>
+  </data>
+  <data name="CustomText" xml:space="preserve">
+    <value>نص مخصص</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="DeclineButtonText" xml:space="preserve">
+    <value>رفض</value>
+  </data>
+  <data name="DeletePage" xml:space="preserve">
+    <value>حذف الصفحة</value>
+  </data>
+  <data name="DeletePageAfterExtracting" xml:space="preserve">
+    <value>حذف الصفحة بعد الاستخراج</value>
+  </data>
+  <data name="DeleteSeparator" xml:space="preserve">
+    <value>فاصل الحذف</value>
+  </data>
+  <data name="DeselectPage" xml:space="preserve">
+    <value>إلغاء تحديد الصفحة</value>
+  </data>
+  <data name="DeselectPageHint" xml:space="preserve">
+    <value>إلغاء تحديد هذه الصفحة</value>
+  </data>
+  <data name="DigestAlgorithm" xml:space="preserve">
+    <value>خوارزمية الملخص</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>تجاهل</value>
+  </data>
+  <data name="DocumentModified" xml:space="preserve">
+    <value>تم تعديل المستند بعد التوقيع</value>
+  </data>
+  <data name="DocumentModifiedSince" xml:space="preserve">
+    <value>تم تغيير المستند أو إتلافه منذ تطبيق التوقيع.</value>
+  </data>
+  <data name="DocumentNotModified" xml:space="preserve">
+    <value>لم يتم تعديل المستند منذ تطبيق هذا التوقيع</value>
+  </data>
+  <data name="DocumentNotModifiedSince" xml:space="preserve">
+    <value>لم يتم تعديل المستند منذ تطبيق هذا التوقيع.</value>
+  </data>
+  <data name="DocumentValidationNotAvailable" xml:space="preserve">
+    <value>حالة التحقق من المستند غير متوفرة</value>
+  </data>
+  <data name="Draw your signature" xml:space="preserve">
+    <value>ارسم توقيعك</value>
+  </data>
+  <data name="DrawSignature" xml:space="preserve">
+    <value>رسم التوقيع</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>تكرار</value>
+  </data>
+  <data name="DuplicatePage" xml:space="preserve">
+    <value>تكرار الصفحة</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
+  <data name="EditYourComment" xml:space="preserve">
+    <value>تحرير تعليق...</value>
+  </data>
+  <data name="EvenPagesOnly" xml:space="preserve">
+    <value>الصفحات الزوجية فقط</value>
+  </data>
+  <data name="ExpandOrCollapseSignature" xml:space="preserve">
+    <value>توسيع التوقيع أو طيه</value>
+  </data>
+  <data name="Extract" xml:space="preserve">
+    <value>استخراج</value>
+  </data>
+  <data name="ExtractFailed" xml:space="preserve">
+    <value>تعذر استخراج الصفحات المحددة.</value>
+  </data>
+  <data name="ExtractPagesAsSeparateFiles" xml:space="preserve">
+    <value>استخراج الصفحات كملفات منفصلة</value>
+  </data>
+  <data name="ExtractWriteFailed" xml:space="preserve">
+    <value>تعذر حفظ ملف PDF المستخرج.</value>
+  </data>
+  <data name="ExtractedPageFileName" xml:space="preserve">
+    <value>Extracted_Page_{0}.pdf</value>
+  </data>
+  <data name="ExtractedPagesFileName" xml:space="preserve">
+    <value>Extracted_Pages.pdf</value>
+  </data>
+  <data name="FillColor" xml:space="preserve">
+    <value>لون التعبئة</value>
+  </data>
+  <data name="FillOpacity" xml:space="preserve">
+    <value>تعتيم التعبئة</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>الخط</value>
+  </data>
+  <data name="FontColor" xml:space="preserve">
+    <value>لون الخط</value>
+  </data>
+  <data name="FreeTextCallout" xml:space="preserve">
+    <value>نص توضيحي</value>
+  </data>
+  <data name="GuestUser" xml:space="preserve">
+    <value>مستخدم ضيف</value>
+  </data>
+  <data name="ImportDocument" xml:space="preserve">
+    <value>استيراد مستند</value>
+  </data>
+  <data name="ImportFailed" xml:space="preserve">
+    <value>تعذر استيراد ملف PDF المحدد.</value>
+  </data>
+  <data name="ImportPdf" xml:space="preserve">
+    <value>استيراد PDF</value>
+  </data>
+  <data name="ImportSourceEmpty" xml:space="preserve">
+    <value>لا يحتوي ملف PDF المصدر على أي صفحات للاستيراد.</value>
+  </data>
+  <data name="ImportSourceOpenFailed" xml:space="preserve">
+    <value>تعذر فتح ملف PDF المصدر للاستيراد. قد يكون الملف تالفًا أو يتطلب كلمة مرور.</value>
+  </data>
+  <data name="IncludeText" xml:space="preserve">
+    <value>تضمين النص</value>
+  </data>
+  <data name="InsertAfter" xml:space="preserve">
+    <value>إدراج بعد</value>
+  </data>
+  <data name="InsertBefore" xml:space="preserve">
+    <value>إدراج قبل</value>
+  </data>
+  <data name="InsertBlankPage" xml:space="preserve">
+    <value>إدراج صفحة فارغة</value>
+  </data>
+  <data name="InvalidPageRange" xml:space="preserve">
+    <value>أدخل نطاق صفحات صالحًا.</value>
+  </data>
+  <data name="InvalidPasswordError" xml:space="preserve">
+    <value>لا يمكن فتح مستند مشفر. كلمة المرور غير صالحة.</value>
+  </data>
+  <data name="IssuerName" xml:space="preserve">
+    <value>اسم المُصدر</value>
+  </data>
+  <data name="Label" xml:space="preserve">
+    <value>التسمية</value>
+  </data>
+  <data name="LastChecked" xml:space="preserve">
+    <value>آخر فحص</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="LocationHint" xml:space="preserve">
+    <value>أدخل موقع التوقيع</value>
+  </data>
+  <data name="MarkPageRange" xml:space="preserve">
+    <value>تحديد نطاق الصفحات</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>المزيد</value>
+  </data>
+  <data name="MoreOptionSeparator" xml:space="preserve">
+    <value>فاصل المزيد من الخيارات</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>المزيد من الخيارات</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="NameHint" xml:space="preserve">
+    <value>أدخل اسم الموقّع</value>
+  </data>
+  <data name="NoComments" xml:space="preserve">
+    <value>لا توجد تعليقات متاحة</value>
+  </data>
+  <data name="NoDigitalSignaturesFound" xml:space="preserve">
+    <value>لم يتم العثور على توقيعات رقمية</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>غير متاح</value>
+  </data>
+  <data name="OddPagesOnly" xml:space="preserve">
+    <value>الصفحات الفردية فقط</value>
+  </data>
+  <data name="OpenOutlineHint" xml:space="preserve">
+    <value>يفتح الفهرس</value>
+  </data>
+  <data name="OpenPageOrganizerHint" xml:space="preserve">
+    <value>يفتح منظم الصفحات</value>
+  </data>
+  <data name="OpenPageThumbnailHint" xml:space="preserve">
+    <value>يفتح مصغر الصفحة</value>
+  </data>
+  <data name="Organization" xml:space="preserve">
+    <value>المؤسسة</value>
+  </data>
+  <data name="OrganizationalUnit" xml:space="preserve">
+    <value>الوحدة التنظيمية</value>
+  </data>
+  <data name="OrganizePages" xml:space="preserve">
+    <value>تنظيم الصفحات</value>
+  </data>
+  <data name="OrganizedDocumentFileName" xml:space="preserve">
+    <value>Organized_Document.pdf</value>
+  </data>
+  <data name="PageDeleteDisabled" xml:space="preserve">
+    <value>حذف الصفحات معطل بواسطة PageOrganizerSettings.</value>
+  </data>
+  <data name="PageDeleteFailed" xml:space="preserve">
+    <value>تعذر حذف الصفحات المحددة. يجب أن تبقى صفحة واحدة على الأقل.</value>
+  </data>
+  <data name="PageDuplicateDisabled" xml:space="preserve">
+    <value>تكرار الصفحات معطل بواسطة PageOrganizerSettings.</value>
+  </data>
+  <data name="PageDuplicateFailed" xml:space="preserve">
+    <value>تعذر تكرار الصفحات المحددة.</value>
+  </data>
+  <data name="PageExtractDisabled" xml:space="preserve">
+    <value>استخراج الصفحات معطل بواسطة PageOrganizerSettings.</value>
+  </data>
+  <data name="PageImportDisabled" xml:space="preserve">
+    <value>استيراد الصفحات معطل.</value>
+  </data>
+  <data name="PageImportFailed" xml:space="preserve">
+    <value>تعذر استيراد الصفحات من ملف PDF المصدر.</value>
+  </data>
+  <data name="PageIndexOutOfRange" xml:space="preserve">
+    <value>فهرس الصفحة خارج نطاق عرض التنظيم النشط.</value>
+  </data>
+  <data name="PageIndexRequired" xml:space="preserve">
+    <value>مطلوب فهرس صفحة واحد على الأقل.</value>
+  </data>
+  <data name="PageIndexesUnique" xml:space="preserve">
+    <value>لا يُسمح بتكرار فهارس الصفحات.</value>
+  </data>
+  <data name="PageIndexesZeroBased" xml:space="preserve">
+    <value>يجب أن تكون فهارس الصفحات قيمًا غير سالبة تبدأ من الصفر.</value>
+  </data>
+  <data name="PageInsertDisabled" xml:space="preserve">
+    <value>إدراج الصفحات الفارغة معطل بواسطة PageOrganizerSettings.</value>
+  </data>
+  <data name="PageInsertFailed" xml:space="preserve">
+    <value>تعذر إدراج صفحات فارغة.</value>
+  </data>
+  <data name="PageMoveFailed" xml:space="preserve">
+    <value>تعذر نقل الصفحات المحددة.</value>
+  </data>
+  <data name="PageN" xml:space="preserve">
+    <value>الصفحة {0}</value>
+  </data>
+  <data name="PageNSelected" xml:space="preserve">
+    <value>الصفحة {0}، محددة</value>
+  </data>
+  <data name="PageNotSelectedHint" xml:space="preserve">
+    <value>الصفحة غير محددة</value>
+  </data>
+  <data name="PageOrganizer" xml:space="preserve">
+    <value>منظم الصفحات</value>
+  </data>
+  <data name="PageOrganizerBuildPageRequired" xml:space="preserve">
+    <value>مطلوب صفحة واحدة على الأقل لإنشاء ملف PDF.</value>
+  </data>
+  <data name="PageOrganizerDisabled" xml:space="preserve">
+    <value>منظم الصفحات معطل.</value>
+  </data>
+  <data name="PageOrganizerDocumentRequired" xml:space="preserve">
+    <value>يجب تحميل مستند قبل تشغيل عمليات منظم الصفحات.</value>
+  </data>
+  <data name="PageOrganizerExtractDocumentRequired" xml:space="preserve">
+    <value>يجب تحميل مستند قبل استخراج الصفحات.</value>
+  </data>
+  <data name="PageOrganizerExtractPagesTitle" xml:space="preserve">
+    <value>استخراج الصفحات</value>
+  </data>
+  <data name="PageOrganizerNotInitialized" xml:space="preserve">
+    <value>لم تتم تهيئة منظم الصفحات.</value>
+  </data>
+  <data name="PageOrganizerSaveDocumentRequired" xml:space="preserve">
+    <value>يجب تحميل مستند قبل حفظ تغييرات المنظم.</value>
+  </data>
+  <data name="PageOrganizerSessionCreationFailed" xml:space="preserve">
+    <value>تعذر إنشاء جلسة منظم الصفحات.</value>
+  </data>
+  <data name="PagePreviewDescription" xml:space="preserve">
+    <value>معاينة الصفحة {0}</value>
+  </data>
+  <data name="PageRangeExample" xml:space="preserve">
+    <value>مثال: 1-3, 5-10</value>
+  </data>
+  <data name="PageRangeOutOfRange" xml:space="preserve">
+    <value>يجب أن تكون أرقام الصفحات بين 1 وعدد صفحات المستند.</value>
+  </data>
+  <data name="PageRearrangeDisabled" xml:space="preserve">
+    <value>إعادة ترتيب الصفحات معطلة بواسطة PageOrganizerSettings.</value>
+  </data>
+  <data name="PageRedoFailed" xml:space="preserve">
+    <value>تعذرت إعادة آخر عملية في منظم الصفحات.</value>
+  </data>
+  <data name="PageRedoUnavailable" xml:space="preserve">
+    <value>لا توجد عملية في منظم الصفحات متاحة لإعادتها.</value>
+  </data>
+  <data name="PageRotationDisabled" xml:space="preserve">
+    <value>تدوير الصفحات معطل بواسطة PageOrganizerSettings.</value>
+  </data>
+  <data name="PageRotationFailed" xml:space="preserve">
+    <value>تعذر تدوير الصفحات المحددة.</value>
+  </data>
+  <data name="PageRotationInvalid" xml:space="preserve">
+    <value>تدوير الصفحة غير صالح.</value>
+  </data>
+  <data name="PageRotationToAngleFailed" xml:space="preserve">
+    <value>تعذر تدوير الصفحات المحددة إلى الزاوية المطلوبة.</value>
+  </data>
+  <data name="PageSelectedHint" xml:space="preserve">
+    <value>الصفحة محددة</value>
+  </data>
+  <data name="PageSourceIndexInvalid" xml:space="preserve">
+    <value>مرجع مصدر الصفحة خارج مستند المصدر الخاص به.</value>
+  </data>
+  <data name="PageSourceUnavailable" xml:space="preserve">
+    <value>مستند مصدر الصفحة لم يعد متاحًا.</value>
+  </data>
+  <data name="PageUndoFailed" xml:space="preserve">
+    <value>تعذر التراجع عن آخر عملية في منظم الصفحات.</value>
+  </data>
+  <data name="PageUndoUnavailable" xml:space="preserve">
+    <value>لا توجد عملية في منظم الصفحات متاحة للتراجع عنها.</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>السبب</value>
+  </data>
+  <data name="ReasonHint" xml:space="preserve">
+    <value>أدخل سبب التوقيع</value>
+  </data>
+  <data name="RotateLeft" xml:space="preserve">
+    <value>تدوير لليسار</value>
+  </data>
+  <data name="RotateRight" xml:space="preserve">
+    <value>تدوير لليمين</value>
+  </data>
+  <data name="SaveAs" xml:space="preserve">
+    <value>حفظ باسم</value>
+  </data>
+  <data name="SaveAsCancelled" xml:space="preserve">
+    <value>تم إلغاء الحفظ باسم أو فشل أثناء كتابة الملف.</value>
+  </data>
+  <data name="SaveAsHandlerRequired" xml:space="preserve">
+    <value>عالج الحدث SaveAsRequested لاختيار مكان حفظ ملف PDF المنظم.</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>تعذر حفظ تغييرات منظم الصفحات.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>تحديد الكل</value>
+  </data>
+  <data name="SelectAllCheckedHint" xml:space="preserve">
+    <value>تم تحديد جميع الصفحات</value>
+  </data>
+  <data name="SelectAllIndeterminateHint" xml:space="preserve">
+    <value>تم تحديد بعض الصفحات</value>
+  </data>
+  <data name="SelectAllUncheckedHint" xml:space="preserve">
+    <value>لم يتم تحديد أي صفحات</value>
+  </data>
+  <data name="SelectPage" xml:space="preserve">
+    <value>تحديد الصفحة</value>
+  </data>
+  <data name="SelectPageHint" xml:space="preserve">
+    <value>تحديد هذه الصفحة</value>
+  </data>
+  <data name="SelectedPagesCount" xml:space="preserve">
+    <value>تم تحديد {0} من {1} صفحة</value>
+  </data>
+  <data name="SelectedPagesFormat" xml:space="preserve">
+    <value>تم تحديد {0} من {1} صفحة</value>
+  </data>
+  <data name="SerialNumber" xml:space="preserve">
+    <value>الرقم التسلسلي</value>
+  </data>
+  <data name="Sign" xml:space="preserve">
+    <value>توقيع</value>
+  </data>
+  <data name="SignHint" xml:space="preserve">
+    <value>يطبق التوقيع الرقمي على المستند</value>
+  </data>
+  <data name="SignatureAlgorithm" xml:space="preserve">
+    <value>خوارزمية التوقيع</value>
+  </data>
+  <data name="SignatureDetails" xml:space="preserve">
+    <value>تفاصيل التوقيع</value>
+  </data>
+  <data name="SignatureInvalidHeading" xml:space="preserve">
+    <value>التوقيع غير صالح.</value>
+  </data>
+  <data name="SignatureIsInvalid" xml:space="preserve">
+    <value>التوقيع غير صالح</value>
+  </data>
+  <data name="SignatureIsValid" xml:space="preserve">
+    <value>التوقيع صالح</value>
+  </data>
+  <data name="SignatureModeTabsDescription" xml:space="preserve">
+    <value>علامات تبويب وضع التوقيع</value>
+  </data>
+  <data name="SignatureModeTabsHint" xml:space="preserve">
+    <value>مرر لليسار أو لليمين لتغيير وضع التوقيع</value>
+  </data>
+  <data name="SignatureStatusInvalid" xml:space="preserve">
+    <value>تم توقيع المستند رقميًا وهناك توقيع واحد على الأقل غير صالح.</value>
+  </data>
+  <data name="SignatureStatusInvalidModified" xml:space="preserve">
+    <value>تم توقيع المستند رقميًا، ولكن تم تعديله منذ توقيعه وهناك توقيع واحد على الأقل غير صالح.</value>
+  </data>
+  <data name="SignatureStatusUnknown" xml:space="preserve">
+    <value>تم توقيع المستند رقميًا وهناك توقيع واحد على الأقل به مشكلة.</value>
+  </data>
+  <data name="SignatureStatusValid" xml:space="preserve">
+    <value>تم توقيع المستند رقميًا وجميع التوقيعات صالحة.</value>
+  </data>
+  <data name="SignatureUnknownHeading" xml:space="preserve">
+    <value>صلاحية التوقيع غير معروفة</value>
+  </data>
+  <data name="SignatureValidHeading" xml:space="preserve">
+    <value>التوقيع صالح</value>
+  </data>
+  <data name="SignatureValidHeadingWithSigner" xml:space="preserve">
+    <value>التوقيع صالح، وقّعه {0}</value>
+  </data>
+  <data name="SignatureValidationTitle" xml:space="preserve">
+    <value>حالة التحقق من التوقيع</value>
+  </data>
+  <data name="SignatureValidityUnknown" xml:space="preserve">
+    <value>صلاحية التوقيع غير معروفة</value>
+  </data>
+  <data name="SignedBy" xml:space="preserve">
+    <value>وقّعه</value>
+  </data>
+  <data name="SignedOn" xml:space="preserve">
+    <value>تم التوقيع في: {0}</value>
+  </data>
+  <data name="SignerIdentityNotAvailable" xml:space="preserve">
+    <value>هوية الموقّع غير متاحة</value>
+  </data>
+  <data name="SignerIdentityUnknownTrust" xml:space="preserve">
+    <value>هوية الموقّع غير معروفة لأنها لم تُدرج في قائمة الشهادات الموثوقة لديك ولا توجد أي شهادة من الشهادات الأصلية لها ضمن الشهادات الموثوقة.</value>
+  </data>
+  <data name="SignerIdentityValid" xml:space="preserve">
+    <value>هوية الموقّع صالحة وموثوقة.</value>
+  </data>
+  <data name="SigningCertificateRequired" xml:space="preserve">
+    <value>مطلوب شهادة أو موفر توقيع.</value>
+  </data>
+  <data name="SigningFailed" xml:space="preserve">
+    <value>فشل التوقيع</value>
+  </data>
+  <data name="SubjectName" xml:space="preserve">
+    <value>اسم الموضوع</value>
+  </data>
+  <data name="ThumbPrint" xml:space="preserve">
+    <value>البصمة الرقمية</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="TotalPages" xml:space="preserve">
+    <value>إجمالي {0} صفحة</value>
+  </data>
+  <data name="TotalPagesFormat" xml:space="preserve">
+    <value>إجمالي {0} صفحة</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>تغييرات غير محفوظة</value>
+  </data>
+  <data name="UnsavedChangesMessage" xml:space="preserve">
+    <value>لديك تغييرات غير محفوظة في منظم الصفحات. هل تريد تجاهلها والإغلاق؟</value>
+  </data>
+  <data name="UnsignedSignatureField" xml:space="preserve">
+    <value>حقل توقيع غير موقّع</value>
+  </data>
+  <data name="UnsignedSignatureFields" xml:space="preserve">
+    <value>حقول التوقيع غير الموقّعة</value>
+  </data>
+  <data name="ValidFrom" xml:space="preserve">
+    <value>صالح من</value>
+  </data>
+  <data name="ValidTo" xml:space="preserve">
+    <value>صالح حتى</value>
+  </data>
+  <data name="OutlineColor" xml:space="preserve">
+    <value>لون المخطط الخارجي</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>صفحة</value>
+  </data>
+  <data name="PageCountSeparator" xml:space="preserve">
+    <value>فاصل عدد الصفحات</value>
+  </data>
+  <data name="PageRange" xml:space="preserve">
+    <value>نطاق الصفحات</value>
+  </data>
+  <data name="PrintSeparator" xml:space="preserve">
+    <value>فاصل الطباعة</value>
+  </data>
+  <data name="Properties" xml:space="preserve">
+    <value>الخصائص</value>
+  </data>
+  <data name="RedactArea" xml:space="preserve">
+    <value>تنقيح المنطقة</value>
+  </data>
+  <data name="RedactedAreaFillColor" xml:space="preserve">
+    <value>لون تعبئة المنطقة المنقحة</value>
+  </data>
+  <data name="Redaction" xml:space="preserve">
+    <value>التنقيح</value>
+  </data>
+  <data name="RedactionMarkAppearance" xml:space="preserve">
+    <value>مظهر علامة التنقيح</value>
+  </data>
+  <data name="RedactionProperties" xml:space="preserve">
+    <value>خصائص التنقيح</value>
+  </data>
+  <data name="RedactionSeparator" xml:space="preserve">
+    <value>فاصل التنقيح</value>
+  </data>
+  <data name="RedactPages" xml:space="preserve">
+    <value>تنقيح الصفحات</value>
+  </data>
+  <data name="RedactText" xml:space="preserve">
+    <value>تنقيح النص</value>
+  </data>
+  <data name="RepeatOverlayText" xml:space="preserve">
+    <value>تكرار نص التراكب</value>
+  </data>
+  <data name="Replies" xml:space="preserve">
+    <value>الردود</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>رد</value>
+  </data>
+  <data name="SpecificPage" xml:space="preserve">
+    <value>صفحة محددة</value>
+  </data>
+  <data name="TextPropertySeparator" xml:space="preserve">
+    <value>فاصل خصائص النص</value>
+  </data>
+  <data name="UseOverlayText" xml:space="preserve">
+    <value>استخدام نص التراكب</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>تحذير</value>
+  </data>
+  <data name="XFAFormNotSupportedMessage" xml:space="preserve">
+    <value>لا يمكن تحميل ملف PDF هذا لأنه يحتوي على نموذج XFA.</value>
+  </data>
+  <data name="ZoomIconSeparator" xml:space="preserve">
+    <value>فاصل أيقونة التكبير</value>
+  </data>
+  <data name="DigitalSignature" xml:space="preserve">
+    <value>التوقيع الرقمي</value>
+  </data>
+</root>

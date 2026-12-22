@@ -1,0 +1,4 @@
+<localcore:SampleView x:Class="SampleBrowser.Maui.Ribbon.SfRibbon.GettingStarted"
+                      xmlns:localcore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base">
+
+</localcore:SampleView>

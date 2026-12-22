@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.AIAssistView.SfAIAssistView.GenerativeUI"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:aiAssist="clr-namespace:Syncfusion.Maui.AIAssistView;assembly=Syncfusion.Maui.AIAssistView"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.AIAssistView.SfAIAssistView"
+                      x:Name="sampleView">
+    <localCore:SampleView.BindingContext>
+        <local:GenerativeUIViewModel x:Name="viewModel" />
+    </localCore:SampleView.BindingContext>
+    <localCore:SampleView.Behaviors>
+        <local:GenerativeUIBehavior />
+    </localCore:SampleView.Behaviors>
+    <localCore:SampleView.Content>
+        <aiAssist:SfAIAssistView x:Name="sfAIAssistView"
+                                 AssistItems="{Binding Messages}"
+                                 Suggestions="{Binding Suggestions}"
+                                 ShowHeader="True"
+                                 HeaderText="Ask for a view and the AI builds it"
+                                 IsGenerativeUiEnabled="True"
+                                 GenerativeUiOptions="{Binding GenerativeUiOptions}"
+                                 ShowResponseLoader="True"
+                                 EnableExport="True"
+                                 ItemCopyCommand="{Binding CopyCommand}"
+                                 ItemRetryCommand="{Binding RetryCommand}"
+                                 RequestCommand="{Binding AssistViewRequestCommand}"
+                                 StopRespondingCommand="{Binding StopRespondingCommand}"
+                                 UiActionInvokingCommand="{Binding UiActionInvokingCommand}"
+                                 UiActionInvokedCommand="{Binding UiActionInvokedCommand}"
+                                 DisclaimerText="AI-generated content may be inaccurate or incomplete." />
+    </localCore:SampleView.Content>
+</localCore:SampleView>

@@ -1,0 +1,87 @@
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleBrowser.Maui.CartesianChart.SfCartesianChart.ScaleBreak"
+             xmlns:local="clr-namespace:SampleBrowser.Maui.CartesianChart.SfCartesianChart"
+             xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+             xmlns:chart="http://schemas.syncfusion.com/maui"
+             x:DataType="local:ScaleBreakViewModel">
+    <localCore:SampleView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <local:CartesianChartColorResources/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </localCore:SampleView.Resources>
+
+    <localCore:SampleView.BindingContext>
+        <local:ScaleBreakViewModel/>
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Content>
+        <Grid>
+            <chart:SfCartesianChart x:Name="scaleBreakChart" HorizontalOptions="Fill" VerticalOptions="Fill"
+                                    PaletteBrushes="{AppThemeBinding Light={StaticResource PaletteBrushesLight}, Dark={StaticResource PaletteBrushesDark}}">
+
+                <chart:SfCartesianChart.Title>
+                    <Label Text="Company Market Capitalization Comparison" Margin="0,0,0,5" HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center" FontSize="16"/>
+                </chart:SfCartesianChart.Title>
+
+                <chart:SfCartesianChart.XAxes>
+                    <chart:CategoryAxis LabelPlacement="BetweenTicks" ShowMajorGridLines="False">
+                    </chart:CategoryAxis>
+                </chart:SfCartesianChart.XAxes>
+
+                <chart:SfCartesianChart.YAxes>
+                    <chart:NumericalAxis x:Name="yAxis" PlotOffsetEnd="10" EdgeLabelsDrawingMode="Shift">
+
+                        <chart:NumericalAxis.Title>
+                            <chart:ChartAxisTitle Text="Market Cap (USD Billions)"/>
+                        </chart:NumericalAxis.Title>
+
+                        <chart:NumericalAxis.ScaleBreaks>
+                            <chart:ChartAxisScaleBreak x:Name="scaleBreak1" Start="300" End="700" LineType="StraightLine" BreakSpacing="10" BreakPercent="50" StrokeWidth="1" Fill="White"/>
+                            <chart:ChartAxisScaleBreak x:Name="scaleBreak2" Start="1000" End="2500" LineType="StraightLine" BreakSpacing="10" BreakPercent="50" StrokeWidth="1" Fill="White"/>
+                        </chart:NumericalAxis.ScaleBreaks>
+                    </chart:NumericalAxis>
+                </chart:SfCartesianChart.YAxes>
+
+                <chart:SfCartesianChart.Series>
+                    <chart:ColumnSeries ShowDataLabels="False" EnableAnimation="{Binding EnableAnimation}" EnableTooltip="True"
+                                        ItemsSource="{Binding MarketCapData }" XBindingPath="Name" YBindingPath="Value">
+                        <chart:ColumnSeries.DataLabelSettings>
+                            <chart:CartesianDataLabelSettings>
+                                <chart:CartesianDataLabelSettings.LabelStyle>
+                                    <chart:ChartDataLabelStyle Margin="0" FontSize="10"/>
+                                </chart:CartesianDataLabelSettings.LabelStyle>
+                            </chart:CartesianDataLabelSettings>
+                        </chart:ColumnSeries.DataLabelSettings>
+                    </chart:ColumnSeries>
+                </chart:SfCartesianChart.Series>
+
+            </chart:SfCartesianChart>
+        </Grid>
+    </localCore:SampleView.Content>
+
+    <localCore:SampleView.OptionView>
+        <ScrollView>
+            <VerticalStackLayout Padding="5" Spacing="2" x:DataType="local:ScaleBreakViewModel">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Padding="0,4">
+                    <Label Text="Break Position : " VerticalOptions="Center"/>
+                    <Picker Grid.Column="1" FontSize="13" HorizontalTextAlignment="Center"
+                            ItemsSource="{Binding BreakPositions}"
+                            SelectedItem="{Binding CurrentBreakPosition, Mode=TwoWay}"
+                            TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                            BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}"/>
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Padding="0,4">
+                    <Label Text="Line Type         : " VerticalOptions="Center"/>
+                    <Picker Grid.Column="1" FontSize="13" HorizontalTextAlignment="Center"
+                            ItemsSource="{Binding LineTypes}"
+                            SelectedItem="{Binding CurrentLineType, Mode=TwoWay}"
+                            TextColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource TextColorLight}, Dark={StaticResource TextColorDark}}}"
+                            BackgroundColor="{OnPlatform Android={x:Null}, Default={AppThemeBinding Default={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}}"/>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </localCore:SampleView.OptionView>
+</localCore:SampleView>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<localCore:SampleView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      x:Class="SampleBrowser.Maui.Gantt.SfGantt.CustomModel"
+                      xmlns:local="clr-namespace:SampleBrowser.Maui.Gantt.SfGantt"
+                      xmlns:localCore="clr-namespace:SampleBrowser.Maui.Base;assembly=SampleBrowser.Maui.Base"
+                      xmlns:editors="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
+                      xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+                      xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                      xmlns:gantt="clr-namespace:Syncfusion.Maui.Gantt;assembly=Syncfusion.Maui.Gantt">
+
+    <localCore:SampleView.BindingContext>
+        <local:CustomModelViewModel />
+    </localCore:SampleView.BindingContext>
+
+    <localCore:SampleView.Content>
+        <gantt:SfGantt x:Name="gantt"
+                       x:DataType="local:CustomModelViewModel"
+                       DataSource="{Binding Tasks}">
+            <gantt:SfGantt.Columns>
+                <gantt:GanttColumn MappingName="TaskId" HeaderText="Id" MinimumWidth="115" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="Title" HeaderText="Title" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="From" HeaderText="From" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="To" HeaderText="To" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="Done" HeaderText="Done" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="DependsOn" HeaderText="DependsOn" MinimumWidth="180" ColumnWidthMode="Auto" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+                <gantt:GanttColumn MappingName="IsKeyDate" HeaderText="IsKeyDate" MinimumWidth="160" ColumnWidthMode="Fill" CellTextAlignment="Start" HeaderTextAlignment="Start" />
+            </gantt:SfGantt.Columns>
+            <gantt:SfGantt.LabelSettings>
+                <gantt:GanttLabelSettings TaskLabel="Progress" />
+            </gantt:SfGantt.LabelSettings>
+            <gantt:SfGantt.GanttTaskFields>
+                <gantt:GanttTaskFields Id="TaskId"
+                                       Name="Title"
+                                       StartDate="From"
+                                       EndDate="To"
+                                       Progress="Done"
+                                       Child="SubTasks"
+                                       Dependency="DependsOn"
+                                       Milestone="IsKeyDate" />
+            </gantt:SfGantt.GanttTaskFields>
+        </gantt:SfGantt>
+    </localCore:SampleView.Content>
+
+</localCore:SampleView>
